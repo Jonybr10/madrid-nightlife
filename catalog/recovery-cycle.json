@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "runId": "master-recovery-20261129-01",
+  "baseSha": "35f6a68f179daa66ddfb5fec475f7726a2cd8121",
+  "startedAt": "2026-11-29T09:04:02.313Z",
+  "finishedAt": "2026-11-29T09:04:03.220Z",
+  "mode": "source_recovery",
+  "hype": {
+    "before": 256,
+    "calculated": 256,
+    "remaining": 0,
+    "existingPreserved": 92,
+    "measured": 0,
+    "model": "2.0.1"
+  },
+  "tests": [
+    "model 2.0.1",
+    "all active scores finite 0-100",
+    "measured coverage <= coverage <= 100",
+    "92 existing events unchanged",
+    "256 changed events differ only in HYPE fields",
+    "venue and event counts preserved"
+  ],
+  "deployment": {
+    "state": "pending_verification",
+    "previousFailedRun": 46244973743,
+    "artifactId": 15303662450,
+    "cause": "artifact metadata missing at deploy time; artifact subsequently visible"
+  },
+  "financial": {
+    "authorizedAdditionalEUR": 0,
+    "runner": "standard ubuntu-latest, public repository",
+    "actualBilledEUR": null,
+    "notes": "No paid resources enabled; account invoices unavailable"
+  },
+  "counts": {
+    "events": 715,
+    "venues": 423,
+    "missingPrice": 515,
+    "missingPromoter": 499,
+    "missingArtistCredits": 452,
+    "missingCoordinates": 320,
+    "internationalRadar": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "Lote parcial · inventario incompleto",
+  "updatedAt": "2026-11-29T07:02:15Z",
+  "totalArtists": null,
+  "reviewedArtists": 0,
+  "activeWorkers": null,
+  "newRelations": 1,
+  "eta": null,
+  "note": "3 perfiles mundiales consultados parcialmente; 9307 filas OCR DICE pendientes de identificación. agenda.json no recuperable por conector; índice artist-links ausente. Sin infraestructura de 20 workers verificada. No se acredita revisión completa.",
+  "rows": [
+    {
+      "id": "artist-matroda",
+      "name": "Matroda",
+      "status": "Revisión parcial",
+      "checkedAt": "2026-11-29",
+      "newRelations": 0
+    },
+    {
+      "id": "artist-indira-paganotto",
+      "name": "Indira Paganotto",
+      "status": "Revisión parcial",
+      "checkedAt": "2026-11-29",
+      "newRelations": 1
+    },
+    {
+      "id": "artist-san-pacho",
+      "name": "San Pacho",
+      "status": "Revisión parcial",
+      "checkedAt": "2026-11-29",
+      "newRelations": 0
+    }
+  ],
+  "cursor": {
+    "completedIds": [],
+    "partialIds": [
+      "artist-matroda",
+      "artist-indira-paganotto",
+      "artist-san-pacho"
+    ]
+  },
+  "ocrCandidateRows": 9307
+}

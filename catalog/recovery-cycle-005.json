@@ -3,7 +3,7 @@
   "runId": "master-recovery-20261129-05",
   "baseSha": "147ff3b7bbd3d0bd6e65dd4df287c68392c173c7",
   "startedAt": "2026-11-29T11:15:51.588Z",
-  "finishedAt": "2026-11-29T11:15:56.730Z",
+  "finishedAt": "2026-11-29T11:17:06.157Z",
   "inventory": {
     "events": 715,
     "venues": 423,
@@ -18,14 +18,14 @@
   "ledger": {
     "before": {
       "source_validated_publication_pending": 268,
-      "pending": 3225
+      "pending": 3307
     },
     "after": {
       "source_validated_publication_pending": 268,
       "pending": 3307
     },
     "total": 3575,
-    "newIssues": 82,
+    "newIssues": 0,
     "pendingByPriority": {
       "P0": 133,
       "P1": 2258,
@@ -191,7 +191,8 @@
     "same verified alias event index",
     "Madrid historical and global future event reachable",
     "graph application fixture",
-    "overlapping identity groups rejected"
+    "overlapping identity groups rejected",
+    "readback of persisted identity index"
   ],
   "deployment": {
     "state": "not_published",
@@ -246,6 +247,9 @@
       ],
       "pastAnnouncements": 10,
       "futureAnnouncements": 6
-    }
+    },
+    "identitiesWithoutIndexedEvents": 23,
+    "partial": 3,
+    "pending": 123
   }
 }

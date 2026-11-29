@@ -13,7 +13,7 @@ function build(m,w,crosswalk,previous,now){
 }
 function applyGraph(graph,index){
  const byId=new Map(graph.events.map(e=>[e.id,e]));for(const p of graph.artists){const ids=index.byArtist[p.id];if(!ids)continue;for(const id of ids)if(!byId.has(id))throw Error("Graph event missing "+id);p.eventIds=[...new Set([...(p.eventIds||[]),...ids])].sort((a,b)=>byId.get(a).date.localeCompare(byId.get(b).date)||a.localeCompare(b));graph.byArtist[p.id]=p.eventIds;}
- graph.stats.aliasIndexEntries=index.extraAliasIndexEntries;graph.stats.profilesWithoutExplicitEvents=graph.artists.filter(p=>!p.eventIds.length).length;graph.identityGroups=index.rows.filter(r=>r.profileIds.length>1).map(r=>({canonicalId:r.id,profileIds:r.profileIds}));return graph;
+ graph.stats.aliasIndexEntries=index.extraAliasIndexEntries;graph.stats.profilesWithoutIndexedEvents=graph.artists.filter(p=>!p.eventIds.length).length;graph.identityGroups=index.rows.filter(r=>r.profileIds.length>1).map(r=>({canonicalId:r.id,profileIds:r.profileIds}));return graph;
 }
 module.exports={build,applyGraph};
 if(require.main===module){const fs=require("node:fs");const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));const [m,w,c,p,graph]=process.argv.slice(2);if(!graph)throw Error("usage: artist_identity.js madrid world crosswalk progress graph");const index=build(read(m),read(w),read(c),read(p),new Date().toISOString());fs.writeFileSync(graph,JSON.stringify(applyGraph(read(graph),index)));}

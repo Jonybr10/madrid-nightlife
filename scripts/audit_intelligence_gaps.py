@@ -1,21 +1,29 @@
 """Read-only AAA gap inventory. No external requests or paid dependencies."""
-import json, pathlib, datetime, collections, hashlib
+import json, pathlib, datetime, collections, hashlib, os
 from build_artist_links import build
 
 def audit():
     graph=build()
     gaps=[]
+    checks=[]
     def add(process, scope, entity, reason):
         key=[process,scope,str(entity),reason]
-        gaps.append(dict(id=hashlib.sha256(json.dumps(key).encode()).hexdigest()[:24],process=process,scope=scope,entityId=entity,reason=reason,state="pending"))
+        gaps.append(dict(id=hashlib.sha256(json.dumps(key).encode()).hexdigest()[:24],process=process,scope=scope,entityId=entity,reason=reason,state="pending",priority="P1",attempts=None))
     for scope,path in [('madrid','agenda.json'),('world','catalog/world-events.json')]:
         d=json.loads(pathlib.Path(path).read_text())
+        for collection in ('events','venues'):
+            ids=[r['id'] for r in d[collection]]
+            if len(ids)!=len(set(ids)): raise ValueError(scope+': duplicate '+collection+' IDs')
+        venues={v['id'] for v in d['venues']}
         for e in d['events']:
+            if (e.get('venueId') or e.get('venue')) not in venues: raise ValueError(scope+': broken venue')
+            start=datetime.date.fromisoformat(e['date'])
+            if e.get('endDate') and datetime.date.fromisoformat(e['endDate'])<start: raise ValueError(scope+': invalid date range')
             eid=e['id']
             if not e.get('source'): add('Source Intelligence',scope,eid,'missing_source')
             if e.get('status') not in ('cancelado','aplazado','cancelled','postponed') and e.get('hype') is None: add('HYPE Engine',scope,eid,'missing_score')
             if e.get('price') is None: add('Ticket Intelligence',scope,eid,'price_unknown')
-            if not e.get('music',{}).get('ids'): add('City Intelligence',scope,eid,'music_unclassified')
+            if not (e.get('music') or {}).get('ids'): add('City Intelligence',scope,eid,'music_unclassified')
             if not e.get('artists') and not e.get('artistIds'): add('Global Artist Intelligence',scope,eid,'credits_unknown')
             if not e.get('promoter'): add('Promoter & Label Intelligence',scope,eid,'promoter_unknown')
             if not e.get('poster'): add('City Intelligence',scope,eid,'poster_unknown')
@@ -28,9 +36,18 @@ def audit():
             if not v.get('address'): add('Venue Intelligence',scope,v['id'],'address_unknown')
         for k in ('radar','promoters','labels','artists'):
             if not d.get(k): add({'radar':'Cultural Radar','artists':'Global Artist Intelligence','promoters':'Promoter & Label Intelligence','labels':'Promoter & Label Intelligence'}[k],scope,k,'empty_collection')
+        checks.append(dict(scope=scope,events=len(d['events']),venues=len(venues),state='passed'))
     for r in graph['unresolvedIds']: add('Data Integrity','global',r['eventId'],'missing_artist:'+r['artistId'])
     for r in graph['candidateArtistEvents']: add('Interlink Engine','global',r['eventId'],'identity_review:'+r['name'])
-    return dict(schemaVersion=1,mode='read_only_gap_detection',generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),graph=graph['stats'],counts=dict(collections.Counter(g['process'] for g in gaps)),gaps=gaps)
+    for g in gaps:
+        if g['process'] in ('Data Integrity','Interlink Engine'): g['priority']='P0'
+        elif g['process'] in ('Historical Recovery','Cultural Radar'): g['priority']='P2'
+    gaps.sort(key=lambda g:(g['priority'],g['process'],g['id']))
+    counts=dict(collections.Counter(g['process'] for g in gaps))
+    modules=['Data Integrity','Self-Healing & Gap Recovery','Worldwide Intelligence','City Intelligence','Global Artist Intelligence','Venue Intelligence','Promoter & Label Intelligence','HYPE Engine','IMPACT Engine','Ticket Intelligence','Historical Recovery','Cultural Radar','Source Intelligence','Operations & Deployment','Financial Control','Interlink Engine']
+    states={'Data Integrity':'validation_passed','Self-Healing & Gap Recovery':'queue_generated_only','Interlink Engine':'graph_generated','Operations & Deployment':'build_in_progress','Financial Control':'billing_unverified'}
+    status=[dict(process=n,state=states.get(n,'gaps_detected_only' if n in counts else 'research_unverified'),pendingGaps=counts.get(n,0),researchCompleted=None) for n in modules]
+    return dict(schemaVersion=2,mode='read_only_prioritized_queue',generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),commit=os.environ.get('GITHUB_SHA'),checks=checks,modules=status,graph=graph['stats'],counts=counts,gaps=gaps)
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()

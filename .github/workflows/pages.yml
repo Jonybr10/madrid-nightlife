@@ -76,6 +76,7 @@ jobs:
             cp catalog/index.json catalog/world-events.json _site/catalog/
             cp catalog/dice/*.json _site/catalog/dice/
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
+            node scripts/recover_hype.js _site/catalog/world-events.json
             python3 scripts/audit_intelligence_gaps.py --output _site/catalog/intelligence-gaps.json
           fi
           touch _site/.nojekyll

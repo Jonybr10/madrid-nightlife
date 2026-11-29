@@ -42,6 +42,7 @@ jobs:
           node --check operations-recovery.js
           node --check scripts/master_recovery.js
           node --check scripts/impact_schedule.js
+          node --check scripts/artist_identity.js
           cp index.html agenda.json worldwide.js operations.html operations-recovery.js accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
           python3 - <<'PY'
           import datetime, json, os, pathlib
@@ -77,9 +78,10 @@ jobs:
           print('DICE catalog and international event references validated')
           PY
             mkdir -p _site/catalog/dice
-            cp catalog/index.json catalog/world-events.json catalog/recovery-ledger.json catalog/recovery-cycle.json catalog/recovery-cycle-004.json catalog/artist-research-progress.json catalog/source-candidates.json _site/catalog/
+            cp catalog/index.json catalog/world-events.json catalog/recovery-ledger.json catalog/recovery-cycle.json catalog/recovery-cycle-004.json catalog/recovery-cycle-005.json catalog/artist-identity-crosswalk.json catalog/artist-research-index.json catalog/artist-research-leads.json catalog/artist-research-progress.json catalog/source-candidates.json _site/catalog/
             cp catalog/dice/*.json _site/catalog/dice/
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
+            node scripts/artist_identity.js agenda.json catalog/world-events.json catalog/artist-identity-crosswalk.json catalog/artist-research-progress.json _site/catalog/artist-links.json
             node scripts/recover_hype.js _site/catalog/world-events.json
             python3 scripts/audit_intelligence_gaps.py --output _site/catalog/intelligence-gaps.json
             node scripts/impact_schedule.js _site/agenda.json _site/catalog/world-events.json _site/catalog/impact-schedule.json

@@ -14,6 +14,6 @@
   filter.addEventListener("input",()=>{page=0;draw()});prev.addEventListener("click",()=>{page--;draw()});next.addEventListener("click",()=>{page++;draw()});host.append(filter,count,prev,next,body);draw();
   host.append(el("h3","IMPACT · calendario de investigación"),el("p",fmt(impact.queue.length)+" revisiones programadas · "+fmt(impact.unknown.length)+" eventos sin finalización documentada. La fecha anunciada no acredita celebración."));for(const x of impact.queue)host.append(el("p",x.dueLocalDate+" · D+"+x.day+" · "+x.title+" · "+x.timeZone+" · "+x.status));
  }
- async function load(){try{const data=await Promise.all([get("catalog/recovery-cycle-004.json"),get("catalog/recovery-ledger.json"),get("catalog/impact-schedule.json"),get("operations-build.json").catch(()=>null)]);render(...data)}catch(e){document.getElementById("masterRecovery").textContent="Telemetría no disponible: "+e.message}}
+ async function load(){try{const data=await Promise.all([get("catalog/recovery-cycle-005.json"),get("catalog/recovery-ledger.json"),get("catalog/impact-schedule.json"),get("operations-build.json").catch(()=>null)]);render(...data)}catch(e){document.getElementById("masterRecovery").textContent="Telemetría no disponible: "+e.message}}
  const start=()=>{const host=el("section",null,"panel");host.id="masterRecovery";document.querySelector("main").append(host);load()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();

@@ -1,13 +1,111 @@
 {
-  "status": "Lote parcial · inventario incompleto",
-  "updatedAt": "2026-11-29T07:02:15Z",
-  "totalArtists": null,
+  "status": "Inventario de perfiles recuperado; investigación parcial",
+  "updatedAt": "2026-11-29T11:15:51.588Z",
+  "totalArtists": 126,
   "reviewedArtists": 0,
   "activeWorkers": null,
   "newRelations": 1,
   "eta": null,
-  "note": "3 perfiles mundiales consultados parcialmente; 9307 filas OCR DICE pendientes de identificación. agenda.json no recuperable por conector; índice artist-links ausente. Sin infraestructura de 20 workers verificada. No se acredita revisión completa.",
+  "note": "Perfiles canónicos del catálogo, no filas OCR. Tres perfiles anteriores parcialmente revisados; equivalencia Matroda acreditada. No se acredita revisión completa ni workers activos.",
   "rows": [
+    {
+      "id": "adrian-mills",
+      "name": "Adrián Mills",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "airod",
+      "name": "Airod",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alamo",
+      "name": "Alamo",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alan-fitzpatrick",
+      "name": "Alan Fitzpatrick",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alba-franch",
+      "name": "Alba Franch",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alejandro-white",
+      "name": "Alejandro White",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alex-warp",
+      "name": "Alex Warp",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alisha",
+      "name": "Alisha",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alvaro-medina",
+      "name": "Alvaro Medina",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "alvaro-reina",
+      "name": "Alvaro Reina",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "amelie-lens",
+      "name": "Amelie Lens",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "argy",
+      "name": "Argy",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "artist-aaron-sevilla",
+      "name": "Aarón Sevilla",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "artist-indira-paganotto",
+      "name": "Indira Paganotto",
+      "status": "Revisión parcial",
+      "checkedAt": "2026-11-29",
+      "newRelations": 0
+    },
     {
       "id": "artist-matroda",
       "name": "Matroda",
@@ -16,26 +114,917 @@
       "newRelations": 0
     },
     {
-      "id": "artist-indira-paganotto",
-      "name": "Indira Paganotto",
-      "status": "Revisión parcial",
-      "checkedAt": "2026-11-29",
-      "newRelations": 1
-    },
-    {
       "id": "artist-san-pacho",
       "name": "San Pacho",
       "status": "Revisión parcial",
       "checkedAt": "2026-11-29",
+      "newRelations": 0
+    },
+    {
+      "id": "babu",
+      "name": "Babu",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "barbara-lago",
+      "name": "Barbara Lago",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "bixbita",
+      "name": "Bixbita",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "boranimals",
+      "name": "Boranimals",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "catz-n-dogz",
+      "name": "Catz 'n Dogz",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "cesar-almena",
+      "name": "Cesar Almena",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "cesc-es",
+      "name": "Cesc (ES)",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "chris-figueroa",
+      "name": "Chris Figueroa",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "christian-millan",
+      "name": "Christian Millán",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "cleric",
+      "name": "Cleric",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "coe",
+      "name": "CÔE",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "danielle",
+      "name": "Danielle",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "danny-carusso",
+      "name": "Danny Carusso",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "davide-d-amico",
+      "name": "Davide D'Amico",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "deep-dish",
+      "name": "Deep Dish",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "demattei",
+      "name": "Demattei",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "depaart",
+      "name": "Depaart",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "dhermida",
+      "name": "DHERMIDA",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "dj-marta",
+      "name": "DJ Marta",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "dj-neil",
+      "name": "Dj Neil",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "dj-reke",
+      "name": "Dj Reke",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "dubfire",
+      "name": "Dubfire",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "dvaid",
+      "name": "DVAID",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "edu-imbernon",
+      "name": "Edu Imbernon",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "eli-brown",
+      "name": "Eli Brown",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "fatima-hajji",
+      "name": "Fátima Hajji",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "fer-xplosion",
+      "name": "Fer Xplosion",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "firza",
+      "name": "FIRZA",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "fisher",
+      "name": "Fisher",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "fran-ares",
+      "name": "Fran Ares",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "frederic",
+      "name": "Frederic",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "fumi",
+      "name": "Fumi",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "gabbs",
+      "name": "Gabbs",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "gameboyz",
+      "name": "Gameboyz",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "german-agudo",
+      "name": "Germán Agudo",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "glob4d",
+      "name": "Glob4d",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "goalmaker",
+      "name": "Goalmaker",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "hector",
+      "name": "Hector",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "hector-briceno",
+      "name": "Héctor Briceño",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "herrera",
+      "name": "Herrera",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "hills",
+      "name": "Hills",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "hot-since-82",
+      "name": "Hot Since 82",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "ian-ludvig",
+      "name": "Ian Ludvig",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "ines-isla",
+      "name": "Inés Isla",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "iokhonda",
+      "name": "Iokhonda",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "irene-gutierrez",
+      "name": "Irene Gutiérrez",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "jaime-soeiro",
+      "name": "Jaime Soeiro",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "james-de-torres",
+      "name": "James de Torres",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "javi-garza",
+      "name": "Javi Garza",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "joan-retamero",
+      "name": "Joan Retamero",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "joey-daniel",
+      "name": "Joey Daniel",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "joris-voorn",
+      "name": "Joris Voorn",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "juanjo-martin",
+      "name": "Juanjo Martin",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "kan",
+      "name": "Kanø",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "kesia",
+      "name": "Kesia",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "kevin-de-vries",
+      "name": "Kevin de Vries",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "kitae",
+      "name": "KITAE",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "kloe",
+      "name": "KLOE",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "korolova",
+      "name": "Korolova",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "leo-meizoso",
+      "name": "Leo Meizoso",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "lilly-palmer",
+      "name": "Lilly Palmer",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "linapary",
+      "name": "Linapary",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "loco-dice",
+      "name": "Loco Dice",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "luch-g",
+      "name": "Luch G",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "mahmut-orhan",
+      "name": "Mahmut Orhan",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "mainterm",
+      "name": "Mainterm",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "mamba-nera",
+      "name": "Mamba Nera",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "marco-jenner",
+      "name": "Marco Jenner",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "melo",
+      "name": "Melo",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "mestiza",
+      "name": "MËSTIZA",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "mike-gannu",
+      "name": "Mike Gannu",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "milo-spykers",
+      "name": "Milo Spykers",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "moulin",
+      "name": "Moulin",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "mvpdj",
+      "name": "MVPDJ",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "nano-hook",
+      "name": "Nano Hook",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "nelson-fernandez",
+      "name": "Nélson Fernández",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "nicolas-rada",
+      "name": "Nicolas Rada",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "nicole-moudaber",
+      "name": "Nicole Moudaber",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "nto",
+      "name": "NTO",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "nuke",
+      "name": "Nuke",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "omar-svenson",
+      "name": "Omar Svenson",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "paloma",
+      "name": "Paloma",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "paula-fields",
+      "name": "Paula Fields",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "paulperview",
+      "name": "PaulPerView",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "rivo",
+      "name": "Rivo",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "robbie-doherty",
+      "name": "Robbie Doherty",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "rude-rob",
+      "name": "Rude Rob",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "saint",
+      "name": "Saint",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "sam-paganini",
+      "name": "Sam Paganini",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "satori",
+      "name": "Satori",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "serafina",
+      "name": "Serafina",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "sharam",
+      "name": "Sharam",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "sora-eke",
+      "name": "Sora Éke",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "space-92",
+      "name": "Space 92",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "stacey-pullen",
+      "name": "Stacey Pullen",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "taranco",
+      "name": "Taranco",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "techsiva",
+      "name": "Techsiva",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "th3rmind",
+      "name": "Th3rmind",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "thief",
+      "name": "THIEF",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "tief",
+      "name": "Tief",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "toni-bafles",
+      "name": "toni bafles",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "tremere",
+      "name": "Tremere",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "truncate",
+      "name": "Truncate",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "vico-deep",
+      "name": "Vico Deep",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "viem",
+      "name": "VIEM",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "vitrie-vitoli",
+      "name": "Vitrie Vitoli",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "wheats",
+      "name": "Wheats",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "xarky",
+      "name": "xarky",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "yannik",
+      "name": "Yannik",
+      "status": "Pendiente",
+      "checkedAt": null,
+      "newRelations": 0
+    },
+    {
+      "id": "zwilling",
+      "name": "Zwilling",
+      "status": "Pendiente",
+      "checkedAt": null,
       "newRelations": 0
     }
   ],
   "cursor": {
     "completedIds": [],
     "partialIds": [
-      "artist-matroda",
       "artist-indira-paganotto",
+      "artist-matroda",
       "artist-san-pacho"
+    ],
+    "nextIds": [
+      "adrian-mills",
+      "airod",
+      "alamo",
+      "alan-fitzpatrick",
+      "alba-franch",
+      "alejandro-white",
+      "alex-warp",
+      "alisha",
+      "alvaro-medina",
+      "alvaro-reina",
+      "amelie-lens",
+      "argy",
+      "artist-aaron-sevilla",
+      "artist-indira-paganotto",
+      "artist-matroda",
+      "artist-san-pacho",
+      "babu",
+      "barbara-lago",
+      "bixbita",
+      "boranimals",
+      "catz-n-dogz",
+      "cesar-almena",
+      "cesc-es",
+      "chris-figueroa",
+      "christian-millan",
+      "cleric",
+      "coe",
+      "danielle",
+      "danny-carusso",
+      "davide-d-amico",
+      "deep-dish",
+      "demattei",
+      "depaart",
+      "dhermida",
+      "dj-marta",
+      "dj-neil",
+      "dj-reke",
+      "dubfire",
+      "dvaid",
+      "edu-imbernon",
+      "eli-brown",
+      "fatima-hajji",
+      "fer-xplosion",
+      "firza",
+      "fisher",
+      "fran-ares",
+      "frederic",
+      "fumi",
+      "gabbs",
+      "gameboyz",
+      "german-agudo",
+      "glob4d",
+      "goalmaker",
+      "hector",
+      "hector-briceno",
+      "herrera",
+      "hills",
+      "hot-since-82",
+      "ian-ludvig",
+      "ines-isla",
+      "iokhonda",
+      "irene-gutierrez",
+      "jaime-soeiro",
+      "james-de-torres",
+      "javi-garza",
+      "joan-retamero",
+      "joey-daniel",
+      "joris-voorn",
+      "juanjo-martin",
+      "kan",
+      "kesia",
+      "kevin-de-vries",
+      "kitae",
+      "kloe",
+      "korolova",
+      "leo-meizoso",
+      "lilly-palmer",
+      "linapary",
+      "loco-dice",
+      "luch-g",
+      "mahmut-orhan",
+      "mainterm",
+      "mamba-nera",
+      "marco-jenner",
+      "melo",
+      "mestiza",
+      "mike-gannu",
+      "milo-spykers",
+      "moulin",
+      "mvpdj",
+      "nano-hook",
+      "nelson-fernandez",
+      "nicolas-rada",
+      "nicole-moudaber",
+      "nto",
+      "nuke",
+      "omar-svenson",
+      "paloma",
+      "paula-fields",
+      "paulperview",
+      "rivo",
+      "robbie-doherty",
+      "rude-rob",
+      "saint",
+      "sam-paganini",
+      "satori",
+      "serafina",
+      "sharam",
+      "sora-eke",
+      "space-92",
+      "stacey-pullen",
+      "taranco",
+      "techsiva",
+      "th3rmind",
+      "thief",
+      "tief",
+      "toni-bafles",
+      "tremere",
+      "truncate",
+      "vico-deep",
+      "viem",
+      "vitrie-vitoli",
+      "wheats",
+      "xarky",
+      "yannik",
+      "zwilling"
     ]
   },
   "ocrCandidateRows": 9307

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-29T11:15:51.588Z",
+  "groups": [
+    {
+      "canonicalId": "artist-matroda",
+      "ids": [
+        "matroda",
+        "artist-matroda"
+      ],
+      "name": "Matroda",
+      "status": "verified_same_identity",
+      "evidence": [
+        "https://matrodamusic.com/about/",
+        "https://ra.co/dj/matroda",
+        "https://ra.co/events/es/madrid?startDate=2023-04-21",
+        "https://feverup.com/m/126861",
+        "https://www.youtube.com/watch?v=E8YW0nkWMs4"
+      ],
+      "basis": "Madrid profile official biography URL and global profile official web URL share artist domain; official artist tour announcement names LAB Madrid on April 21; RA and Fever corroborate listing. Historical listing does not prove performance."
+    }
+  ]
+}

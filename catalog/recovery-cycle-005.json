@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "runId": "master-recovery-20261129-05",
+  "baseSha": "147ff3b7bbd3d0bd6e65dd4df287c68392c173c7",
+  "startedAt": "2026-11-29T11:15:51.588Z",
+  "finishedAt": "2026-11-29T11:15:56.730Z",
+  "inventory": {
+    "events": 715,
+    "venues": 423,
+    "missingCoords": 317,
+    "missingAddress": 241,
+    "missingHype": 0,
+    "measuredImpact": 0,
+    "unresolvedArtistIds": 0,
+    "countries": 23,
+    "cities": 49
+  },
+  "ledger": {
+    "before": {
+      "source_validated_publication_pending": 268,
+      "pending": 3225
+    },
+    "after": {
+      "source_validated_publication_pending": 268,
+      "pending": 3307
+    },
+    "total": 3575,
+    "newIssues": 82,
+    "pendingByPriority": {
+      "P0": 133,
+      "P1": 2258,
+      "P2": 916
+    },
+    "closed": 0
+  },
+  "impact": {
+    "reviews": 18,
+    "events": 6,
+    "unscheduled": 708,
+    "measured": 0
+  },
+  "modules": [
+    {
+      "name": "Data Integrity",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 715,
+        "d": 715
+      },
+      "note": "Validación de IDs y referencias de recintos; otras validaciones pendientes"
+    },
+    {
+      "name": "Self-Healing & Gap Recovery",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 268,
+        "d": 3575
+      },
+      "note": "Recuperación en origen, no cierre"
+    },
+    {
+      "name": "Worldwide Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "23 países con eventos; no cobertura total"
+    },
+    {
+      "name": "City Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "49 ciudades internacionales con eventos"
+    },
+    {
+      "name": "Global Artist Deep Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 0,
+        "d": 126
+      },
+      "note": "Revisiones completas; 9307 filas OCR no incluidas"
+    },
+    {
+      "name": "Venue Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 106,
+        "d": 423
+      },
+      "note": "Recintos con coordenadas completas"
+    },
+    {
+      "name": "Promoter & Label Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 217,
+        "d": 715
+      },
+      "note": "Eventos con promotor"
+    },
+    {
+      "name": "Ticket Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 201,
+        "d": 715
+      },
+      "note": "Eventos con precio registrado"
+    },
+    {
+      "name": "HYPE Engine",
+      "implementation": "implemented",
+      "health": "yellow",
+      "coverage": {
+        "n": 715,
+        "d": 715
+      },
+      "note": "Puntuación editorial en origen; no demanda medida"
+    },
+    {
+      "name": "IMPACT Engine",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 0,
+        "d": 715
+      },
+      "note": "Eventos con puntuación medida; no mide elegibilidad"
+    },
+    {
+      "name": "Historical Recovery",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "Cobertura histórica no determinada"
+    },
+    {
+      "name": "Cultural Radar",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "15 Madrid; 0 internacional"
+    },
+    {
+      "name": "Source Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "Registro de fuentes; disponibilidad no verificada globalmente"
+    },
+    {
+      "name": "Interlink Engine",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "16 entradas de índice por identidad verificada; publicación pendiente"
+    },
+    {
+      "name": "Operations & Deployment",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "Último workflow correcto; SHA servido sin comprobar"
+    },
+    {
+      "name": "Financial Control",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "0 € autorizados; facturación desconocida"
+    }
+  ],
+  "changes": {
+    "eventsAdded": 0,
+    "venuesAdded": 0,
+    "eventsModified": 0,
+    "venuesModified": 0,
+    "verifiedIdentityGroupsAdded": 1,
+    "artistAliasIndexEntries": 16,
+    "officialAnnouncementLeads": 1
+  },
+  "tests": [
+    "catalog references and unique event IDs",
+    "same verified alias event index",
+    "Madrid historical and global future event reachable",
+    "graph application fixture",
+    "overlapping identity groups rejected"
+  ],
+  "deployment": {
+    "state": "not_published",
+    "lastSuccessfulRun": 46245566866,
+    "servedSha": null
+  },
+  "financial": {
+    "authorizedAdditionalEUR": 0,
+    "accountBilledEUR": null,
+    "newWorkflowRuns": 0,
+    "observedArtifacts": {
+      "count": 3,
+      "bytes": 2591073,
+      "scope": "three selected workflow runs; not account quota"
+    }
+  },
+  "eta": null,
+  "artistResearch": {
+    "profileIds": 127,
+    "identities": 126,
+    "complete": 0,
+    "ocrCandidates": 9307,
+    "matroda": {
+      "id": "artist-matroda",
+      "name": "Matroda",
+      "profileIds": [
+        "matroda",
+        "artist-matroda"
+      ],
+      "source": "https://ra.co/dj/matroda",
+      "status": "Revisión parcial",
+      "checkedAt": "2026-11-29",
+      "lastCompleteAt": null,
+      "nextReviewAt": null,
+      "eventIds": [
+        "hist-graph-2023-04-21-lab-berenatta-with-matroda",
+        "aaa-artist-us-austin-the-concourse-project-2026-08-01-matroda-extended-set",
+        "aaa-artist-us-new-york-city-knockdown-center-2026-08-14-matroda-day-night-nyc-marathon-by-gray-area",
+        "aaa-artist-ca-toronto-cabana-pool-bar-2026-08-16-matroda",
+        "aaa-artist-us-atlanta-district-atlanta-2026-09-11-matroda",
+        "aaa-artist-us-costa-mesa-time-nightclub-2026-09-12-matroda",
+        "aaa-artist-us-miami-beach-liv-2026-09-19-matroda",
+        "aaa-artist-us-las-vegas-liv-nightclub-las-vegas-2026-10-02-matroda",
+        "aaa-artist-us-boston-big-night-live-2026-10-10-matroda",
+        "aaa-artist-us-denver-mission-ballroom-2026-10-30-matroda",
+        "aaa-artist-us-san-bernardino-nos-event-center-2026-12-31-countdown-nye",
+        "aaa-artist-us-chicago-prysm-chicago-2027-01-01-serum-day-one",
+        "aaa-artist-us-las-vegas-liv-nightclub-las-vegas-2027-01-08-matroda",
+        "aaa-artist-us-san-francisco-the-midway-2027-01-16-matroda",
+        "aaa-artist-us-las-vegas-liv-nightclub-las-vegas-2027-02-26-matroda",
+        "aaa-artist-us-san-diego-waterfront-park-2027-03-13-crssd-festival-spring-27"
+      ],
+      "pastAnnouncements": 10,
+      "futureAnnouncements": 6
+    }
+  }
+}

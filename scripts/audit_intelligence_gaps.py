@@ -2,7 +2,7 @@
 import json, pathlib, datetime, collections, hashlib, os
 from build_artist_links import build
 
-def audit():
+def audit(root=pathlib.Path('.')):
     graph=build()
     gaps=[]
     checks=[]
@@ -10,7 +10,7 @@ def audit():
         key=[process,scope,str(entity),reason]
         gaps.append(dict(id=hashlib.sha256(json.dumps(key).encode()).hexdigest()[:24],process=process,scope=scope,entityId=entity,reason=reason,state="pending",priority="P1",attempts=None))
     for scope,path in [('madrid','agenda.json'),('world','catalog/world-events.json')]:
-        d=json.loads(pathlib.Path(path).read_text())
+        d=json.loads((root/path).read_text())
         for collection in ('events','venues'):
             ids=[r['id'] for r in d[collection]]
             if len(ids)!=len(set(ids)): raise ValueError(scope+': duplicate '+collection+' IDs')
@@ -51,5 +51,5 @@ def audit():
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()
-    result=audit();target=pathlib.Path(a.output);target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')))
+    target=pathlib.Path(a.output);root=target.parent.parent;result=audit(root if (root/'agenda.json').exists() else pathlib.Path('.'));target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')))
     print(json.dumps(result['counts']))

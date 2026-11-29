@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "runId": "master-recovery-20261129-02",
+  "baseSha": "4a5521b8160b7ae9f580ffa26d350b21663ff4aa",
+  "startedAt": "2026-11-29T09:09:46.236Z",
+  "finishedAt": "2026-11-29T09:09:47.386Z",
+  "counts": {
+    "madrid": {
+      "events": 367,
+      "venues": 113,
+      "missingHypeBefore": 0,
+      "missingHypeAfter": 0,
+      "missingCoordinatesBefore": 75,
+      "missingCoordinatesAfter": 75,
+      "missingPrice": 312,
+      "missingPromoter": 202,
+      "missingCredits": 313,
+      "impactMeasured": 0
+    },
+    "world": {
+      "events": 348,
+      "venues": 310,
+      "missingHypeBefore": 0,
+      "missingHypeAfter": 0,
+      "missingCoordinatesBefore": 245,
+      "missingCoordinatesAfter": 245,
+      "missingPrice": 203,
+      "missingPromoter": 297,
+      "missingCredits": 139,
+      "impactMeasured": 0
+    }
+  },
+  "changes": [],
+  "issues": {
+    "source_validated_publication_pending": 256,
+    "pending": 3237
+  },
+  "tests": [
+    "real catalogs 715 events",
+    "unique stable issue IDs",
+    "256 prior HYPE attempts retained",
+    "no premature closure",
+    "idempotent rerun",
+    "synthetic HYPE and sourced coordinate recovery"
+  ],
+  "sources": {
+    "candidateEndpoints": 6,
+    "newProviders": 5
+  },
+  "coverage": {
+    "countriesWithEvents": 23,
+    "citiesWithEvents": 49,
+    "queuedLocalities": 976
+  },
+  "deployment": {
+    "lastMainRun": 46245566866,
+    "conclusion": "success",
+    "servedSha": null,
+    "state": "blocked_pending_direct_verification_and_billing"
+  },
+  "financial": {
+    "authorizedAdditionalEUR": 0,
+    "accountChargesEUR": null,
+    "additionalRunnerInvocations": 0
+  }
+}

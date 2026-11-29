@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "name": "iFLYER",
+      "url": "https://iflyer.tv/en/events",
+      "country": "JP",
+      "coverage": "Japanese club and music listings",
+      "language": "ja/en",
+      "type": "event directory",
+      "observedAt": "2026-11-29T09:09:46.236Z",
+      "access": "public indexed result observed; direct availability not independently verified",
+      "reliability": "pending event-level corroboration",
+      "updateFrequency": null,
+      "automatedAccess": "not authorized until terms and limits reviewed",
+      "state": "research_candidate"
+    },
+    {
+      "name": "Ravehub",
+      "url": "https://www.ravehub.com.br/eventos/cidade/sao-paulo-sp",
+      "country": "BR",
+      "coverage": "São Paulo electronic music",
+      "language": "pt-BR",
+      "type": "regional aggregator",
+      "observedAt": "2026-11-29T09:09:46.236Z",
+      "access": "public indexed result observed; direct availability not independently verified",
+      "reliability": "pending event-level corroboration",
+      "updateFrequency": null,
+      "automatedAccess": "not authorized until terms and limits reviewed",
+      "state": "research_candidate"
+    },
+    {
+      "name": "Colei",
+      "url": "https://colei.app/festas/sao-paulo",
+      "country": "BR",
+      "coverage": "São Paulo electronic music",
+      "language": "pt-BR",
+      "type": "regional aggregator",
+      "observedAt": "2026-11-29T09:09:46.236Z",
+      "access": "public indexed result observed; direct availability not independently verified",
+      "reliability": "pending event-level corroboration",
+      "updateFrequency": null,
+      "automatedAccess": "not authorized until terms and limits reviewed",
+      "state": "research_candidate"
+    },
+    {
+      "name": "Howler",
+      "url": "https://www.howlerapp.com/events/bed-by-10-cape-town-1d0b",
+      "country": "ZA",
+      "coverage": "Cape Town event example",
+      "language": "en",
+      "type": "ticketing",
+      "observedAt": "2026-11-29T09:09:46.236Z",
+      "access": "public indexed result observed; direct availability not independently verified",
+      "reliability": "pending event-level corroboration",
+      "updateFrequency": null,
+      "automatedAccess": "not authorized until terms and limits reviewed",
+      "state": "research_candidate"
+    },
+    {
+      "name": "Cape Town Tourism",
+      "url": "https://www.capetown.travel/cape-town-summer-2026-the-official-party-guide/",
+      "country": "ZA",
+      "coverage": "Cape Town seasonal nightlife guide",
+      "language": "en",
+      "type": "official tourism editorial",
+      "observedAt": "2026-11-29T09:09:46.236Z",
+      "access": "public indexed result observed; direct availability not independently verified",
+      "reliability": "pending event-level corroboration",
+      "updateFrequency": null,
+      "automatedAccess": "not authorized until terms and limits reviewed",
+      "state": "research_candidate"
+    },
+    {
+      "name": "Shotgun",
+      "url": "https://shotgun.live/pt-br/cities/sao-paulo/techno",
+      "country": "BR",
+      "coverage": "São Paulo techno listings and displayed prices",
+      "language": "pt-BR",
+      "type": "ticketing regional endpoint",
+      "observedAt": "2026-11-29T09:09:46.236Z",
+      "access": "public indexed result observed; direct availability not independently verified",
+      "reliability": "pending event-level corroboration",
+      "updateFrequency": null,
+      "automatedAccess": "not authorized until terms and limits reviewed",
+      "state": "research_candidate"
+    }
+  ]
+}

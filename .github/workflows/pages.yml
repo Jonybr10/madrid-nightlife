@@ -38,7 +38,7 @@ jobs:
           node --check identity.js
           node --check identity-config.js
           node --check aaa-context.js
-          cp index.html agenda.json worldwide.js operations.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
+          cp index.html agenda.json worldwide.js operations.html accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
           python3 - <<'PY'
           import datetime, json, os, pathlib
           pathlib.Path('_site/operations-build.json').write_text(json.dumps({
@@ -76,6 +76,7 @@ jobs:
             cp catalog/index.json catalog/world-events.json _site/catalog/
             cp catalog/dice/*.json _site/catalog/dice/
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
+            python3 scripts/audit_intelligence_gaps.py --output _site/catalog/intelligence-gaps.json
           fi
           touch _site/.nojekyll
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt

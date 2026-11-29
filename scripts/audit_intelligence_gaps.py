@@ -33,14 +33,14 @@ def audit(root=pathlib.Path('.')):
                 if not e.get('history') and not e.get('historyStatus'): add('Historical Recovery',scope,eid,'history_unverified')
         for v in d['venues']:
             if v.get('lat') is None or v.get('lon') is None: add('Venue Intelligence',scope,v['id'],'coordinates_unknown')
-            if not v.get('address'): add('Venue Intelligence',scope,v['id'],'address_unknown')
+            if not v.get('address') or str(v['address']).strip().lower() in ('por verificar','por confirmar','pendiente','desconocido','unknown','n/a','tbc','tba'): add('Venue Intelligence',scope,v['id'],'address_unknown')
         for k in ('radar','promoters','labels','artists'):
             if not d.get(k): add({'radar':'Cultural Radar','artists':'Global Artist Intelligence','promoters':'Promoter & Label Intelligence','labels':'Promoter & Label Intelligence'}[k],scope,k,'empty_collection')
         checks.append(dict(scope=scope,events=len(d['events']),venues=len(venues),state='passed'))
     for r in graph['unresolvedIds']: add('Data Integrity','global',r['eventId'],'missing_artist:'+r['artistId'])
     for r in graph['candidateArtistEvents']: add('Interlink Engine','global',r['eventId'],'identity_review:'+r['name'])
     for g in gaps:
-        if g['process'] in ('Data Integrity','Interlink Engine'): g['priority']='P0'
+        if g['process'] in ('Data Integrity','Interlink Engine','HYPE Engine','Source Intelligence'): g['priority']='P0'
         elif g['process'] in ('Historical Recovery','Cultural Radar'): g['priority']='P2'
     gaps.sort(key=lambda g:(g['priority'],g['process'],g['id']))
     counts=dict(collections.Counter(g['process'] for g in gaps))

@@ -4,7 +4,7 @@
 const inactive=new Set(["cancelled","postponed","cancelado","aplazado"]);
 const validNum=x=>typeof x==="number"&&Number.isFinite(x);
 const coords=(lat,lon)=>validNum(lat)&&validNum(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
-const populated=x=>typeof x==="string"?x.trim().length>0:Array.isArray(x)?x.length>0:x!=null;
+const populated=x=>typeof x==="string"?x.trim().length>0&&!/^(por verificar|por confirmar|pendiente|desconocido|unknown|n\/a|tbc|tba)$/i.test(x.trim()):Array.isArray(x)?x.some(populated):x!=null;
 const idFor=(process,scope,entity,reason)=>[process,scope,entity,reason].map(encodeURIComponent).join(":");
 function run(madrid,world,previous,compute,now){
  const date=now.slice(0,10), issues=new Map(), active=new Set(), changes=[], counts={}, priorKeys=new Map();
@@ -53,7 +53,7 @@ function run(madrid,world,previous,compute,now){
      if(!populated(e.poster))gap("City Intelligence",scope,eid,"poster_unknown","P2","Public artwork link needed");
      if(validNum(e.impact?.score))c.impactMeasured++;
      if(!inactive.has(e.status)&&(e.endDate||e.date)<date){
-       if(!validNum(e.impact?.score))gap("IMPACT Engine",scope,eid,"completion_and_evidence_review","P0","Date alone cannot prove completion; local end time and observations required");
+       if(!validNum(e.impact?.score))gap("IMPACT Engine",scope,eid,"completion_and_evidence_review",(e.endDate||e.date)>=new Date(Date.parse(date+"T00:00:00Z")-7*86400000).toISOString().slice(0,10)?"P0":"P2","Date alone cannot prove completion; local end time and observations required");
        if(!e.history?.status&&!e.historyStatus)gap("Historical Recovery",scope,eid,"history_unverified","P2","Historical evidence required");
      }
    }
@@ -68,7 +68,7 @@ function run(madrid,world,previous,compute,now){
        }
      }
      if(!coords(v.lat,v.lon))c.missingCoordinatesAfter++;
-     if(!populated(v.address))gap("Venue Intelligence",scope,v.id,"address_unknown","P1","Official address required");
+     if(!populated(v.address)&&!populated(v.addressCandidate?.verifiedAddress))gap("Venue Intelligence",scope,v.id,"address_unknown","P1","Official address required");
    }
    for(const [key,process] of [["radar","Cultural Radar"],["promoters","Promoter & Label Intelligence"],["labels","Promoter & Label Intelligence"],["artists","Global Artist Intelligence"]]){
      if(!d[key]?.length)gap(process,scope,key,"empty_collection","P2","Research verified records");

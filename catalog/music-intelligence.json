@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "module": "017",
   "name": "AAA Track ID & Liveset Intelligence",
   "sources": [
@@ -1002,16 +1002,352 @@
       "access": "manual-link-only",
       "automationApproved": false,
       "verifiedAt": null
+    },
+    {
+      "id": "music-101",
+      "name": "PlayedNext",
+      "url": "https://playednext.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-102",
+      "name": "MixTracklist",
+      "url": "https://mixtracklist.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-103",
+      "name": "Dancefloor.fm",
+      "url": "https://dancefloor.fm/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-104",
+      "name": "The ID Library",
+      "url": "https://www.theidlibrary.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-105",
+      "name": "Linktree",
+      "url": "https://linktr.ee/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
     }
   ],
   "policy": {
     "additionalMonthlyBudgetEUR": 0,
     "automatedAccess": "blocked-until-source-permissions-and-cost-verified",
-    "copyright": "links and authorized embeds only; no audio rehosting"
+    "copyright": "links and authorized embeds only; no audio rehosting",
+    "canonicalArtistMatching": "Explicit catalog ID and evidence required; name matches are discovery hints only.",
+    "audioMatching": "not implemented; no audio upload or paid API"
   },
-  "lastResearchAt": null,
-  "sets": [],
-  "tracks": [],
-  "appearances": [],
-  "artistReviews": []
+  "lastResearchAt": "2026-12-01",
+  "sets": [
+    {
+      "id": "ms-central-20261009",
+      "title": "Central The Club",
+      "performedOn": "2026-10-09",
+      "venueName": "Central The Club",
+      "artistIds": [
+        "ma-matroda"
+      ],
+      "artistNames": [
+        "Matroda"
+      ],
+      "evidenceId": "e-central",
+      "sourceUrl": "https://playednext.com/mixes/392416-matroda-central-the-club-united-states-2026",
+      "status": "documented"
+    },
+    {
+      "id": "ms-ocho-20260814",
+      "title": "OCHO by Gray Area",
+      "performedOn": "2026-08-14",
+      "venueName": "Knockdown Center",
+      "artistIds": [
+        "ma-matroda"
+      ],
+      "artistNames": [
+        "Matroda"
+      ],
+      "evidenceId": "e-ocho",
+      "sourceUrl": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14",
+      "status": "documented"
+    },
+    {
+      "id": "ms-naud-2026",
+      "title": "Live From Naud St, Los Angeles",
+      "publicationDate": "2026-06-06",
+      "artistIds": [
+        "ma-san-pacho"
+      ],
+      "artistNames": [
+        "San Pacho"
+      ],
+      "evidenceId": "e-naud-date",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZIjNfph-9MI",
+      "status": "documented"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "mt-feel-alright",
+      "title": "Feel Alright (Original Mix)",
+      "status": "released",
+      "labelId": "ml-after-midnight",
+      "artistIds": [
+        "ma-matroda",
+        "ma-san-pacho",
+        "ma-after-midnight"
+      ],
+      "artistNames": [
+        "Matroda",
+        "San Pacho",
+        "AFTER MIDNIGHT"
+      ],
+      "evidenceId": "e-feel",
+      "sourceUrl": "https://www.beatport.com/track/feel-alright/26822965",
+      "playbackUrl": "https://www.beatport.com/track/feel-alright/26822965"
+    },
+    {
+      "id": "mt-hat-shades",
+      "title": "Hat & Shades",
+      "status": "released",
+      "labelId": "ml-after-midnight",
+      "artistIds": [
+        "ma-matroda",
+        "ma-san-pacho",
+        "ma-after-midnight"
+      ],
+      "artistNames": [
+        "Matroda",
+        "San Pacho",
+        "AFTER MIDNIGHT"
+      ],
+      "evidenceId": "e-project",
+      "sourceUrl": "https://www.youtube.com/watch?v=0iBHRXOHGMw",
+      "playbackUrl": "https://www.youtube.com/watch?v=0iBHRXOHGMw"
+    },
+    {
+      "id": "mt-unknown-ocho-2557",
+      "title": "ID sin identificar · OCHO 42:37",
+      "status": "unknown",
+      "artistIds": [],
+      "artistNames": [],
+      "evidenceId": "e-ocho",
+      "sourceUrl": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14"
+    }
+  ],
+  "appearances": [
+    {
+      "id": "mp-ocho-2557",
+      "setId": "ms-ocho-20260814",
+      "trackId": "mt-unknown-ocho-2557",
+      "recordingId": "mr-ocho",
+      "offsetSeconds": 2557,
+      "artistNames": [
+        "Matroda"
+      ],
+      "title": "ID sin identificar · OCHO",
+      "timestamp": "42:37",
+      "status": "documented",
+      "evidenceId": "e-ocho",
+      "sourceUrl": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14",
+      "playbackUrl": "https://www.youtube.com/watch?v=3wMquqKLT7A&t=2557s"
+    }
+  ],
+  "artistReviews": [
+    {
+      "id": "review-ma-matroda",
+      "artistId": "ma-matroda",
+      "artistName": "Matroda",
+      "status": "partial",
+      "date": "2026-12-01",
+      "note": "Initial sourced pilot; artist ID mapping and exhaustive research pending."
+    },
+    {
+      "id": "review-ma-san-pacho",
+      "artistId": "ma-san-pacho",
+      "artistName": "San Pacho",
+      "status": "partial",
+      "date": "2026-12-01",
+      "note": "Initial sourced pilot; artist ID mapping and exhaustive research pending."
+    },
+    {
+      "id": "review-ma-after-midnight",
+      "artistId": "ma-after-midnight",
+      "artistName": "AFTER MIDNIGHT",
+      "status": "partial",
+      "date": "2026-12-01",
+      "note": "Initial sourced pilot; artist ID mapping and exhaustive research pending."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e-central",
+      "sourceId": "music-101",
+      "url": "https://playednext.com/mixes/392416-matroda-central-the-club-united-states-2026",
+      "observedAt": "2026-12-01",
+      "statement": "Matroda at Central The Club, 9 October 2026; tracklist reports 33 identified tracks out of 40.",
+      "status": "documented"
+    },
+    {
+      "id": "e-ocho",
+      "sourceId": "music-003",
+      "url": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14",
+      "observedAt": "2026-12-01",
+      "statement": "Matroda at OCHO by Gray Area, Knockdown Center, 14 August 2026; unknown entry at 42:37.",
+      "status": "documented"
+    },
+    {
+      "id": "e-naud",
+      "sourceId": "music-027",
+      "url": "https://www.youtube.com/watch?v=ZIjNfph-9MI",
+      "observedAt": "2026-12-01",
+      "statement": "San Pacho Live From Naud St Los Angeles 2026, video recording.",
+      "status": "documented"
+    },
+    {
+      "id": "e-naud-date",
+      "sourceId": "music-006",
+      "url": "https://set79.com/soundcloud/sanpachomusic",
+      "observedAt": "2026-12-01",
+      "statement": "San Pacho recording listed 6 June 2026; performance date not established.",
+      "status": "documented"
+    },
+    {
+      "id": "e-feel",
+      "sourceId": "music-091",
+      "url": "https://www.beatport.com/track/feel-alright/26822965",
+      "observedAt": "2026-12-01",
+      "statement": "Feel Alright Original Mix credits Matroda, San Pacho and AFTER MIDNIGHT; label AFTER MIDNIGHT.",
+      "status": "documented"
+    },
+    {
+      "id": "e-hat",
+      "sourceId": "music-091",
+      "url": "https://www.beatport.com/label/after-midnight/175109",
+      "observedAt": "2026-12-01",
+      "statement": "Label catalogue lists Hat & Shades and Feel Alright.",
+      "status": "documented"
+    },
+    {
+      "id": "e-project",
+      "sourceId": "music-027",
+      "url": "https://www.youtube.com/watch?v=0iBHRXOHGMw",
+      "observedAt": "2026-12-01",
+      "statement": "Video title credits AFTER MIDNIGHT (Matroda & San Pacho) - Hat & Shades.",
+      "status": "documented"
+    },
+    {
+      "id": "e-san-official",
+      "sourceId": "music-105",
+      "url": "https://linktr.ee/sanpacho",
+      "observedAt": "2026-12-01",
+      "statement": "Artist link page lists Naud St set and AFTER MIDNIGHT AF:MN EP.",
+      "status": "documented"
+    }
+  ],
+  "artists": [
+    {
+      "id": "ma-matroda",
+      "name": "Matroda",
+      "kind": "artist",
+      "catalogArtistId": null,
+      "evidenceId": "e-central"
+    },
+    {
+      "id": "ma-san-pacho",
+      "name": "San Pacho",
+      "kind": "artist",
+      "catalogArtistId": null,
+      "evidenceId": "e-naud"
+    },
+    {
+      "id": "ma-after-midnight",
+      "name": "AFTER MIDNIGHT",
+      "kind": "project",
+      "catalogArtistId": null,
+      "evidenceId": "e-project"
+    }
+  ],
+  "artistMembers": [
+    {
+      "projectId": "ma-after-midnight",
+      "memberId": "ma-matroda",
+      "evidenceId": "e-project"
+    },
+    {
+      "projectId": "ma-after-midnight",
+      "memberId": "ma-san-pacho",
+      "evidenceId": "e-project"
+    }
+  ],
+  "labels": [
+    {
+      "id": "ml-after-midnight",
+      "name": "AFTER MIDNIGHT",
+      "evidenceId": "e-feel"
+    }
+  ],
+  "recordings": [
+    {
+      "id": "mr-ocho",
+      "setId": "ms-ocho-20260814",
+      "provider": "youtube",
+      "providerKey": "3wMquqKLT7A",
+      "url": "https://www.youtube.com/watch?v=3wMquqKLT7A",
+      "evidenceId": "e-ocho"
+    },
+    {
+      "id": "mr-naud",
+      "setId": "ms-naud-2026",
+      "provider": "youtube",
+      "providerKey": "ZIjNfph-9MI",
+      "url": "https://www.youtube.com/watch?v=ZIjNfph-9MI",
+      "evidenceId": "e-naud"
+    }
+  ],
+  "researchQueue": [
+    {
+      "id": "q-ma-matroda",
+      "artistId": "ma-matroda",
+      "kind": "catalog-identity-and-set-recovery",
+      "status": "pending",
+      "reason": "Match canonical AAA ID using independent evidence; review sets and IDs without automated access."
+    },
+    {
+      "id": "q-ma-san-pacho",
+      "artistId": "ma-san-pacho",
+      "kind": "catalog-identity-and-set-recovery",
+      "status": "pending",
+      "reason": "Match canonical AAA ID using independent evidence; review sets and IDs without automated access."
+    },
+    {
+      "id": "q-ma-after-midnight",
+      "artistId": "ma-after-midnight",
+      "kind": "catalog-identity-and-set-recovery",
+      "status": "pending",
+      "reason": "Match canonical AAA ID using independent evidence; review sets and IDs without automated access."
+    }
+  ]
 }

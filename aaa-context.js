@@ -205,8 +205,9 @@ function sync(){
  for(const b of nav.querySelectorAll("button[data-view]")){
   const key=b.dataset.view;if(!Object.hasOwn(metadata,key))continue;
   const old=b.querySelector(":scope > svg.ai");
-  if(old){old.replaceWith(icon(key));}
-  else if(!b.querySelector(":scope > svg.aaa-own-icon"))b.prepend(icon(key));
+  const own=b.querySelector(":scope > svg.aaa-own-icon");
+  if(old){if(own)old.remove();else old.replaceWith(icon(key));}
+  else if(!own)b.prepend(icon(key));
  }
 }
 sync();

@@ -1,0 +1,41 @@
+# TEMPLATE ONLY: not installed in .github/workflows.
+name: AAA Zero Cost Technical Audit
+on:
+  schedule:
+    - cron: '17 6 * * *'
+      timezone: Europe/Madrid
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aaa-zero-cost-technical-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event.repository.private == false && github.repository == 'Jonybr10/madrid-nightlife' && vars.AAA_ZERO_COST_TECHNICAL_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch exact public source revision without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote add origin https://github.com/Jonybr10/madrid-nightlife.git
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Test audit and check public catalog
+        run: |
+          node scripts/zero-cost-audit.cjs --self-test
+          node scripts/zero-cost-audit.cjs
+      - name: Rebuild interlink index in temporary space (no publish)
+        run: |
+          python3 scripts/build_artist_links.py --output "$RUNNER_TEMP/aaa-artist-links.json"
+      - name: Check music graph if present
+        run: |
+          if [ -f scripts/validate-music-intelligence.cjs ]; then
+            node scripts/validate-music-intelligence.cjs
+          else
+            echo 'Motor 017 not integrated in this revision; skipped, not passed.'
+          fi

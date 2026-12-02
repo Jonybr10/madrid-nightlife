@@ -15,7 +15,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    if: github.event.repository.private == false && github.repository == 'Jonybr10/madrid-nightlife'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -43,6 +45,9 @@ jobs:
           node --check scripts/master_recovery.js
           node --check scripts/impact_schedule.js
           node --check scripts/artist_identity.js
+          node scripts/zero_cost_guard.js
+          node scripts/zero-cost-audit.cjs --self-test
+          node scripts/zero-cost-audit.cjs
           node scripts/validate-music-intelligence.cjs
           cp music-intelligence.html index.html agenda.json worldwide.js operations.html operations-recovery.js accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
           python3 - <<'PY'

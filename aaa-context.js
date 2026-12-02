@@ -145,3 +145,86 @@ function decorate(root){if(!(root instanceof Element))return;const sel=".kpi,.qu
 decorate(document.body);
 new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n instanceof Element&&n!==tip&&!tip.contains(n))decorate(n);if(active&&!active.isConnected)hide();}).observe(document.body,{childList:true,subtree:true});
 })();
+
+/* AAA Visual Language v1 — original SVG geometry, no remote assets.
+   Existing navigation remains the source of truth; the guide is an optional disclosure. */
+(() => {
+"use strict";
+const glyphs=Object.freeze({
+ explore:'<path d="M12 2.5 21.5 12 12 21.5 2.5 12Z M12 7l4 9-4-2-4 2z"/><path d="M12 2.5v2M21.5 12h-2"/>',
+ map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/><circle cx="15" cy="12" r="2"/>',
+ intel:'<path d="M3 19h18M5 15l4-5 4 2 6-7M15 5h4v4"/><path d="M5 6v2M9 16v2M13 16v2"/>',
+ saved:'<path d="M5 4h14v16l-7-4-7 4zM9 9l2 2 4-4"/>',
+ directory:'<path d="M3 5h7v7H3zM14 5h7v7h-7zM3 16h7v3H3zM14 16h7v3h-7z"/>',
+ radar:'<path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8M17 4h3v3"/><circle cx="12" cy="12" r="1"/>',
+ styles:'<path d="M3 10v4M7 6v12M12 3v18M17 7v10M21 10v4"/>',
+ archive:'<path d="M3 4h18v5H3zM5 9v11h14V9M9 13h6M9 16h4"/>',
+ impact:'<path d="m13 3-9 10h7l-1 8 10-12h-7zM3 5h3M18 19h3"/>',
+ foryou:'<path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6zM8 12h2l2-3 2 5 2-2h1"/>',
+ "music-trending":'<path d="M12 3c1 4-3 6-1 9 2 0 3-2 4-4 3 3 5 5 4 9-1 5-12 6-14 0-1-3 1-7 4-9M9 18l3-3 3 3"/>',
+ "music-sets":'<path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H4zM17 13h3v6h-3zM9 15v2M12 13v6M15 15v2"/>',
+ "music-release":'<path d="M12 8v12M8 20h8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8"/><circle cx="12" cy="8" r="1"/>',
+ "music-dna":'<path d="M6 4c0 10 12 6 12 16M18 4c0 10-12 6-12 16M7 7h10M9 10h6M9 14h6M7 17h10"/>',
+ "music-identify":'<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M5 12h3l2-4 3 8 2-4h4"/>',
+ "music-foryou":'<path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6zM9 11h6M12 8v6"/>',
+ "music-connections":'<path d="M12 7v5M5 16v-4h14v4"/><circle cx="12" cy="4" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>',
+ chevron:'<path d="m9 5 7 7-7 7"/>'
+});
+const metadata=Object.freeze({
+ explore:["Explorar","Consulta la agenda y descubre eventos según tus filtros."],
+ map:["Mapa","Localiza establecimientos y explora su actividad geográfica."],
+ intel:["Inteligencia","Consulta indicadores y análisis de la escena seleccionada."],
+ saved:["Mi agenda","Recupera los eventos que has guardado."],
+ directory:["Directorio","Explora eventos, locales, promotores, fiestas y artistas."],
+ radar:["Radar","Descubre perfiles y señales culturales registradas."],
+ styles:["Estilos","Explora la clasificación musical del catálogo."],
+ archive:["Archivo","Consulta los eventos pasados que constan en el histórico."],
+ impact:["Impacto","Revisa evidencias e indicadores de repercusión disponibles."],
+ foryou:["Para ti","Descubre eventos según las señales de afinidad disponibles."]
+});
+const music=Object.freeze({
+ "music-trending":["Trending IDs","Inéditos que están apareciendo en sesiones."],
+ "music-sets":["Latest Sets","Últimas sesiones publicadas."],
+ "music-release":["Release Radar","Próximos lanzamientos y novedades."],
+ "music-dna":["Musical DNA","Explora el sonido de cada artista."],
+ "music-identify":["Identify Track","Identificación de una pista mediante referencias."],
+ "music-foryou":["AAA+++ For You","Descubrimientos adaptados a tus gustos."],
+ "music-connections":["Music Connections","Artistas, sellos y colaboraciones."]
+});
+const ns="http://www.w3.org/2000/svg";
+function icon(key){
+ if(!Object.hasOwn(glyphs,key))return null;
+ const s=document.createElementNS(ns,"svg");
+ s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");
+ s.setAttribute("class","aaa-own-icon");s.dataset.aaaIcon=key;s.innerHTML=glyphs[key];return s;
+}
+window.AAAIconography=Object.freeze({version:"1.0",icon,keys:Object.freeze(Object.keys(glyphs)),music});
+const nav=document.querySelector("nav.nav");
+if(!nav)return;
+function sync(){
+ for(const b of nav.querySelectorAll("button[data-view]")){
+  const key=b.dataset.view;if(!Object.hasOwn(metadata,key))continue;
+  const old=b.querySelector(":scope > svg.ai");
+  const own=b.querySelector(":scope > svg.aaa-own-icon");
+  if(old){if(own)old.remove();else old.replaceWith(icon(key));}
+  else if(!own)b.prepend(icon(key));
+ }
+}
+sync();
+new MutationObserver(sync).observe(nav,{childList:true,subtree:true});
+if(document.getElementById("aaa-nav-guide"))return;
+const details=document.createElement("details");details.id="aaa-nav-guide";details.className="aaa-disclosure";
+const summary=document.createElement("summary");summary.append(icon("directory"),document.createTextNode(" Guía de navegación"),icon("chevron"));
+details.append(summary);
+const list=document.createElement("div");list.className="aaa-disclosure-list";
+for(const b of nav.querySelectorAll("button[data-view]")){
+ const key=b.dataset.view,meta=metadata[key];if(!meta)continue;
+ const row=document.createElement("button");row.type="button";row.className="aaa-disclosure-row";row.dataset.tooltip=meta[1];
+ const tile=document.createElement("span");tile.className="aaa-icon-tile";tile.append(icon(key));
+ const copy=document.createElement("span");copy.className="aaa-disclosure-copy";
+ const name=document.createElement("strong");name.textContent=meta[0];const desc=document.createElement("small");desc.textContent=meta[1];copy.append(name,desc);
+ row.append(tile,copy,icon("chevron"));row.addEventListener("click",()=>{b.click();details.open=false;b.focus();});
+ list.append(row);
+}
+details.append(list);nav.after(details);
+})();

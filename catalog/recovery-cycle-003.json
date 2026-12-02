@@ -1,0 +1,273 @@
+{
+  "runId": "master-recovery-20261129-03",
+  "baseSha": "e58243a56a3a799ed9730326593cda9744ed5410",
+  "startedAt": "2026-11-29T09:21:11.344Z",
+  "finishedAt": "2026-11-29T09:21:12.763Z",
+  "before": [
+    {
+      "events": 367,
+      "venues": 113,
+      "coords": 75,
+      "address": 12,
+      "promoter": 202,
+      "price": 312,
+      "credits": 313,
+      "hype": 0
+    },
+    {
+      "events": 348,
+      "venues": 310,
+      "coords": 245,
+      "address": 237,
+      "promoter": 297,
+      "price": 203,
+      "credits": 139,
+      "hype": 0
+    }
+  ],
+  "after": [
+    {
+      "events": 367,
+      "venues": 113,
+      "coords": 73,
+      "address": 9,
+      "promoter": 202,
+      "price": 312,
+      "credits": 313,
+      "hype": 0
+    },
+    {
+      "events": 348,
+      "venues": 310,
+      "coords": 244,
+      "address": 232,
+      "promoter": 296,
+      "price": 202,
+      "credits": 137,
+      "hype": 0
+    }
+  ],
+  "changes": [
+    {
+      "scope": "madrid",
+      "collection": "venues",
+      "id": "cubierta",
+      "fields": [
+        "address",
+        "lat",
+        "lon"
+      ],
+      "sources": [
+        "https://www.2mgroup.es/recintos/la-cubierta-de-leganes",
+        "https://www.wikidata.org/wiki/Q7203684"
+      ]
+    },
+    {
+      "scope": "madrid",
+      "collection": "venues",
+      "id": "jowke",
+      "fields": [
+        "address",
+        "lat",
+        "lon",
+        "web"
+      ],
+      "sources": [
+        "https://mapcarta.com/es/W714949640",
+        "https://www.jowke.es/contacto/"
+      ]
+    },
+    {
+      "scope": "madrid",
+      "collection": "venues",
+      "id": "asociacion",
+      "fields": [
+        "address"
+      ],
+      "sources": [
+        "https://technobeatscloud.com/escena/clubes/lasociacion-es-m-madrid",
+        "https://bpm-stream.com/escena/clubs/lasociacion/"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "venues",
+      "id": "es-barcelona-input",
+      "fields": [
+        "address"
+      ],
+      "sources": [
+        "https://inputbcn.com/contact/",
+        "https://guia.barcelona.cat/es/detall/sala-input-barcelona-high-fidelity-dance-club-poble-espanyol_99400777583.html"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "venues",
+      "id": "ie-dublin-pygmalion",
+      "fields": [
+        "lat",
+        "lon",
+        "locationAccuracy",
+        "coordinates"
+      ],
+      "sources": [
+        "https://pyg.ie/",
+        "https://ireland.worldplaces.me/pubs-in-dublin/17516022-pygmalion.html"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "venues",
+      "id": "be-brussels-jalousy",
+      "fields": [
+        "address"
+      ],
+      "sources": [
+        "https://www.visit.brussels/en/visitors/venue-details.Jalousy.267982",
+        "https://www.compagnieabc.be/restaurant/jalousy/"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "venues",
+      "id": "at-vienna-oktogon-am-himmel",
+      "fields": [
+        "address"
+      ],
+      "sources": [
+        "https://himmel.at/lageplan/",
+        "https://awsmevent.com/locations/oktogon-am-himmel/"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "venues",
+      "id": "be-brussels-hexagon-brussels",
+      "fields": [
+        "address"
+      ],
+      "sources": [
+        "https://ra.co/news/85795",
+        "https://partyppl.be/en/locatie/hexagon-brussels"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "venues",
+      "id": "ar-buenos-aires-the-lift-1967",
+      "fields": [
+        "address"
+      ],
+      "sources": [
+        "https://ra.co/events/2566857",
+        "https://wonder-ticket.com/evento/droid9showcase/r8zW"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "events",
+      "id": "ra-2585511",
+      "fields": [
+        "endDate",
+        "endTime",
+        "timeZone"
+      ],
+      "sources": [
+        "https://ra.co/events/2585511"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "events",
+      "id": "ra-2587732",
+      "fields": [
+        "endDate",
+        "endTime",
+        "timeZone"
+      ],
+      "sources": [
+        "https://ra.co/events/2587732"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "events",
+      "id": "ra-2587734",
+      "fields": [
+        "time",
+        "endDate",
+        "endTime",
+        "timeZone",
+        "artists"
+      ],
+      "sources": [
+        "https://ra.co/events/2587734"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "events",
+      "id": "ra-2593472",
+      "fields": [
+        "endDate",
+        "endTime",
+        "timeZone",
+        "ticket"
+      ],
+      "sources": [
+        "https://ra.co/events/2593472",
+        "https://venti.live/evento/hiedrah-en-niceto-club"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "events",
+      "id": "ra-2566857",
+      "fields": [
+        "endDate",
+        "endTime",
+        "timeZone",
+        "ticket"
+      ],
+      "sources": [
+        "https://ra.co/events/2566857",
+        "https://wonder-ticket.com/evento/droid9showcase/r8zW"
+      ]
+    },
+    {
+      "scope": "world",
+      "collection": "events",
+      "id": "ra-2533088",
+      "fields": [
+        "time",
+        "endDate",
+        "endTime",
+        "timeZone",
+        "promoter",
+        "artists",
+        "price",
+        "currency",
+        "priceBasis",
+        "priceMax"
+      ],
+      "sources": [
+        "https://ra.co/events/2533088"
+      ]
+    }
+  ],
+  "tests": [
+    "unique IDs",
+    "valid venue references",
+    "valid date ranges",
+    "coordinate bounds",
+    "HYPE scores and history preserved"
+  ],
+  "publication": "not published; financial quota unverified",
+  "ledger": "reconcile existing issue IDs against these evidence records; no closures",
+  "cost": {
+    "authorized": 0,
+    "billed": null,
+    "newWorkflowRuns": 0
+  }
+}

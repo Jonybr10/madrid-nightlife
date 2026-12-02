@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "runId": "master-recovery-20261129-03",
+  "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153",
+  "ledgerTransitions": [
+    {
+      "id": "Venue%20Intelligence:madrid:cubierta:coordinates_unknown",
+      "scope": "madrid",
+      "entityId": "cubierta",
+      "reason": "coordinates_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://www.2mgroup.es/recintos/la-cubierta-de-leganes",
+          "https://www.wikidata.org/wiki/Q7203684"
+        ],
+        "fields": [
+          "lat",
+          "lon"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Venue%20Intelligence:madrid:jowke:coordinates_unknown",
+      "scope": "madrid",
+      "entityId": "jowke",
+      "reason": "coordinates_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://mapcarta.com/es/W714949640",
+          "https://www.jowke.es/contacto/"
+        ],
+        "fields": [
+          "lat",
+          "lon"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Venue%20Intelligence:world:es-barcelona-input:address_unknown",
+      "scope": "world",
+      "entityId": "es-barcelona-input",
+      "reason": "address_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://inputbcn.com/contact/",
+          "https://guia.barcelona.cat/es/detall/sala-input-barcelona-high-fidelity-dance-club-poble-espanyol_99400777583.html"
+        ],
+        "fields": [
+          "address"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Venue%20Intelligence:world:ie-dublin-pygmalion:coordinates_unknown",
+      "scope": "world",
+      "entityId": "ie-dublin-pygmalion",
+      "reason": "coordinates_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://pyg.ie/",
+          "https://ireland.worldplaces.me/pubs-in-dublin/17516022-pygmalion.html"
+        ],
+        "fields": [
+          "lat",
+          "lon"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Venue%20Intelligence:world:be-brussels-jalousy:address_unknown",
+      "scope": "world",
+      "entityId": "be-brussels-jalousy",
+      "reason": "address_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://www.visit.brussels/en/visitors/venue-details.Jalousy.267982",
+          "https://www.compagnieabc.be/restaurant/jalousy/"
+        ],
+        "fields": [
+          "address"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Venue%20Intelligence:world:at-vienna-oktogon-am-himmel:address_unknown",
+      "scope": "world",
+      "entityId": "at-vienna-oktogon-am-himmel",
+      "reason": "address_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://himmel.at/lageplan/",
+          "https://awsmevent.com/locations/oktogon-am-himmel/"
+        ],
+        "fields": [
+          "address"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Venue%20Intelligence:world:be-brussels-hexagon-brussels:address_unknown",
+      "scope": "world",
+      "entityId": "be-brussels-hexagon-brussels",
+      "reason": "address_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://ra.co/news/85795",
+          "https://partyppl.be/en/locatie/hexagon-brussels"
+        ],
+        "fields": [
+          "address"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Venue%20Intelligence:world:ar-buenos-aires-the-lift-1967:address_unknown",
+      "scope": "world",
+      "entityId": "ar-buenos-aires-the-lift-1967",
+      "reason": "address_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://ra.co/events/2566857",
+          "https://wonder-ticket.com/evento/droid9showcase/r8zW"
+        ],
+        "fields": [
+          "address"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Global%20Artist%20Intelligence:world:ra-2587734:credits_unknown",
+      "scope": "world",
+      "entityId": "ra-2587734",
+      "reason": "credits_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://ra.co/events/2587734"
+        ],
+        "fields": [
+          "artists"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Global%20Artist%20Intelligence:world:ra-2533088:credits_unknown",
+      "scope": "world",
+      "entityId": "ra-2533088",
+      "reason": "credits_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://ra.co/events/2533088"
+        ],
+        "fields": [
+          "artists"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Promoter%20%26%20Label%20Intelligence:world:ra-2533088:promoter_unknown",
+      "scope": "world",
+      "entityId": "ra-2533088",
+      "reason": "promoter_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://ra.co/events/2533088"
+        ],
+        "fields": [
+          "promoter"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    },
+    {
+      "id": "Ticket%20Intelligence:world:ra-2533088:price_unknown",
+      "scope": "world",
+      "entityId": "ra-2533088",
+      "reason": "price_unknown",
+      "attempts": 1,
+      "state": "source_validated_publication_pending",
+      "lastAttemptAt": "2026-11-29T09:21:12.763Z",
+      "evidence": {
+        "sources": [
+          "https://ra.co/events/2533088"
+        ],
+        "fields": [
+          "price"
+        ],
+        "sourceCommit": "85b7631c0fd81196721644a75574fd5fd7fa3153"
+      },
+      "nextAttempt": null,
+      "blocker": "Verify served catalog after permitted publication"
+    }
+  ],
+  "closed": 0,
+  "remaining": {
+    "source_validated_publication_pending": 268,
+    "pending": 3225
+  },
+  "publication": "pending",
+  "checkedAt": "2026-11-29T09:22:32.280Z"
+}

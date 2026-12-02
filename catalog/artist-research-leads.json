@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "artist-indira-paganotto-delhi-2027-01-30",
+      "artistId": "artist-indira-paganotto",
+      "date": "2027-01-30",
+      "city": "Delhi",
+      "country": "IN",
+      "status": "official_announcement_venue_unverified",
+      "source": "https://indirapaganotto.com/indira/gigs/",
+      "checkedAt": "2026-11-29T11:15:51.588Z",
+      "blocker": "Venue and event title not documented; do not publish as complete event"
+    }
+  ]
+}

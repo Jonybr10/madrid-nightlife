@@ -1,0 +1,19 @@
+"use strict";
+(function(){
+ const get=async p=>{const r=await fetch(p,{cache:"no-cache"});if(!r.ok)throw Error(p+" HTTP "+r.status);return r.json()};
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n};
+ const fmt=n=>Number.isFinite(n)?n.toLocaleString("es-ES"):"N/D";
+ function render(report,ledger,impact,build){
+  const host=document.getElementById("masterRecovery");host.replaceChildren();
+  host.append(el("h2","AAA MASTER RECOVERY · 16 motores"),el("p","Ciclo "+report.runId+" · "+report.finishedAt+" · SHA servido por esta página: "+(build?.sha||"N/D"),"muted"));
+  host.append(el("p","La salud no equivale a cobertura. Los datos en origen no constituyen cierre de una incidencia. Facturación real: "+(report.financial.accountBilledEUR??"no verificada"),"muted"));
+  const grid=el("div",null,"grid");for(const m of report.modules){const node=el("article",null,"panel");node.append(el("h3",m.name),el("p","Implementación: "+m.implementation),el("p","Salud: "+m.health,"warn"),el("p","Cobertura: "+(m.coverage?fmt(m.coverage.n)+" / "+fmt(m.coverage.d):"N/D")),el("small",m.note));node.title=m.note;grid.append(node)}host.append(grid);
+  host.append(el("h3","Incidencias persistentes"),el("p",fmt(ledger.issues.length)+" registros · "+fmt(ledger.issues.filter(g=>g.state==="source_validated_publication_pending").length)+" recuperadas en origen · "+fmt(ledger.issues.filter(g=>g.state==="closed").length)+" cerradas"));
+  const filter=el("input");filter.type="search";filter.placeholder="Filtrar motor, ID, prioridad o estado";filter.setAttribute("aria-label","Filtrar incidencias");const body=el("div");const count=el("p");const prev=el("button","Anterior"),next=el("button","Siguiente");let page=0;
+  const draw=()=>{const q=filter.value.toLowerCase(),rows=ledger.issues.filter(g=>[g.process,g.entityId,g.priority,g.state,g.reason].join(" ").toLowerCase().includes(q));const size=50,max=Math.max(0,Math.ceil(rows.length/size)-1);page=Math.min(page,max);body.replaceChildren();for(const g of rows.slice(page*size,page*size+size)){const d=el("details");d.append(el("summary",g.priority+" · "+g.process+" · "+g.entityId+" · "+g.state),el("p","Motivo: "+g.reason+" · Intentos: "+fmt(g.attempts)),el("p","Bloqueo: "+(g.blocker||"N/D")+" · Próximo intento: "+(g.nextAttempt||"N/D")));body.append(d)}count.textContent=fmt(rows.length)+" resultados · Página "+(page+1)+" / "+(max+1);prev.disabled=page===0;next.disabled=page>=max;};
+  filter.addEventListener("input",()=>{page=0;draw()});prev.addEventListener("click",()=>{page--;draw()});next.addEventListener("click",()=>{page++;draw()});host.append(filter,count,prev,next,body);draw();
+  host.append(el("h3","IMPACT · calendario de investigación"),el("p",fmt(impact.queue.length)+" revisiones programadas · "+fmt(impact.unknown.length)+" eventos sin finalización documentada. La fecha anunciada no acredita celebración."));for(const x of impact.queue)host.append(el("p",x.dueLocalDate+" · D+"+x.day+" · "+x.title+" · "+x.timeZone+" · "+x.status));
+ }
+ async function load(){try{const data=await Promise.all([get("catalog/recovery-cycle-005.json"),get("catalog/recovery-ledger.json"),get("catalog/impact-schedule.json"),get("operations-build.json").catch(()=>null)]);render(...data)}catch(e){document.getElementById("masterRecovery").textContent="Telemetría no disponible: "+e.message}}
+ const start=()=>{const host=el("section",null,"panel");host.id="masterRecovery";document.querySelector("main").append(host);load()};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();

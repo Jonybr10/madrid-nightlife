@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "runId": "master-recovery-20261129-04",
+  "baseSha": "a4cb3a79a828b332533c2b0d26558fd60d33daa0",
+  "startedAt": "2026-11-29T09:27:30.130Z",
+  "finishedAt": "2026-11-29T09:27:32.071Z",
+  "inventory": {
+    "events": 715,
+    "venues": 423,
+    "missingCoords": 317,
+    "missingAddress": 241,
+    "missingHype": 0,
+    "measuredImpact": 0,
+    "unresolvedArtistIds": 0,
+    "countries": 23,
+    "cities": 49
+  },
+  "ledger": {
+    "before": {
+      "source_validated_publication_pending": 268,
+      "pending": 3225
+    },
+    "after": {
+      "source_validated_publication_pending": 268,
+      "pending": 3307
+    },
+    "total": 3575,
+    "newIssues": 82,
+    "pendingByPriority": {
+      "P0": 133,
+      "P1": 2258,
+      "P2": 916
+    },
+    "closed": 0
+  },
+  "impact": {
+    "reviews": 18,
+    "events": 6,
+    "unscheduled": 708,
+    "measured": 0
+  },
+  "modules": [
+    {
+      "name": "Data Integrity",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 715,
+        "d": 715
+      },
+      "note": "Validación de IDs y referencias de recintos; otras validaciones pendientes"
+    },
+    {
+      "name": "Self-Healing & Gap Recovery",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 268,
+        "d": 3575
+      },
+      "note": "Recuperación en origen, no cierre"
+    },
+    {
+      "name": "Worldwide Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "23 países con eventos; no cobertura total"
+    },
+    {
+      "name": "City Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "49 ciudades internacionales con eventos"
+    },
+    {
+      "name": "Global Artist Deep Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 265,
+        "d": 715
+      },
+      "note": "Eventos con créditos; no artistas revisados"
+    },
+    {
+      "name": "Venue Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 106,
+        "d": 423
+      },
+      "note": "Recintos con coordenadas completas"
+    },
+    {
+      "name": "Promoter & Label Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 217,
+        "d": 715
+      },
+      "note": "Eventos con promotor"
+    },
+    {
+      "name": "Ticket Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 201,
+        "d": 715
+      },
+      "note": "Eventos con precio registrado"
+    },
+    {
+      "name": "HYPE Engine",
+      "implementation": "implemented",
+      "health": "yellow",
+      "coverage": {
+        "n": 715,
+        "d": 715
+      },
+      "note": "Puntuación editorial en origen; no demanda medida"
+    },
+    {
+      "name": "IMPACT Engine",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": {
+        "n": 0,
+        "d": 715
+      },
+      "note": "Eventos con puntuación medida; no mide elegibilidad"
+    },
+    {
+      "name": "Historical Recovery",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "Cobertura histórica no determinada"
+    },
+    {
+      "name": "Cultural Radar",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "15 Madrid; 0 internacional"
+    },
+    {
+      "name": "Source Intelligence",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "Registro de fuentes; disponibilidad no verificada globalmente"
+    },
+    {
+      "name": "Interlink Engine",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "0 referencias explícitas sin perfil"
+    },
+    {
+      "name": "Operations & Deployment",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "Último workflow correcto; SHA servido sin comprobar"
+    },
+    {
+      "name": "Financial Control",
+      "implementation": "partial",
+      "health": "yellow",
+      "coverage": null,
+      "note": "0 € autorizados; facturación desconocida"
+    }
+  ],
+  "changes": {
+    "eventsAdded": 0,
+    "venuesAdded": 0,
+    "eventsModified": 0,
+    "venuesModified": 0
+  },
+  "tests": [
+    "catalogs unchanged",
+    "idempotent recovery at fixed timestamp",
+    "unique impact review IDs",
+    "18 scheduled reviews",
+    "local calendar timezone fixture"
+  ],
+  "deployment": {
+    "state": "not_published",
+    "lastSuccessfulRun": 46245566866,
+    "servedSha": null
+  },
+  "financial": {
+    "authorizedAdditionalEUR": 0,
+    "accountBilledEUR": null,
+    "newWorkflowRuns": 0
+  },
+  "eta": null
+}

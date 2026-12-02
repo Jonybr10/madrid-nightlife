@@ -1,0 +1,1353 @@
+{
+  "version": 2,
+  "module": "017",
+  "name": "AAA Track ID & Liveset Intelligence",
+  "sources": [
+    {
+      "id": "music-001",
+      "name": "1001Tracklists",
+      "url": "https://www.1001tracklists.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-002",
+      "name": "MixesDB",
+      "url": "https://www.mixesdb.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-003",
+      "name": "WhatsTheID",
+      "url": "https://whatstheid.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-004",
+      "name": "LivesetDB",
+      "url": "https://livesetdb.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-005",
+      "name": "TrackID.net",
+      "url": "https://trackid.net/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-006",
+      "name": "Set79",
+      "url": "https://set79.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-007",
+      "name": "Djooni",
+      "url": "https://www.djooni.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-008",
+      "name": "TrackID.ninja",
+      "url": "https://trackid.ninja/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-009",
+      "name": "Mixinout",
+      "url": "https://www.mixinout.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-010",
+      "name": "MixID",
+      "url": "https://www.mixid.fm/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-011",
+      "name": "MixGoat",
+      "url": "https://www.mixgoat.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-012",
+      "name": "CrateWire",
+      "url": "https://cratewire.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-013",
+      "name": "Track-ID Club",
+      "url": "https://track-id.club/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-014",
+      "name": "Meloviq",
+      "url": "https://meloviq.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-015",
+      "name": "Ryser",
+      "url": "https://ryser.id/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-016",
+      "name": "Setlist.id",
+      "url": "https://setlist.id/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-017",
+      "name": "Trakd",
+      "url": "https://trakthat.app/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-018",
+      "name": "Dub Hub",
+      "url": "https://www.dubhub.uk/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-019",
+      "name": "Nine71 Charts",
+      "url": "https://nine71charts.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-020",
+      "name": "Traklyst",
+      "url": "https://traklyst.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-021",
+      "name": "Shazam",
+      "url": "https://www.shazam.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-022",
+      "name": "SoundHound",
+      "url": "https://www.soundhound.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-023",
+      "name": "AHA Music",
+      "url": "https://www.aha-music.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-024",
+      "name": "WatZatSong",
+      "url": "https://www.watzatsong.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-025",
+      "name": "Reddit Identify This Track",
+      "url": "https://www.reddit.com/r/IdentifyThisTrack/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-026",
+      "name": "SoundCloud",
+      "url": "https://soundcloud.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-027",
+      "name": "YouTube",
+      "url": "https://www.youtube.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-028",
+      "name": "Mixcloud",
+      "url": "https://www.mixcloud.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-029",
+      "name": "HearThis",
+      "url": "https://hearthis.at/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-030",
+      "name": "Apple Music",
+      "url": "https://music.apple.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-031",
+      "name": "Spotify",
+      "url": "https://open.spotify.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-032",
+      "name": "Mixing.dj",
+      "url": "https://mixing.dj/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-033",
+      "name": "Global Sets",
+      "url": "https://www.global-sets.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-034",
+      "name": "LiveSets",
+      "url": "https://livesets.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-035",
+      "name": "Videojam",
+      "url": "https://videojam.live/dj-sets",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-036",
+      "name": "Tube.yt",
+      "url": "https://tube.yt/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-037",
+      "name": "The Cat Rave",
+      "url": "https://thecatrave.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-038",
+      "name": "TOPDJ",
+      "url": "https://topdj.net/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-039",
+      "name": "Internet Archive",
+      "url": "https://archive.org/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-040",
+      "name": "Podbean",
+      "url": "https://www.podbean.com/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-041",
+      "name": "Boiler Room",
+      "url": "https://boilerroom.tv/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-042",
+      "name": "HÖR Berlin",
+      "url": "https://hoer.live/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-043",
+      "name": "Cercle",
+      "url": "https://www.cercle.io/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-044",
+      "name": "Mixmag",
+      "url": "https://mixmag.net/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-045",
+      "name": "DJ Mag",
+      "url": "https://djmag.com/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-046",
+      "name": "RTS.FM",
+      "url": "https://rts.fm/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-047",
+      "name": "Keep Hush",
+      "url": "https://keephush.net/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-048",
+      "name": "The Mudd Show",
+      "url": "https://www.youtube.com/@THEMUDDSHOW",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-049",
+      "name": "My Analog Journal",
+      "url": "https://www.youtube.com/@MyAnalogJournal",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-050",
+      "name": "Beatport video",
+      "url": "https://www.youtube.com/@beatport",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-051",
+      "name": "Groove Cartel",
+      "url": "https://thegroovecartel.com/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-052",
+      "name": "UKF",
+      "url": "https://ukf.com/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-053",
+      "name": "Yoyaku",
+      "url": "https://www.yoyaku.io/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-054",
+      "name": "Elevator Music",
+      "url": "https://www.youtube.com/results?search_query=Elevator+Music+DJ+sets",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-055",
+      "name": "DEF TV",
+      "url": "https://www.youtube.com/@DEFGlobal",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-056",
+      "name": "MixMix TV",
+      "url": "https://www.youtube.com/results?search_query=MixMix+TV+DJ+sets",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-057",
+      "name": "STVOL TV",
+      "url": "https://www.youtube.com/results?search_query=STVOL+TV+DJ+sets",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-058",
+      "name": "Club Space",
+      "url": "https://www.clubspace.com/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-059",
+      "name": "Intercell",
+      "url": "https://www.intercell.events/",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-060",
+      "name": "Antídoto Club",
+      "url": "https://www.youtube.com/results?search_query=Antidoto+Club+DJ+sets",
+      "category": "video",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-061",
+      "name": "NTS Radio",
+      "url": "https://www.nts.live/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-062",
+      "name": "Rinse FM",
+      "url": "https://rinse.fm/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-063",
+      "name": "Rinse France",
+      "url": "https://rinse.fr/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-064",
+      "name": "The Lot Radio",
+      "url": "https://www.thelotradio.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-065",
+      "name": "Kiosk Radio",
+      "url": "https://kioskradio.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-066",
+      "name": "Refuge Worldwide",
+      "url": "https://refugeworldwide.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-067",
+      "name": "Balamii",
+      "url": "https://www.balamii.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-068",
+      "name": "BBC Radio 1",
+      "url": "https://www.bbc.co.uk/sounds",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-069",
+      "name": "Worldwide FM",
+      "url": "https://worldwidefm.net/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-070",
+      "name": "Dublab",
+      "url": "https://www.dublab.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-071",
+      "name": "Radio Raheem",
+      "url": "https://www.radioraheem.it/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-072",
+      "name": "Radio Alhara",
+      "url": "https://www.radioalhara.net/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-073",
+      "name": "Seoul Community Radio",
+      "url": "https://www.seoulcommunityradio.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-074",
+      "name": "Hong Kong Community Radio",
+      "url": "https://www.hkcr.live/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-075",
+      "name": "Boxout.fm",
+      "url": "https://boxout.fm/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-076",
+      "name": "Ibiza Global Radio",
+      "url": "https://ibizaglobalradio.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-077",
+      "name": "Ibiza Sonica",
+      "url": "https://ibizasonica.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-078",
+      "name": "DI.FM",
+      "url": "https://www.di.fm/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-079",
+      "name": "Proton Radio",
+      "url": "https://www.protonradio.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-080",
+      "name": "Tomorrowland One World Radio",
+      "url": "https://www.tomorrowland.com/",
+      "category": "radio",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-081",
+      "name": "Tomorrowland",
+      "url": "https://www.youtube.com/@tomorrowland",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-082",
+      "name": "Ultra Music Festival",
+      "url": "https://www.youtube.com/@UMFTV",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-083",
+      "name": "Awakenings",
+      "url": "https://www.awakenings.com/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-084",
+      "name": "Time Warp",
+      "url": "https://www.time-warp.de/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-085",
+      "name": "Dekmantel",
+      "url": "https://www.dekmantelfestival.com/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-086",
+      "name": "Insomniac",
+      "url": "https://www.insomniac.com/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-087",
+      "name": "EXIT Festival",
+      "url": "https://www.exitfest.org/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-088",
+      "name": "Rampage",
+      "url": "https://www.rampage.eu/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-089",
+      "name": "Q-dance",
+      "url": "https://www.q-dance.com/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-090",
+      "name": "Amsterdam Dance Event",
+      "url": "https://www.amsterdam-dance-event.nl/",
+      "category": "festivals",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-091",
+      "name": "Beatport",
+      "url": "https://www.beatport.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-092",
+      "name": "Traxsource",
+      "url": "https://www.traxsource.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-093",
+      "name": "Bandcamp",
+      "url": "https://bandcamp.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-094",
+      "name": "Discogs",
+      "url": "https://www.discogs.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-095",
+      "name": "Resident Advisor",
+      "url": "https://ra.co/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-096",
+      "name": "Juno Download",
+      "url": "https://www.junodownload.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-097",
+      "name": "Songstats",
+      "url": "https://songstats.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-098",
+      "name": "BeatStats",
+      "url": "https://www.beatstats.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-099",
+      "name": "MusicBrainz",
+      "url": "https://musicbrainz.org/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-100",
+      "name": "Instagram",
+      "url": "https://www.instagram.com/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-101",
+      "name": "PlayedNext",
+      "url": "https://playednext.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-102",
+      "name": "MixTracklist",
+      "url": "https://mixtracklist.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-103",
+      "name": "Dancefloor.fm",
+      "url": "https://dancefloor.fm/",
+      "category": "sets",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-104",
+      "name": "The ID Library",
+      "url": "https://www.theidlibrary.com/",
+      "category": "ids-tracklists",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    },
+    {
+      "id": "music-105",
+      "name": "Linktree",
+      "url": "https://linktr.ee/",
+      "category": "releases",
+      "status": "candidate",
+      "access": "manual-link-only",
+      "automationApproved": false,
+      "verifiedAt": null
+    }
+  ],
+  "policy": {
+    "additionalMonthlyBudgetEUR": 0,
+    "automatedAccess": "blocked-until-source-permissions-and-cost-verified",
+    "copyright": "links and authorized embeds only; no audio rehosting",
+    "canonicalArtistMatching": "Explicit catalog ID and evidence required; name matches are discovery hints only.",
+    "audioMatching": "not implemented; no audio upload or paid API"
+  },
+  "lastResearchAt": "2026-12-01",
+  "sets": [
+    {
+      "id": "ms-central-20261009",
+      "title": "Central The Club",
+      "performedOn": "2026-10-09",
+      "venueName": "Central The Club",
+      "artistIds": [
+        "ma-matroda"
+      ],
+      "artistNames": [
+        "Matroda"
+      ],
+      "evidenceId": "e-central",
+      "sourceUrl": "https://playednext.com/mixes/392416-matroda-central-the-club-united-states-2026",
+      "status": "documented"
+    },
+    {
+      "id": "ms-ocho-20260814",
+      "title": "OCHO by Gray Area",
+      "performedOn": "2026-08-14",
+      "venueName": "Knockdown Center",
+      "artistIds": [
+        "ma-matroda"
+      ],
+      "artistNames": [
+        "Matroda"
+      ],
+      "evidenceId": "e-ocho",
+      "sourceUrl": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14",
+      "status": "documented"
+    },
+    {
+      "id": "ms-naud-2026",
+      "title": "Live From Naud St, Los Angeles",
+      "publicationDate": "2026-06-06",
+      "artistIds": [
+        "ma-san-pacho"
+      ],
+      "artistNames": [
+        "San Pacho"
+      ],
+      "evidenceId": "e-naud-date",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZIjNfph-9MI",
+      "status": "documented"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "mt-feel-alright",
+      "title": "Feel Alright (Original Mix)",
+      "status": "released",
+      "labelId": "ml-after-midnight",
+      "artistIds": [
+        "ma-matroda",
+        "ma-san-pacho",
+        "ma-after-midnight"
+      ],
+      "artistNames": [
+        "Matroda",
+        "San Pacho",
+        "AFTER MIDNIGHT"
+      ],
+      "evidenceId": "e-feel",
+      "sourceUrl": "https://www.beatport.com/track/feel-alright/26822965",
+      "playbackUrl": "https://www.beatport.com/track/feel-alright/26822965"
+    },
+    {
+      "id": "mt-hat-shades",
+      "title": "Hat & Shades",
+      "status": "released",
+      "labelId": "ml-after-midnight",
+      "artistIds": [
+        "ma-matroda",
+        "ma-san-pacho",
+        "ma-after-midnight"
+      ],
+      "artistNames": [
+        "Matroda",
+        "San Pacho",
+        "AFTER MIDNIGHT"
+      ],
+      "evidenceId": "e-project",
+      "sourceUrl": "https://www.youtube.com/watch?v=0iBHRXOHGMw",
+      "playbackUrl": "https://www.youtube.com/watch?v=0iBHRXOHGMw"
+    },
+    {
+      "id": "mt-unknown-ocho-2557",
+      "title": "ID sin identificar · OCHO 42:37",
+      "status": "unknown",
+      "artistIds": [],
+      "artistNames": [],
+      "evidenceId": "e-ocho",
+      "sourceUrl": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14"
+    }
+  ],
+  "appearances": [
+    {
+      "id": "mp-ocho-2557",
+      "setId": "ms-ocho-20260814",
+      "trackId": "mt-unknown-ocho-2557",
+      "recordingId": "mr-ocho",
+      "offsetSeconds": 2557,
+      "artistNames": [
+        "Matroda"
+      ],
+      "title": "ID sin identificar · OCHO",
+      "timestamp": "42:37",
+      "status": "documented",
+      "evidenceId": "e-ocho",
+      "sourceUrl": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14",
+      "playbackUrl": "https://www.youtube.com/watch?v=3wMquqKLT7A&t=2557s"
+    }
+  ],
+  "artistReviews": [
+    {
+      "id": "review-ma-matroda",
+      "artistId": "ma-matroda",
+      "artistName": "Matroda",
+      "status": "partial",
+      "date": "2026-12-01",
+      "note": "Initial sourced pilot; artist ID mapping and exhaustive research pending."
+    },
+    {
+      "id": "review-ma-san-pacho",
+      "artistId": "ma-san-pacho",
+      "artistName": "San Pacho",
+      "status": "partial",
+      "date": "2026-12-01",
+      "note": "Initial sourced pilot; artist ID mapping and exhaustive research pending."
+    },
+    {
+      "id": "review-ma-after-midnight",
+      "artistId": "ma-after-midnight",
+      "artistName": "AFTER MIDNIGHT",
+      "status": "partial",
+      "date": "2026-12-01",
+      "note": "Initial sourced pilot; artist ID mapping and exhaustive research pending."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e-central",
+      "sourceId": "music-101",
+      "url": "https://playednext.com/mixes/392416-matroda-central-the-club-united-states-2026",
+      "observedAt": "2026-12-01",
+      "statement": "Matroda at Central The Club, 9 October 2026; tracklist reports 33 identified tracks out of 40.",
+      "status": "documented"
+    },
+    {
+      "id": "e-ocho",
+      "sourceId": "music-003",
+      "url": "https://whatstheid.com/mix/youtube/3wMquqKLT7A/matroda-at-ocho-by-gray-area-knockdown-center-new-york-united-states-2026-08-14",
+      "observedAt": "2026-12-01",
+      "statement": "Matroda at OCHO by Gray Area, Knockdown Center, 14 August 2026; unknown entry at 42:37.",
+      "status": "documented"
+    },
+    {
+      "id": "e-naud",
+      "sourceId": "music-027",
+      "url": "https://www.youtube.com/watch?v=ZIjNfph-9MI",
+      "observedAt": "2026-12-01",
+      "statement": "San Pacho Live From Naud St Los Angeles 2026, video recording.",
+      "status": "documented"
+    },
+    {
+      "id": "e-naud-date",
+      "sourceId": "music-006",
+      "url": "https://set79.com/soundcloud/sanpachomusic",
+      "observedAt": "2026-12-01",
+      "statement": "San Pacho recording listed 6 June 2026; performance date not established.",
+      "status": "documented"
+    },
+    {
+      "id": "e-feel",
+      "sourceId": "music-091",
+      "url": "https://www.beatport.com/track/feel-alright/26822965",
+      "observedAt": "2026-12-01",
+      "statement": "Feel Alright Original Mix credits Matroda, San Pacho and AFTER MIDNIGHT; label AFTER MIDNIGHT.",
+      "status": "documented"
+    },
+    {
+      "id": "e-hat",
+      "sourceId": "music-091",
+      "url": "https://www.beatport.com/label/after-midnight/175109",
+      "observedAt": "2026-12-01",
+      "statement": "Label catalogue lists Hat & Shades and Feel Alright.",
+      "status": "documented"
+    },
+    {
+      "id": "e-project",
+      "sourceId": "music-027",
+      "url": "https://www.youtube.com/watch?v=0iBHRXOHGMw",
+      "observedAt": "2026-12-01",
+      "statement": "Video title credits AFTER MIDNIGHT (Matroda & San Pacho) - Hat & Shades.",
+      "status": "documented"
+    },
+    {
+      "id": "e-san-official",
+      "sourceId": "music-105",
+      "url": "https://linktr.ee/sanpacho",
+      "observedAt": "2026-12-01",
+      "statement": "Artist link page lists Naud St set and AFTER MIDNIGHT AF:MN EP.",
+      "status": "documented"
+    }
+  ],
+  "artists": [
+    {
+      "id": "ma-matroda",
+      "name": "Matroda",
+      "kind": "artist",
+      "catalogArtistId": null,
+      "evidenceId": "e-central"
+    },
+    {
+      "id": "ma-san-pacho",
+      "name": "San Pacho",
+      "kind": "artist",
+      "catalogArtistId": null,
+      "evidenceId": "e-naud"
+    },
+    {
+      "id": "ma-after-midnight",
+      "name": "AFTER MIDNIGHT",
+      "kind": "project",
+      "catalogArtistId": null,
+      "evidenceId": "e-project"
+    }
+  ],
+  "artistMembers": [
+    {
+      "projectId": "ma-after-midnight",
+      "memberId": "ma-matroda",
+      "evidenceId": "e-project"
+    },
+    {
+      "projectId": "ma-after-midnight",
+      "memberId": "ma-san-pacho",
+      "evidenceId": "e-project"
+    }
+  ],
+  "labels": [
+    {
+      "id": "ml-after-midnight",
+      "name": "AFTER MIDNIGHT",
+      "evidenceId": "e-feel"
+    }
+  ],
+  "recordings": [
+    {
+      "id": "mr-ocho",
+      "setId": "ms-ocho-20260814",
+      "provider": "youtube",
+      "providerKey": "3wMquqKLT7A",
+      "url": "https://www.youtube.com/watch?v=3wMquqKLT7A",
+      "evidenceId": "e-ocho"
+    },
+    {
+      "id": "mr-naud",
+      "setId": "ms-naud-2026",
+      "provider": "youtube",
+      "providerKey": "ZIjNfph-9MI",
+      "url": "https://www.youtube.com/watch?v=ZIjNfph-9MI",
+      "evidenceId": "e-naud"
+    }
+  ],
+  "researchQueue": [
+    {
+      "id": "q-ma-matroda",
+      "artistId": "ma-matroda",
+      "kind": "catalog-identity-and-set-recovery",
+      "status": "pending",
+      "reason": "Match canonical AAA ID using independent evidence; review sets and IDs without automated access."
+    },
+    {
+      "id": "q-ma-san-pacho",
+      "artistId": "ma-san-pacho",
+      "kind": "catalog-identity-and-set-recovery",
+      "status": "pending",
+      "reason": "Match canonical AAA ID using independent evidence; review sets and IDs without automated access."
+    },
+    {
+      "id": "q-ma-after-midnight",
+      "artistId": "ma-after-midnight",
+      "kind": "catalog-identity-and-set-recovery",
+      "status": "pending",
+      "reason": "Match canonical AAA ID using independent evidence; review sets and IDs without automated access."
+    }
+  ]
+}

@@ -160,3 +160,5 @@
 .aaa-profile-follow button{display:inline-flex;align-items:center;gap:7px}
 .aaa-profile-follow button svg{width:16px;height:16px}
 @media(prefers-reduced-motion:no-preference){.aaa-lineup-card{transition:background .18s ease,border-color .18s ease}}
+
+.nav .aaa-music-nav{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid transparent;border-radius:8px;padding:8px 13px;color:var(--accent);font-weight:600;text-decoration:none}.nav .aaa-music-nav:hover,.nav .aaa-music-nav:focus-visible{border-color:var(--accent);background:#d2b98a12}

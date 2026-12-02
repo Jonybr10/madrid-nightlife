@@ -7,3 +7,6 @@ ChatGPT Hub: public-source investigation, evidence/identity decisions, HYPE/IMPA
 
 ## Tests
 Run node scripts/zero-cost-audit.cjs --self-test and node scripts/zero-cost-audit.cjs; run python3 scripts/build_artist_links.py --output /tmp/aaa-artist-links.json. Positive, invalid-reference/duplicate and candidate fixtures must pass. Real catalog and end-to-end Actions run pending. Do not disable existing Hub work until an actual workflow run and per-module verification demonstrate parity. Scheduling target 06:17 Europe/Madrid; may be delayed. Do not change main or production while financial protection is unresolved.
+
+## Integración 02/12/2026
+El workflow existente de Pages incorpora las comprobaciones deterministas de catálogo y música; no se instala el cron alternativo. Evidencia manual del titular: GitHub Actions con consumo facturable cero y presupuestos de gasto bloqueados a cero. La publicación ordinaria mantiene runner estándar público, retención de un día y límite preventivo de tamaño de artefacto. La ejecución real y su resultado se comprueban en Actions; no se presume paridad de investigación ni facturación futura.

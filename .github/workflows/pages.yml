@@ -43,7 +43,8 @@ jobs:
           node --check scripts/master_recovery.js
           node --check scripts/impact_schedule.js
           node --check scripts/artist_identity.js
-          cp index.html agenda.json worldwide.js operations.html operations-recovery.js accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
+          node scripts/validate-music-intelligence.cjs
+          cp music-intelligence.html index.html agenda.json worldwide.js operations.html operations-recovery.js accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
           python3 - <<'PY'
           import datetime, json, os, pathlib
           pathlib.Path('_site/operations-build.json').write_text(json.dumps({
@@ -78,7 +79,7 @@ jobs:
           print('DICE catalog and international event references validated')
           PY
             mkdir -p _site/catalog/dice
-            cp catalog/index.json catalog/world-events.json catalog/recovery-ledger.json catalog/recovery-cycle.json catalog/recovery-cycle-004.json catalog/recovery-cycle-005.json catalog/artist-identity-crosswalk.json catalog/artist-research-index.json catalog/artist-research-leads.json catalog/artist-research-progress.json catalog/source-candidates.json _site/catalog/
+            cp catalog/index.json catalog/world-events.json catalog/recovery-ledger.json catalog/recovery-cycle.json catalog/recovery-cycle-004.json catalog/recovery-cycle-005.json catalog/artist-identity-crosswalk.json catalog/artist-research-index.json catalog/artist-research-leads.json catalog/artist-research-progress.json catalog/source-candidates.json catalog/music-intelligence.json catalog/master-recovery-report.json catalog/recovery-cycle-003.json catalog/recovery-cycle-003-ledger.json _site/catalog/
             cp catalog/dice/*.json _site/catalog/dice/
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
             node scripts/artist_identity.js agenda.json catalog/world-events.json catalog/artist-identity-crosswalk.json catalog/artist-research-progress.json _site/catalog/artist-links.json
@@ -86,6 +87,8 @@ jobs:
             python3 scripts/audit_intelligence_gaps.py --output _site/catalog/intelligence-gaps.json
             node scripts/impact_schedule.js _site/agenda.json _site/catalog/world-events.json _site/catalog/impact-schedule.json
           fi
+          # Conservative artifact-size guard, no paid infrastructure.
+          test "$(du -sb _site | cut -f1)" -lt 20000000
           touch _site/.nojekyll
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
       - uses: actions/configure-pages@v5

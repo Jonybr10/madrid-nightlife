@@ -149,3 +149,14 @@
  @keyframes aaa-detail-enter{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){#detail[open]{animation:none!important}.aaa-detail-chevron,.aaa-artist-event,.aaa-detail-section>summary{transition:none!important}}
+
+
+.aaa-lineup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.aaa-lineup-card{display:flex;align-items:center;gap:10px;min-height:64px;min-width:0;padding:10px;text-align:left;background:#17191d;border:1px solid var(--aaa-detail-line);border-radius:10px;color:var(--text);font:inherit}
+.aaa-lineup-copy{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
+.aaa-lineup-copy strong{font-size:13px;font-weight:650;line-height:1.35}
+.aaa-lineup-copy small{font-size:10px;color:var(--muted)}
+.aaa-lineup-card:not(.is-static):hover,.aaa-lineup-card:not(.is-static):focus-visible{border-color:var(--accent);background:#d2b98a09}
+.aaa-profile-follow button{display:inline-flex;align-items:center;gap:7px}
+.aaa-profile-follow button svg{width:16px;height:16px}
+@media(prefers-reduced-motion:no-preference){.aaa-lineup-card{transition:background .18s ease,border-color .18s ease}}

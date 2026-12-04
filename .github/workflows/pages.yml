@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event.repository.private == false && github.repository == 'Jonybr10/madrid-nightlife'
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false && github.repository == 'Jonybr10/madrid-nightlife'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -96,12 +96,55 @@ jobs:
           test "$(du -sb _site | cut -f1)" -lt 20000000
           touch _site/.nojekyll
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+
+      # Only the repository owner should provide this Actions variable.
+      # Verify actual account settings first, then record:
+      # {"checkedAt":"<UTC ISO timestamp>","spendBlocked":true,"storageUsedBytes":0,
+      #  "storageLimitBytes":500000000,"paidDependency":false,"workflowReviewed":true}
+      # The numbers above are examples, not observations. Never include billing documents or identifiers.
+      - name: Evaluate current zero-cost evidence before publishing
+        id: cost_evidence
+        env:
+          AAA_PAGES_COST_EVIDENCE: ${{ vars.AAA_PAGES_COST_EVIDENCE }}
+        run: |
+          AAA_PROJECTED_ARTIFACT_BYTES="$(du -sb _site | cut -f1)" node <<'JS'
+          const fs = require('node:fs');
+          const { evaluate } = require('./scripts/zero_cost_guard.js');
+          let evidence;
+          try {
+            evidence = JSON.parse(process.env.AAA_PAGES_COST_EVIDENCE || 'null');
+          } catch {
+            // Invalid evidence must never authorize publication.
+          }
+          const valid = evidence !== null && typeof evidence === 'object' && !Array.isArray(evidence);
+          const result = valid ? evaluate({
+            authorizedEUR: 0,
+            operation: 'pages',
+            publicRepo: true, // enforced by the job condition
+            runner: 'ubuntu-latest', // declared by this job
+            paidDependency: evidence.paidDependency,
+            spendBlocked: evidence.spendBlocked,
+            checkedAt: evidence.checkedAt,
+            storageUsedBytes: evidence.storageUsedBytes,
+            storageLimitBytes: evidence.storageLimitBytes,
+            projectedArtifactBytes: Number(process.env.AAA_PROJECTED_ARTIFACT_BYTES),
+            workflowReviewed: evidence.workflowReviewed
+          }) : { eligible: false, reasons: ['evidence_missing_or_invalid'] };
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `eligible=${result.eligible}\n`);
+          const status = result.eligible ? 'eligible to publish' : `validation only; publication skipped (${result.reasons.join(', ')})`;
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### AAA zero-cost check\n${status}\n`);
+          console.log(status);
+          JS
+
       - uses: actions/configure-pages@v5
+        if: steps.cost_evidence.outputs.eligible == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.cost_evidence.outputs.eligible == 'true'
         with:
           path: _site
           retention-days: 1
       - name: Wait for Pages artifact metadata
+        if: steps.cost_evidence.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -113,4 +156,5 @@ jobs:
           echo 'Pages artifact metadata not visible after bounded retry' >&2
           exit 1
       - uses: actions/deploy-pages@v4
+        if: steps.cost_evidence.outputs.eligible == 'true'
         id: deployment

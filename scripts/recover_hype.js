@@ -18,7 +18,7 @@ for(let i=0;i<world.events.length;i++){
  if(validScore(e.hype))continue;
  const result=compute(events[i],data);
  assert(Number.isFinite(result.score)&&result.score>=0&&result.score<=100);
- assert(result.measuredCoverage<=result.coverage&&result.coverage<=100);
+ assert(Number.isFinite(result.measuredCoverage)&&Number.isFinite(result.coverage)&&result.measuredCoverage>=0&&result.measuredCoverage<=result.coverage&&result.coverage<=100);
  e.hype=result.score;e.hypeCoverage=result.coverage;e.hypeDetails=result;
  e.hypeHistory=[...(e.hypeHistory||[]),{date:model.asOf,score:result.score,coverage:result.coverage,measuredCoverage:result.measuredCoverage,version:result.version,stage:result.stage}];
  calculated++;

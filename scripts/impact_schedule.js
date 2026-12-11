@@ -9,7 +9,7 @@ function buildImpact(m,w,now){
   if(!e.endDate||!/^([01]\d|2[0-3]):[0-5]\d$/.test(e.endTime||"")||!e.timeZone){unknown.push({scope,eventId:e.id,reason:"missing explicit local end date/time or IANA timezone"});continue;}
   let today;try{today=localDate(now,e.timeZone);add(e.endDate,0)}catch{unknown.push({scope,eventId:e.id,reason:"invalid local end or timezone"});continue;}
   for(const day of [1,3,7]){
-   const due=add(e.endDate,day),done=(e.impact?.reviews||[]).find(x=>x&&x.day===day&&Array.isArray(x.evidence)&&x.evidence.some(v=>typeof v==="string"?/^https:\/\//.test(v):v&&typeof v.source==="string"&&/^https:\/\//.test(v.source))&&Number.isFinite(Date.parse(x.completedAt))&&Date.parse(x.completedAt)<=Date.parse(now)&&localDate(x.completedAt,e.timeZone)>=due);
+   const due=add(e.endDate,day),done=(Array.isArray(e.impact?.reviews)?e.impact.reviews:[]).find(x=>x&&x.day===day&&Array.isArray(x.evidence)&&x.evidence.some(v=>typeof v==="string"?/^https:\/\//.test(v):v&&typeof v.source==="string"&&/^https:\/\//.test(v.source))&&Number.isFinite(Date.parse(x.completedAt))&&Date.parse(x.completedAt)<=Date.parse(now)&&localDate(x.completedAt,e.timeZone)>=due);
    queue.push({id:scope+":"+e.id+":D+"+day,scope,eventId:e.id,title:e.title,timeZone:e.timeZone,scheduledEndDate:e.endDate,scheduledEndTime:e.endTime,day,dueLocalDate:due,status:done?"reviewed":due>today?"scheduled":due===today?"due":"overdue",celebration:e.history?.status==="held"||e.historyStatus==="held"?"documented":"not_confirmed",score:typeof e.impact?.score==="number"&&Number.isFinite(e.impact.score)&&e.impact.score>=0&&e.impact.score<=100?e.impact.score:null,source:e.source||null});
   }
  }

@@ -1,0 +1,12 @@
+# Private AAA Command Center
+
+Public web roots contain only the generic client. Do not copy any Bridge document, snapshot, account identity, service credential, private log, or evidence into Git or Pages. A login button and noindex are not authorization. The release gate requires a successful real Google owner read, unsigned HTTP requests denied at both the RPC and table, a non-owner simulation against the production RLS, and a review of the Pages artifact and actual cost protections. Do not admit additional Google accounts just to create a test.
+
+## Read and write contract
+- public.aaa_command_center_snapshot() takes no arguments and returns a nullable JSON v1 materialized snapshot. It uses caller privileges and an owner-bound RLS policy, with no grants to anonymous callers or browser writes.
+- database/command-center-owner-policy.sql matches the production migration. Keep only the independently verified Auth UUID bound by a trusted operator; never use a public identity or user-editable metadata. An index enforces a single owner.
+- scripts/test-command-center-policy.sql creates and evaluates a small fixture within an explicitly rolled-back transaction. It verifies isolation and role grants, not a real OAuth session. Run only on a test or clean staging database with the Supabase ACLs. Production preflight additionally uses a real owner read and unauthenticated network tests. The non-owner SQL test is an authorization test, not a second OAuth login.
+- Snapshot writes are exclusively server/operator-side. The existing Hub is configured to update bounded, timestamped changes from verified Bridge and public sources, with a stale-write check and no change of owner. Do not add a new scheduled task or an ingest endpoint with browser credentials. Store a historical point only if numeric inputs and scope are comparable; report missing data as N/D. Do not send private content to GitHub.
+- Localhost file import is explicitly temporary, in memory, and independent of the intended production read. The live client refreshes only when enabled and authorized. Publishing Pages must never substitute an open snapshot for private ACLs.
+
+The OAuth session is stored in this tab, not in site-wide persistent storage; a new tab or device may need a fresh Google sign-in. Google accepts only the owner test account. The frontend polls while visible; Hub snapshots update only when verified information changes, not on each UI refresh.

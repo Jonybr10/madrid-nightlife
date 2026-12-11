@@ -39,6 +39,7 @@ jobs:
           PY
           mkdir -p _site
           node --check identity.js
+          node scripts/test-command-center.cjs
           node --check identity-config.js
           node --check aaa-context.js
           node --check operations-recovery.js
@@ -54,6 +55,8 @@ jobs:
           node scripts/zero-cost-audit.cjs --self-test
           node scripts/zero-cost-audit.cjs
           node scripts/validate-music-intelligence.cjs
+          # Public artifact includes only the locked Command Center shell, never a private snapshot.
+          cp command-center.html command-center.js command-center.css command-center-config.js _site/
           cp music-intelligence.html index.html agenda.json worldwide.js operations.html operations-recovery.js accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
           python3 - <<'PY'
           import datetime, json, os, pathlib

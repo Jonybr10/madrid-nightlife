@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#10100f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://eqmxqgctdfzrbvsqenuo.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>AAA · Command Center</title>
+  <link rel="stylesheet" href="command-center.css">
+  <script src="identity-config.js" defer></script>
+  <script src="command-center-config.js" defer></script>
+  <script src="command-center.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#command">Saltar al panel</a>
+  <header class="mast">
+    <a class="brand" href="./" aria-label="AAA, volver a la plataforma"><strong>AAA</strong><span>Worldwide Nightlife</span></a>
+    <nav aria-label="Navegación">
+      <a href="operations.html">Operaciones públicas</a>
+      <a href="account.html">Cuenta AAA</a>
+    </nav>
+  </header>
+  <main id="command">
+    <p class="eyebrow">01 / Operaciones del titular</p>
+    <h1>Command <em>Center</em></h1>
+    <p class="intro">Estado de AAA basado en evidencia. Panel privado y de solo lectura.</p>
+    <section class="panel access" aria-labelledby="access-title">
+      <div>
+        <h2 id="access-title">Acceso al panel</h2>
+        <p id="command-status" role="status" aria-live="polite">Comprobando disponibilidad. No se muestran datos privados sin autorización.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="account.html" id="command-signin" hidden>Abrir acceso AAA</a>
+        <button id="command-google" type="button" hidden>Continuar con Google</button>
+        <button id="command-signout" type="button" hidden>Cerrar sesión</button>
+        <button id="command-refresh" type="button" hidden>Actualizar</button>
+      </div>
+    </section>
+    <section class="panel local-import" id="command-local" aria-labelledby="local-title" hidden>
+      <h2 id="local-title">Instantánea local</h2>
+      <p>Selecciona un JSON privado. Se abre solo en memoria de esta pestaña; no se sube, guarda ni actualiza.</p>
+      <label for="command-file">Archivo JSON privado</label>
+      <input id="command-file" type="file" accept=".json,application/json">
+      <button id="command-clear" type="button" hidden>Descartar instantánea</button>
+    </section>
+    <section id="command-data" aria-label="Estado operativo privado" aria-busy="false" hidden></section>
+    <noscript><p>Activa JavaScript para consultar este panel. La página no contiene datos privados.</p></noscript>
+  </main>
+  <footer>AAA Command Center <span aria-hidden="true">·</span> N/D significa que el dato no está disponible o no tiene evidencia suficiente.</footer>
+</body>
+</html>

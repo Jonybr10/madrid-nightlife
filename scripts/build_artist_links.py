@@ -27,7 +27,7 @@ def build():
             v=venues[vid]
             events[eid]={'id':eid,'title':e.get('title'),'date':e.get('date'),'endDate':e.get('endDate'),'venueId':vid,'venueName':v.get('name'),'country':e.get('country') or v.get('country') or ('ES' if key=='madrid' else None),'city':e.get('city') or v.get('city') or ('Madrid' if key=='madrid' else None),'status':e.get('status'),'source':e.get('source') or e.get('ticket')}
             by_venue[vid].append(eid)
-            for promoter in set(p for p in [e.get('promoter'),*(e.get('promoters') or [])] if isinstance(p,str) and p.strip()):
+            for promoter in set(p for p in [e.get('promoter'),e.get('promoterId'),*(e.get('promoters') or [])] if isinstance(p,str) and p.strip()):
                 by_promoter[normalize(promoter)].append(eid)
             if e.get('seriesId'): by_series[e['seriesId']].append(eid)
             explicit=set(e.get('artistIds') or [])

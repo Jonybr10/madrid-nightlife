@@ -31,8 +31,8 @@ def audit(root=pathlib.Path('.')):
             if not any(e.get(k) for k in ('promoter','promoterId','promoters')): add('Promoter & Label Intelligence',scope,eid,'promoter_unknown')
             if not e.get('poster'): add('City Intelligence',scope,eid,'poster_unknown')
             # Date alone cannot prove local completion; queue for investigation only.
-            if (e.get('endDate') or e['date']) < datetime.date.today().isoformat():
-                if (e.get('impact') or {}).get('score') is None: add('IMPACT Engine',scope,eid,'completion_and_evidence_review')
+            if str(e.get('status') or '').strip().lower() not in ('cancelado','aplazado','cancelled','postponed') and (e.get('endDate') or e['date']) < datetime.date.today().isoformat():
+                if not valid_number((e.get('impact') or {}).get('score'),0,100): add('IMPACT Engine',scope,eid,'completion_and_evidence_review')
                 if not e.get('history') and not e.get('historyStatus'): add('Historical Recovery',scope,eid,'history_unverified')
         for v in d['venues']:
             if v.get('lat') is None or v.get('lon') is None: add('Venue Intelligence',scope,v['id'],'coordinates_unknown')

@@ -6,7 +6,7 @@ def valid_number(value, lower, upper):
     return type(value) in (int, float) and math.isfinite(value) and lower <= value <= upper
 
 def audit(root=pathlib.Path('.')):
-    graph=build()
+    graph=build(root)
     gaps=[]
     checks=[]
     def add(process, scope, entity, reason):

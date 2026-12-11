@@ -51,6 +51,9 @@ async function loadP2Health(){
  tile("Música · vinculados",fmt(m?.linkedProfiles),"Identidad explícita"),
  tile("Catálogos disponibles",fmt(results.filter(x=>x.status==="fulfilled").length)+"/4","Snapshot publicado")
  ].join("")+'</div>';
+ const icons=["impact","history","research","research","radar","music-sets","music-connections","queue"];
+ const explanations=["Revisiones posteriores vencidas según el calendario publicado.","Eventos cuyo horario requiere investigación.","Perfiles canónicos incluidos en la cola.","Perfiles con revisión completa y evidencia registrada.","Anuncios que requieren seguimiento; no confirma celebración.","Perfiles incluidos en investigación musical.","Identidades musicales vinculadas mediante evidencia.","Disponibilidad de los cuatro catálogos P2."];
+ p.querySelectorAll(".metric").forEach((el,j)=>{el.dataset.tooltip=explanations[j]||"Métrica del catálogo publicado.";const glyph=window.AAAIconography?.icon(icons[j]);if(glyph)el.prepend(glyph);});
  const previous=p.dataset.query||"",wasOpen=p.dataset.open==="true";
  const details=document.createElement("details");details.open=wasOpen;details.addEventListener("toggle",()=>{p.dataset.open=String(details.open)});const summary=document.createElement("summary");summary.textContent="Consultar colas de investigación";details.append(summary);
  const filter=document.createElement("input");filter.type="search";filter.value=previous;filter.placeholder="Filtrar por artista, anuncio o estado";filter.setAttribute("aria-label",filter.placeholder);details.append(filter);

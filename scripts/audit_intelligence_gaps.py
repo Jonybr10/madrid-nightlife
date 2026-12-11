@@ -1,6 +1,9 @@
 """Read-only AAA gap inventory. No external requests or paid dependencies."""
-import json, pathlib, datetime, collections, hashlib, os
+import json, pathlib, datetime, collections, hashlib, os, math
 from build_artist_links import build
+
+def valid_number(value, lower, upper):
+    return type(value) in (int, float) and math.isfinite(value) and lower <= value <= upper
 
 def audit(root=pathlib.Path('.')):
     graph=build()
@@ -21,7 +24,7 @@ def audit(root=pathlib.Path('.')):
             if e.get('endDate') and datetime.date.fromisoformat(e['endDate'])<start: raise ValueError(scope+': invalid date range')
             eid=e['id']
             if not e.get('source'): add('Source Intelligence',scope,eid,'missing_source')
-            if e.get('status') not in ('cancelado','aplazado','cancelled','postponed') and e.get('hype') is None: add('HYPE Engine',scope,eid,'missing_score')
+            if str(e.get('status') or '').strip().lower() not in ('cancelado','aplazado','cancelled','postponed') and not valid_number(e.get('hype'),0,100): add('HYPE Engine',scope,eid,'missing_score' if e.get('hype') is None else 'invalid_score')
             if e.get('price') is None: add('Ticket Intelligence',scope,eid,'price_unknown')
             if not (e.get('music') or {}).get('ids'): add('City Intelligence',scope,eid,'music_unclassified')
             if not e.get('artists') and not e.get('artistIds'): add('Global Artist Intelligence',scope,eid,'credits_unknown')
@@ -33,6 +36,7 @@ def audit(root=pathlib.Path('.')):
                 if not e.get('history') and not e.get('historyStatus'): add('Historical Recovery',scope,eid,'history_unverified')
         for v in d['venues']:
             if v.get('lat') is None or v.get('lon') is None: add('Venue Intelligence',scope,v['id'],'coordinates_unknown')
+            elif not valid_number(v['lat'],-90,90) or not valid_number(v['lon'],-180,180): add('Venue Intelligence',scope,v['id'],'coordinates_invalid')
             if not v.get('address') or str(v['address']).strip().lower() in ('por verificar','por confirmar','pendiente','desconocido','unknown','n/a','tbc','tba'): add('Venue Intelligence',scope,v['id'],'address_unknown')
         for k in ('radar','promoters','labels','artists'):
             if not d.get(k): add({'radar':'Cultural Radar','artists':'Global Artist Intelligence','promoters':'Promoter & Label Intelligence','labels':'Promoter & Label Intelligence'}[k],scope,k,'empty_collection')

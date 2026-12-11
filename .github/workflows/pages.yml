@@ -45,6 +45,8 @@ jobs:
           node --check scripts/master_recovery.js
           node --check scripts/impact_schedule.js
           node --check scripts/artist_identity.js
+          node scripts/test-p0-recovery.cjs
+          python3 scripts/test_p1_catalog.py
           node scripts/zero_cost_guard.js
           node scripts/zero-cost-audit.cjs --self-test
           node scripts/zero-cost-audit.cjs

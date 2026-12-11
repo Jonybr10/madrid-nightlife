@@ -7,6 +7,7 @@ const isInactive=e=>inactive.has(String(e.status||"").trim().toLowerCase());
 const validScore=x=>validNum(x)&&x>=0&&x<=100;
 const coords=(lat,lon)=>validNum(lat)&&validNum(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
 const populated=x=>typeof x==="string"?x.trim().length>0&&!/^(por verificar|por confirmar|pendiente|desconocido|unknown|n\/a|tbc|tba)$/i.test(x.trim()):Array.isArray(x)?x.some(populated):x!=null;
+const creditNames=value=>(typeof value==="string"?[value]:Array.isArray(value)?value:[]).filter(a=>typeof a==="string"&&populated(a));
 const idFor=(process,scope,entity,reason)=>[process,scope,entity,reason].map(encodeURIComponent).join(":");
 function run(madrid,world,previous,compute,now){
  const date=now.slice(0,10), issues=new Map(), active=new Set(), changes=[], counts={}, priorKeys=new Map();
@@ -29,7 +30,7 @@ function run(madrid,world,previous,compute,now){
    const c=counts[scope]={events:d.events.length,venues:d.venues.length,missingHypeBefore:0,missingHypeAfter:0,missingCoordinatesBefore:0,missingCoordinatesAfter:0,missingPrice:0,missingPromoter:0,missingCredits:0,impactMeasured:0};
    const vids=new Set(d.venues.map(v=>v.id)),eids=new Set(d.events.map(e=>e.id));
    if(vids.size!==d.venues.length||eids.size!==d.events.length)throw Error("duplicate ids "+scope);
-   const data={hypeModel:{...madrid.hypeModel,asOf:date},venues:d.venues,events:d.events.map(e=>({...e,venue:e.venueId||e.venue,artists:(e.artists||[]).filter(a=>typeof a==="string")}))};
+   const data={hypeModel:{...madrid.hypeModel,asOf:date},venues:d.venues,events:d.events.map(e=>({...e,venue:e.venueId||e.venue,artists:creditNames(e.artists)}))};
    if(data.hypeModel.version!=="2.0.1")throw Error("unsupported HYPE model");
    for(let i=0;i<d.events.length;i++){
      const e=d.events[i],eid=e.id;
@@ -50,7 +51,7 @@ function run(madrid,world,previous,compute,now){
      if(!populated(e.source)&&!populated(e.ticket))gap("Source Intelligence",scope,eid,"missing_source","P0","Public source needed");
      if(e.price==null&&e.priceMin==null&&e.ticketPrice==null&&!e.tiers?.some(t=>validNum(t?.price))){c.missingPrice++;gap("Ticket Intelligence",scope,eid,"price_unknown","P1","Public price and currency required");}
      if(!populated(e.promoter)&&!populated(e.promoterId)&&!populated(e.promoters)){c.missingPromoter++;gap("Promoter & Label Intelligence",scope,eid,"promoter_unknown","P1","Organizer role must be confirmed");}
-     if(!(e.artists||[]).some(a=>typeof a==="string"&&populated(a))&&!(e.artistIds||[]).some(a=>typeof a==="string"&&populated(a))){c.missingCredits++;gap("Global Artist Intelligence",scope,eid,"credits_unknown","P1","Verified lineup required");}
+     if(!creditNames(e.artists).length&&!creditNames(e.artistIds).length){c.missingCredits++;gap("Global Artist Intelligence",scope,eid,"credits_unknown","P1","Verified lineup required");}
      if(!e.music?.ids?.length&&!populated(e.genre))gap("City Intelligence",scope,eid,"music_unclassified","P1","Classification evidence needed");
      if(!populated(e.poster))gap("City Intelligence",scope,eid,"poster_unknown","P2","Public artwork link needed");
      if(validNum(e.impact?.score))c.impactMeasured++;
@@ -82,7 +83,7 @@ function run(madrid,world,previous,compute,now){
  const ledger={schemaVersion:2,policy:"Persistent semantic identity; actual attempts only; publication evidence required for closure; max three automatic attempts.",updatedAt:now,issues:[...issues.values()].sort((a,b)=>a.priority.localeCompare(b.priority)||a.id.localeCompare(b.id))};
  return {ledger,counts,changes};
 }
-module.exports={run,coords};
+module.exports={run,coords,creditNames};
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path"),compute=require("../hype-engine.js"),args=process.argv.slice(2);
  if(args.length!==2)throw Error("Usage: node scripts/master_recovery.js <source-root> <output-dir>");

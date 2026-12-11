@@ -1,9 +1,9 @@
 """Read-only AAA gap inventory. No external requests or paid dependencies."""
 import json, pathlib, datetime, collections, hashlib, os, math
-from build_artist_links import build
+from build_artist_links import build, strings
 
 def valid_number(value, lower, upper):
-    return type(value) in (int, float) and math.isfinite(value) and lower <= value <= upper
+    return type(value) in (int, float) and lower <= value <= upper and (type(value) is int or math.isfinite(value))
 
 def audit(root=pathlib.Path('.')):
     graph=build(root)
@@ -27,7 +27,7 @@ def audit(root=pathlib.Path('.')):
             if str(e.get('status') or '').strip().lower() not in ('cancelado','aplazado','cancelled','postponed') and not valid_number(e.get('hype'),0,100): add('HYPE Engine',scope,eid,'missing_score' if e.get('hype') is None else 'invalid_score')
             if all(e.get(k) is None for k in ('price','priceMin','ticketPrice')) and not any(isinstance(t,dict) and valid_number(t.get('price'),0,float('inf')) for t in (e.get('tiers') or [])): add('Ticket Intelligence',scope,eid,'price_unknown')
             if not (e.get('music') or {}).get('ids') and not e.get('genre'): add('City Intelligence',scope,eid,'music_unclassified')
-            if not any(isinstance(n,str) and n.strip() for n in (e.get('artists') or [])) and not e.get('artistIds'): add('Global Artist Intelligence',scope,eid,'credits_unknown')
+            if not strings(e.get('artists')) and not strings(e.get('artistIds')): add('Global Artist Intelligence',scope,eid,'credits_unknown')
             if not any(e.get(k) for k in ('promoter','promoterId','promoters')): add('Promoter & Label Intelligence',scope,eid,'promoter_unknown')
             if not e.get('poster'): add('City Intelligence',scope,eid,'poster_unknown')
             # Date alone cannot prove local completion; queue for investigation only.

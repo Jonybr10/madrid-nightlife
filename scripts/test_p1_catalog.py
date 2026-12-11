@@ -4,7 +4,7 @@ from audit_intelligence_gaps import audit, valid_number
 
 class CatalogTests(unittest.TestCase):
     def test_bounds(self):
-        for value in (None, True, "50", float("nan"), -1, 101):
+        for value in (None, True, "50", float("nan"), -1, 101, 10**400):
             self.assertFalse(valid_number(value, 0, 100))
         self.assertTrue(valid_number(0, 0, 100))
         self.assertTrue(valid_number(100, 0, 100))
@@ -12,14 +12,16 @@ class CatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)
             (root/"catalog").mkdir()
-            madrid={"artists":[{"id":"a","name":"Artist","aliases":["Alias"]}],"venues":[{"id":"v","lat":91,"lon":0}],"events":[{"id":"e","venue":"v","date":"2027-01-01","artistIds":["a"],"artists":["Alias",{"name":"bad"}],"hype":101,"priceMin":0,"promoterId":"p"}]}
+            madrid={"artists":[{"id":"a","name":"Artist","aliases":["Alias"]}],"venues":[{"id":"v","lat":91,"lon":0}],"events":[{"id":"e","venue":"v","date":"2027-01-01","artistIds":["a"],"artists":["Alias",{"name":"bad"}],"hype":101,"priceMin":0,"promoterId":"p"},{"id":"e2","venue":"v","date":"2027-01-01","artists":"Solo DJ","artistIds":"a"},{"id":"e3","venue":"v","date":"2027-01-01","artists":47,"artistIds":[False,""]}]}
             (root/"agenda.json").write_text(json.dumps(madrid))
             (root/"catalog/world-events.json").write_text(json.dumps({"events":[],"venues":[]}))
             graph=build(root)
-            self.assertEqual(graph["byArtist"]["a"],["e"])
-            self.assertEqual(len(graph["artistEvents"]),1)
+            self.assertEqual(graph["byArtist"]["a"],["e","e2"])
+            self.assertEqual(len(graph["artistEvents"]),3)
             self.assertEqual(graph["byPromoter"]["p"],["e"])
-            reasons={g["reason"] for g in audit(root)["gaps"]}
+            gaps=audit(root)["gaps"]
+            reasons={g["reason"] for g in gaps if g["entityId"] in ("e","v")}
+            self.assertEqual([g["entityId"] for g in gaps if g["reason"]=="credits_unknown"],["e3"])
             self.assertIn("invalid_score",reasons)
             self.assertIn("coordinates_invalid",reasons)
             self.assertNotIn("price_unknown",reasons)

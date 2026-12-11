@@ -1,5 +1,6 @@
 "use strict";
 const fs=require("node:fs"),assert=require("node:assert/strict"),compute=require("../hype-engine.js");
+const {creditNames}=require("./master_recovery.js");
 const madrid=JSON.parse(fs.readFileSync("agenda.json","utf8"));
 const path=process.argv[2];
 assert(path,"Pass staged world catalog path");
@@ -9,7 +10,7 @@ assert.equal(model.version,"2.0.1");
 const inactive=new Set(["cancelled","postponed","cancelado","aplazado"]);
 const isInactive=e=>inactive.has(String(e.status||"").trim().toLowerCase());
 const validScore=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100;
-const events=world.events.map(e=>({...e,venue:e.venueId,artists:(e.artists||[]).filter(a=>typeof a==="string")}));
+const events=world.events.map(e=>({...e,venue:e.venueId,artists:creditNames(e.artists)}));
 const data={hypeModel:model,events,venues:world.venues};
 let calculated=0,excluded=0;
 for(let i=0;i<world.events.length;i++){

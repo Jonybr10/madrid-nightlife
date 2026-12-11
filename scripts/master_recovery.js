@@ -50,7 +50,7 @@ function run(madrid,world,previous,compute,now){
      if(!populated(e.source)&&!populated(e.ticket))gap("Source Intelligence",scope,eid,"missing_source","P0","Public source needed");
      if(e.price==null&&e.priceMin==null&&e.ticketPrice==null&&!e.tiers?.some(t=>validNum(t?.price))){c.missingPrice++;gap("Ticket Intelligence",scope,eid,"price_unknown","P1","Public price and currency required");}
      if(!populated(e.promoter)&&!populated(e.promoterId)&&!populated(e.promoters)){c.missingPromoter++;gap("Promoter & Label Intelligence",scope,eid,"promoter_unknown","P1","Organizer role must be confirmed");}
-     if(!populated(e.artists)&&!populated(e.artistIds)){c.missingCredits++;gap("Global Artist Intelligence",scope,eid,"credits_unknown","P1","Verified lineup required");}
+     if(!(e.artists||[]).some(a=>typeof a==="string"&&populated(a))&&!(e.artistIds||[]).some(a=>typeof a==="string"&&populated(a))){c.missingCredits++;gap("Global Artist Intelligence",scope,eid,"credits_unknown","P1","Verified lineup required");}
      if(!e.music?.ids?.length&&!populated(e.genre))gap("City Intelligence",scope,eid,"music_unclassified","P1","Classification evidence needed");
      if(!populated(e.poster))gap("City Intelligence",scope,eid,"poster_unknown","P2","Public artwork link needed");
      if(validNum(e.impact?.score))c.impactMeasured++;

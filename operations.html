@@ -35,6 +35,23 @@ async function loadModuleHealth(){
  panel.innerHTML='<h2>Green Status Program · motores 001–016</h2><p class="muted">Auditoría '+esc(date(data.generatedAt))+' · No equivale a ejecución de investigación.</p><div class="grid">'+(data.modules||[]).map(m=>tile(m.process,fmt(m.pendingGaps),labels[m.state]||m.state)).join("")+'</div>';
 }
 async function loadMusicGraph(){const p=$("musicGraphMetrics"),note=$("musicGraphNote");try{const m=await json("catalog/music-intelligence.json");p.innerHTML=[tile("Fuentes candidatas",fmt(m.sources?.length)),tile("Fuentes automatizadas",fmt(m.sources?.filter(s=>s.automationApproved).length)),tile("Artistas / proyectos",fmt(m.artists?.length)),tile("Sets",fmt(m.sets?.length)),tile("Tracks / IDs",fmt(m.tracks?.length)),tile("Evidencias",fmt(m.evidence?.length)),tile("Apariciones en sets",fmt(m.appearances?.length)),tile("IDs canónicos pendientes",fmt(m.artists?.filter(a=>!a.catalogArtistId).length))].join("");note.textContent="Snapshot JSON · "+(m.lastResearchAt||"N/D")+" · No implica sincronización en tiempo real con Supabase ni investigación exhaustiva."}catch(e){note.textContent="No se pudo consultar el catálogo musical: "+e.message;}}
-async function refresh(){if(running)return;running=true;$("refresh").disabled=true;const [r,d]=await Promise.allSettled([loadRuns(),loadData(),loadArtistRun(),loadMusicGraph(),loadModuleHealth().catch(e=>{let p=$("moduleHealth");if(!p){p=document.createElement("section");p.id="moduleHealth";document.querySelector("main").append(p);}p.textContent="Telemetría de módulos no disponible: "+e.message;})]);$("fresh").textContent=r.status==="fulfilled"?"GitHub consultado: "+date(new Date().toISOString()):"GitHub no disponible: "+r.reason.message+" · último dato "+(lastGood?date(lastGood.toISOString()):"N/D");if(d.status==="rejected")$("fresh").textContent+=" · Error de catálogo";running=false;$("refresh").disabled=false;}
+async function loadP2Health(){
+ let p=$("p2Health");if(!p){p=document.createElement("section");p.id="p2Health";p.className="panel";document.querySelector("main").append(p);}
+ const results=await Promise.allSettled(["impact-schedule","artist-research-queue","radar-queue","music-research-queue"].map(n=>json("catalog/"+n+".json")));
+ const get=i=>results[i].status==="fulfilled"?results[i].value:null;
+ const i=get(0),a=get(1),r=get(2),m=get(3);
+ const count=(rows,predicate)=>Array.isArray(rows)?fmt(rows.filter(predicate).length):"N/D";
+ p.innerHTML='<h2>P2 · Intelligence telemetry</h2><p class="muted">Colas publicadas; no acreditan investigación ejecutada ni workers activos.</p><div class="grid">'+[
+ tile("IMPACT · revisiones vencidas",count(i?.queue,x=>x.status==="overdue"),"D+1 / D+3 / D+7"),
+ tile("IMPACT · sin horario",fmt(i?.unknown?.length),"Requiere evidencia"),
+ tile("Artistas · perfiles",fmt(a?.totalArtists),"Inventario canónico"),
+ tile("Artistas · revisados",fmt(a?.reviewedArtists),"Con evidencia registrada"),
+ tile("Radar · seguimiento",count(r?.rows,x=>x.reviewState==="followup_required"),"No confirma celebración"),
+ tile("Música · perfiles",fmt(m?.totalProfiles),"Cola de investigación"),
+ tile("Música · vinculados",fmt(m?.linkedProfiles),"Identidad explícita"),
+ tile("Catálogos disponibles",fmt(results.filter(x=>x.status==="fulfilled").length)+"/4","Snapshot publicado")
+ ].join("")+'</div>';
+}
+async function refresh(){if(running)return;running=true;$("refresh").disabled=true;const [r,d]=await Promise.allSettled([loadRuns(),loadData(),loadArtistRun(),loadMusicGraph(),loadP2Health(),loadModuleHealth().catch(e=>{let p=$("moduleHealth");if(!p){p=document.createElement("section");p.id="moduleHealth";document.querySelector("main").append(p);}p.textContent="Telemetría de módulos no disponible: "+e.message;})]);$("fresh").textContent=r.status==="fulfilled"?"GitHub consultado: "+date(new Date().toISOString()):"GitHub no disponible: "+r.reason.message+" · último dato "+(lastGood?date(lastGood.toISOString()):"N/D");if(d.status==="rejected")$("fresh").textContent+=" · Error de catálogo";running=false;$("refresh").disabled=false;}
 $("refresh").addEventListener("click",refresh);$("filter").addEventListener("input",showQueue);$("worldNext").textContent=nextSlot(7);$("madridNext").textContent=nextSlot(9);refresh();setInterval(updateClock,1000);setInterval(()=>{if(!document.hidden)refresh()},120000);
 </script><script src="aaa-context.js" defer></script><script src="operations-recovery.js" defer></script></body></html>

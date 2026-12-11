@@ -47,6 +47,7 @@ jobs:
           node --check scripts/artist_identity.js
           node scripts/test-p2-impact.cjs
           node scripts/test-p2-artist-queue.cjs
+          node scripts/test-p2-radar-music.cjs
           node scripts/test-p0-recovery.cjs
           python3 scripts/test_p1_catalog.py
           node scripts/zero_cost_guard.js

@@ -162,3 +162,15 @@
 @media(prefers-reduced-motion:no-preference){.aaa-lineup-card{transition:background .18s ease,border-color .18s ease}}
 
 .nav .aaa-music-nav{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid transparent;border-radius:8px;padding:8px 13px;color:var(--accent);font-weight:600;text-decoration:none}.nav .aaa-music-nav:hover,.nav .aaa-music-nav:focus-visible{border-color:var(--accent);background:#d2b98a12}
+
+/* AAA Detail Experience v2 — premium interaction, scoped and dependency-free. */
+.aaa-profile .aaa-detail-section{border-color:#d2b98a24;transition:border-color .18s ease,background .18s ease}
+.aaa-profile .aaa-detail-section[open]{border-color:#d2b98a66;background:linear-gradient(145deg,#d2b98a08,transparent 65%)}
+.aaa-profile .aaa-detail-section>summary:focus-visible,.aaa-profile :is(button,a):focus-visible{outline:2px solid #d2b98a;outline-offset:3px}
+.aaa-profile .aaa-detail-metric{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.aaa-profile .aaa-profile-identity h2{text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.025em}
+.aaa-profile .aaa-event-copy{min-width:0;overflow-wrap:anywhere}
+.aaa-profile .aaa-event-actions :is(button,a){min-height:44px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.aaa-profile .aaa-detail-section>summary:hover{background:#d2b98a0c}.aaa-profile .aaa-detail-metric:hover{border-color:#d2b98a80}.aaa-profile .aaa-event-actions :is(button,a):hover{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.aaa-profile *{animation:none!important;transition:none!important}}
+@media(max-width:480px){.aaa-profile{padding:16px}.aaa-profile .aaa-event-actions{flex-wrap:wrap}.aaa-profile .aaa-event-actions :is(button,a){max-width:100%;white-space:normal}}

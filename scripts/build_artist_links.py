@@ -8,7 +8,12 @@ import argparse, collections, json, pathlib, unicodedata
 def normalize(value):
     return ''.join(c for c in unicodedata.normalize('NFKD', str(value or '')) if not unicodedata.combining(c)).lower().strip()
 
+def strings(value):
+    if isinstance(value,str): return [value] if value.strip() else []
+    return [v for v in value if isinstance(v,str) and v.strip()] if isinstance(value,list) else []
+
 def build(root=pathlib.Path('.')):
+    root=pathlib.Path(root)
     datasets = [(key,json.loads((root/path).read_text())) for key,path in [('madrid','agenda.json'),('world','catalog/world-events.json')]]
     profiles, events, credits, unresolved = {}, {}, [], []
     by_artist, by_event, by_name = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)
@@ -16,7 +21,7 @@ def build(root=pathlib.Path('.')):
     for key,d in datasets:
         for a in d.get('artists',[]):
             if a.get('id') and not a.get('isCandidate'):
-                profiles.setdefault(a['id'], {'id':a['id'],'name':a.get('name'),'source':a.get('source'),'identityStatus':a.get('identityStatus'),'aliases':a.get('aliases') or []})
+                profiles.setdefault(a['id'], {'id':a['id'],'name':a.get('name'),'source':a.get('source'),'identityStatus':a.get('identityStatus'),'aliases':strings(a.get('aliases'))})
     for key,d in datasets:
         venues = {v['id']:v for v in d.get('venues',[])}
         for e in d.get('events',[]):
@@ -27,10 +32,10 @@ def build(root=pathlib.Path('.')):
             v=venues[vid]
             events[eid]={'id':eid,'title':e.get('title'),'date':e.get('date'),'endDate':e.get('endDate'),'venueId':vid,'venueName':v.get('name'),'country':e.get('country') or v.get('country') or ('ES' if key=='madrid' else None),'city':e.get('city') or v.get('city') or ('Madrid' if key=='madrid' else None),'status':e.get('status'),'source':e.get('source') or e.get('ticket')}
             by_venue[vid].append(eid)
-            for promoter in set(p for p in [e.get('promoter'),e.get('promoterId'),*(e.get('promoters') or [])] if isinstance(p,str) and p.strip()):
+            for promoter in set(p for p in [e.get('promoter'),e.get('promoterId'),*strings(e.get('promoters'))] if isinstance(p,str) and p.strip()):
                 by_promoter[normalize(promoter)].append(eid)
             if e.get('seriesId'): by_series[e['seriesId']].append(eid)
-            explicit=set(e.get('artistIds') or [])
+            explicit=set(strings(e.get('artistIds')))
             for aid in sorted(explicit):
                 if aid not in profiles:
                     unresolved.append({'eventId':eid,'artistId':aid,'reason':'profile_missing'})
@@ -40,7 +45,7 @@ def build(root=pathlib.Path('.')):
                 for alias in [profiles[aid]['name'],*profiles[aid]['aliases']]:
                     if isinstance(alias,str) and normalize(alias): by_name[normalize(alias)].append(eid)
             linked_names={normalize(name) for aid in explicit if aid in profiles for name in [profiles[aid]['name'], *profiles[aid]['aliases']] if isinstance(name,str) and normalize(name)}
-            for name in dict.fromkeys(n for n in (e.get('artists') or []) if isinstance(n,str)):
+            for name in dict.fromkeys(n for n in strings(e.get('artists')) if isinstance(n,str)):
                 if not isinstance(name,str) or not normalize(name): continue
                 n=normalize(name)
                 by_name[n].append(eid)

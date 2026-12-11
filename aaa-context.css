@@ -174,3 +174,12 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.aaa-profile .aaa-detail-section>summary:hover{background:#d2b98a0c}.aaa-profile .aaa-detail-metric:hover{border-color:#d2b98a80}.aaa-profile .aaa-event-actions :is(button,a):hover{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.aaa-profile *{animation:none!important;transition:none!important}}
 @media(max-width:480px){.aaa-profile{padding:16px}.aaa-profile .aaa-event-actions{flex-wrap:wrap}.aaa-profile .aaa-event-actions :is(button,a){max-width:100%;white-space:normal}}
+
+/* P4: resilient detail layout for long names and narrow screens. */
+.aaa-profile :is(.aaa-profile-hero,.aaa-event-hero,.aaa-profile-metrics,.aaa-event-facts,.aaa-lineup-grid)>*{min-width:0}
+.aaa-profile :is(.aaa-detail-summary,.aaa-lineup-copy,.aaa-detail-source,.aaa-event-copy){overflow-wrap:anywhere;min-width:0}
+.aaa-profile .aaa-detail-section>summary{scroll-margin-block:16px}
+.aaa-profile .aaa-detail-body{min-width:0;max-width:100%}
+.aaa-profile :is(.aaa-music-research,.aaa-impact-reviews){display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.aaa-profile .aaa-impact-reviews .insightrow{border:1px solid #d2b98a30;border-radius:9px;padding:10px;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.aaa-profile .aaa-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.aaa-profile .aaa-detail-source{min-height:44px}.aaa-profile .aaa-event-actions>*{min-width:0}}

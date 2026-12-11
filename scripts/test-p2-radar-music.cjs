@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {buildRadar}=require("./radar_queue.cjs");
+const {buildMusicQueue}=require("./music_research_queue.cjs");
+const now="2026-12-11T18:00:00Z";
+const r=buildRadar({radar:[{id:"a",date:"2026-12-10",source:"https://example.com/a"},{id:"a",source:"https://example.com/a"},{id:"b",date:"2026-12-12",source:"https://example.com/b"},{id:"c",date:"2026-02-30",source:"https://example.com/c"},{id:"d"}]},{radar:[]},now);
+assert.equal(r.rows.length,3);
+assert.equal(r.rejected.length,2);
+assert.equal(r.rows.find(x=>x.id==="a").reviewState,"followup_required");
+assert.equal(r.rows.find(x=>x.id==="b").reviewState,"announcement_pending");
+assert.equal(r.rows.find(x=>x.id==="c").reviewState,"date_review");
+assert.ok(r.rows.every(x=>x.confirmation==="not_inferred"));
+const q=buildMusicQueue({artists:[{id:"a",name:"A"},{id:"b",name:"B"},{id:"ocr",isCandidate:true}]},{artists:[{id:"a",name:"A"}]},{artists:[{id:"ma",catalogArtistId:"a",evidenceId:"ev"},{id:"mb",name:"B"}],evidence:[{id:"ev"}]},now);
+assert.equal(q.totalProfiles,2);
+assert.equal(q.linkedProfiles,1);
+assert.equal(q.rows.find(x=>x.catalogArtistId==="b").musicArtistId,null);
+console.log("9 radar and music regression assertions passed");

@@ -51,6 +51,13 @@ async function loadP2Health(){
  tile("Música · vinculados",fmt(m?.linkedProfiles),"Identidad explícita"),
  tile("Catálogos disponibles",fmt(results.filter(x=>x.status==="fulfilled").length)+"/4","Snapshot publicado")
  ].join("")+'</div>';
+ const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="Consultar colas de investigación";details.append(summary);
+ const filter=document.createElement("input");filter.type="search";filter.placeholder="Filtrar por artista, anuncio o estado";filter.setAttribute("aria-label",filter.placeholder);details.append(filter);
+ const list=document.createElement("div");details.append(list);p.append(details);
+ const rows=[...([a,r,m].flatMap((q,j)=>Array.isArray(q?.rows)?q.rows.map(x=>({kind:["Artista","Radar","Música"][j],name:String(x.name||x.title||x.id||"Sin nombre"),status:String(x.reviewState||x.status||"N/D")})):[]))];
+ function render(){const query=filter.value.trim().toLowerCase();const matches=rows.filter(x=>Object.values(x).join(" ").toLowerCase().includes(query));list.replaceChildren();const note=document.createElement("p");note.textContent=matches.length+" registros · mostrando hasta 100";list.append(note);for(const x of matches.slice(0,100)){const item=document.createElement("div");item.className="log";item.textContent=x.kind+" · "+x.name+" · "+x.status;list.append(item);}}
+ filter.addEventListener("input",render);render();
+
 }
 async function refresh(){if(running)return;running=true;$("refresh").disabled=true;const [r,d]=await Promise.allSettled([loadRuns(),loadData(),loadArtistRun(),loadMusicGraph(),loadP2Health(),loadModuleHealth().catch(e=>{let p=$("moduleHealth");if(!p){p=document.createElement("section");p.id="moduleHealth";document.querySelector("main").append(p);}p.textContent="Telemetría de módulos no disponible: "+e.message;})]);$("fresh").textContent=r.status==="fulfilled"?"GitHub consultado: "+date(new Date().toISOString()):"GitHub no disponible: "+r.reason.message+" · último dato "+(lastGood?date(lastGood.toISOString()):"N/D");if(d.status==="rejected")$("fresh").textContent+=" · Error de catálogo";running=false;$("refresh").disabled=false;}
 $("refresh").addEventListener("click",refresh);$("filter").addEventListener("input",showQueue);$("worldNext").textContent=nextSlot(7);$("madridNext").textContent=nextSlot(9);refresh();setInterval(updateClock,1000);setInterval(()=>{if(!document.hidden)refresh()},120000);

@@ -45,6 +45,8 @@ jobs:
           node --check scripts/master_recovery.js
           node --check scripts/impact_schedule.js
           node --check scripts/artist_identity.js
+          node scripts/test-p2-impact.cjs
+          node scripts/test-p2-artist-queue.cjs
           node scripts/test-p0-recovery.cjs
           python3 scripts/test_p1_catalog.py
           node scripts/zero_cost_guard.js
@@ -93,6 +95,9 @@ jobs:
             node scripts/recover_hype.js _site/catalog/world-events.json
             python3 scripts/audit_intelligence_gaps.py --output _site/catalog/intelligence-gaps.json
             node scripts/impact_schedule.js _site/agenda.json _site/catalog/world-events.json _site/catalog/impact-schedule.json
+            node scripts/artist_research_queue.cjs _site/agenda.json _site/catalog/world-events.json _site/catalog/artist-research-progress.json _site/catalog/artist-research-queue.json
+            node scripts/radar_queue.cjs _site/agenda.json _site/catalog/world-events.json _site/catalog/radar-queue.json
+            node scripts/music_research_queue.cjs _site/agenda.json _site/catalog/world-events.json _site/catalog/music-intelligence.json _site/catalog/music-research-queue.json
           fi
           # Conservative artifact-size guard, no paid infrastructure.
           test "$(du -sb _site | cut -f1)" -lt 20000000

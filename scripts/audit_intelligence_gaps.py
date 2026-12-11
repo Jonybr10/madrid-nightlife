@@ -23,11 +23,11 @@ def audit(root=pathlib.Path('.')):
             start=datetime.date.fromisoformat(e['date'])
             if e.get('endDate') and datetime.date.fromisoformat(e['endDate'])<start: raise ValueError(scope+': invalid date range')
             eid=e['id']
-            if not e.get('source'): add('Source Intelligence',scope,eid,'missing_source')
+            if not (e.get('source') or e.get('ticket')): add('Source Intelligence',scope,eid,'missing_source')
             if str(e.get('status') or '').strip().lower() not in ('cancelado','aplazado','cancelled','postponed') and not valid_number(e.get('hype'),0,100): add('HYPE Engine',scope,eid,'missing_score' if e.get('hype') is None else 'invalid_score')
             if all(e.get(k) is None for k in ('price','priceMin','ticketPrice')) and not any(isinstance(t,dict) and valid_number(t.get('price'),0,float('inf')) for t in (e.get('tiers') or [])): add('Ticket Intelligence',scope,eid,'price_unknown')
             if not (e.get('music') or {}).get('ids') and not e.get('genre'): add('City Intelligence',scope,eid,'music_unclassified')
-            if not e.get('artists') and not e.get('artistIds'): add('Global Artist Intelligence',scope,eid,'credits_unknown')
+            if not any(isinstance(n,str) and n.strip() for n in (e.get('artists') or [])) and not e.get('artistIds'): add('Global Artist Intelligence',scope,eid,'credits_unknown')
             if not any(e.get(k) for k in ('promoter','promoterId','promoters')): add('Promoter & Label Intelligence',scope,eid,'promoter_unknown')
             if not e.get('poster'): add('City Intelligence',scope,eid,'poster_unknown')
             # Date alone cannot prove local completion; queue for investigation only.

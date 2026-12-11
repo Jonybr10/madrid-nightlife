@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {buildQueue}=require("./artist_research_queue.cjs");
+const q=buildQueue({artists:[{id:"a",name:"A"},{id:"ocr",isCandidate:true}]},{artists:[{id:"a"},{id:"b"}]},{rows:[{id:"a",status:"Revisión parcial",newRelations:2},{id:"old",status:"Pendiente"}]},"2026-12-11T18:00:00Z");
+assert.equal(q.totalArtists,2);
+assert.equal(q.reviewedArtists,0);
+assert.equal(q.rows[0].status,"Revisión parcial");
+assert.equal(q.rows[0].newRelations,2);
+assert.equal(q.rows[1].status,"Pendiente");
+assert.equal(q.retiredRows[0].id,"old");
+assert.equal(q.activeWorkers,null);
+assert.equal(q.eta,null);
+console.log("8 artist queue regression assertions passed");

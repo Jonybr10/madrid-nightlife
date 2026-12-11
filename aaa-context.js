@@ -168,6 +168,9 @@ const glyphs=Object.freeze({
  "music-identify":'<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M5 12h3l2-4 3 8 2-4h4"/>',
  "music-foryou":'<path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6zM9 11h6M12 8v6"/>',
  "music-connections":'<path d="M12 7v5M5 16v-4h14v4"/><circle cx="12" cy="4" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/>',
+ "research":'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/>',
+ "history":'<path d="M3 11a9 9 0 1 1 3 8M3 5v6h6M12 6v6l4 2"/>',
+ "queue":'<path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/>',
  chevron:'<path d="m9 5 7 7-7 7"/>'
 });
 const metadata=Object.freeze({
@@ -198,7 +201,7 @@ function icon(key){
  s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");
  s.setAttribute("class","aaa-own-icon");s.dataset.aaaIcon=key;s.innerHTML=glyphs[key];return s;
 }
-window.AAAIconography=Object.freeze({version:"1.0",icon,keys:Object.freeze(Object.keys(glyphs)),music});
+window.AAAIconography=Object.freeze({version:"1.1",icon,keys:Object.freeze(Object.keys(glyphs)),music});
 const nav=document.querySelector("nav.nav");
 if(!nav)return;
 function sync(){

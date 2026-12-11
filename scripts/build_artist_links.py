@@ -8,8 +8,8 @@ import argparse, collections, json, pathlib, unicodedata
 def normalize(value):
     return ''.join(c for c in unicodedata.normalize('NFKD', str(value or '')) if not unicodedata.combining(c)).lower().strip()
 
-def build():
-    datasets = [(key,json.loads(pathlib.Path(path).read_text())) for key,path in [('madrid','agenda.json'),('world','catalog/world-events.json')]]
+def build(root=pathlib.Path('.')):
+    datasets = [(key,json.loads((root/path).read_text())) for key,path in [('madrid','agenda.json'),('world','catalog/world-events.json')]]
     profiles, events, credits, unresolved = {}, {}, [], []
     by_artist, by_event, by_name = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)
     by_venue, by_promoter, by_series = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)

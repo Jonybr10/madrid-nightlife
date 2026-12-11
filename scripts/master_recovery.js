@@ -62,7 +62,7 @@ function run(madrid,world,previous,compute,now){
    for(const v of d.venues){
      if(!coords(v.lat,v.lon)){
        c.missingCoordinatesBefore++;
-       const g=gap("Venue Intelligence",scope,v.id,"coordinates_unknown","P1","Verified coordinate pair required");
+       const g=gap("Venue Intelligence",scope,v.id,v.lat==null||v.lon==null?"coordinates_unknown":"coordinates_invalid","P1","Verified coordinate pair required");
        const n=v.coordinates;
        // Fill only absent fields from an existing sourced, complete coordinate pair. Never overwrite conflicting fields.
        if(g.state!=="blocked"&&n&&coords(n.lat,n.lon)&&/^https:\/\//.test(n.source||"")&&(v.lat==null||v.lat===n.lat)&&(v.lon==null||v.lon===n.lon)){

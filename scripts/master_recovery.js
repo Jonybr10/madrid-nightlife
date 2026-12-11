@@ -3,6 +3,8 @@
 // A missing gap is NOT automatically closed; only served-catalog evidence can close it.
 const inactive=new Set(["cancelled","postponed","cancelado","aplazado"]);
 const validNum=x=>typeof x==="number"&&Number.isFinite(x);
+const isInactive=e=>inactive.has(String(e.status||"").trim().toLowerCase());
+const validScore=x=>validNum(x)&&x>=0&&x<=100;
 const coords=(lat,lon)=>validNum(lat)&&validNum(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
 const populated=x=>typeof x==="string"?x.trim().length>0&&!/^(por verificar|por confirmar|pendiente|desconocido|unknown|n\/a|tbc|tba)$/i.test(x.trim()):Array.isArray(x)?x.some(populated):x!=null;
 const idFor=(process,scope,entity,reason)=>[process,scope,entity,reason].map(encodeURIComponent).join(":");
@@ -33,9 +35,9 @@ function run(madrid,world,previous,compute,now){
      const e=d.events[i],eid=e.id;
      if(!vids.has(e.venueId||e.venue))throw Error("broken venue "+eid);
      if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date)||new Date(e.date+"T00:00:00Z").toISOString().slice(0,10)!==e.date||e.endDate&&e.endDate<e.date)throw Error("invalid date "+eid);
-     if(!inactive.has(e.status)&&!validNum(e.hype)){
+     if(!isInactive(e)&&!validScore(e.hype)){
        c.missingHypeBefore++;
-       const g=gap("HYPE Engine",scope,eid,"missing_score","P0","Offline editorial calculation");
+       const g=gap("HYPE Engine",scope,eid,e.hype==null?"missing_score":"invalid_score","P0","Offline editorial calculation");
        if(g.state!=="blocked"){
          const x=compute(data.events[i],data);
          if(!validNum(x.score)||x.score<0||x.score>100||!validNum(x.coverage)||!validNum(x.measuredCoverage)||x.measuredCoverage<0||x.measuredCoverage>x.coverage||x.coverage>100)throw Error("invalid HYPE "+eid);
@@ -43,8 +45,8 @@ function run(madrid,world,previous,compute,now){
          repair(g,{model:x.version,score:x.score,coverage:x.coverage,measuredCoverage:x.measuredCoverage,source:e.source||null});
        }
      }
-     if(!inactive.has(e.status)&&!validNum(e.hype))c.missingHypeAfter++;
-     if(validNum(e.hype)&&(e.hype<0||e.hype>100))throw Error("out of range HYPE "+eid);
+     if(!isInactive(e)&&!validScore(e.hype))c.missingHypeAfter++;
+     // Unrepaired invalid scores remain visible in the pending gap count.
      if(!populated(e.source)&&!populated(e.ticket))gap("Source Intelligence",scope,eid,"missing_source","P0","Public source needed");
      if(e.price==null&&e.priceMin==null&&e.ticketPrice==null&&!e.tiers?.some(t=>validNum(t?.price))){c.missingPrice++;gap("Ticket Intelligence",scope,eid,"price_unknown","P1","Public price and currency required");}
      if(!populated(e.promoter)&&!populated(e.promoterId)&&!populated(e.promoters)){c.missingPromoter++;gap("Promoter & Label Intelligence",scope,eid,"promoter_unknown","P1","Organizer role must be confirmed");}
@@ -52,7 +54,7 @@ function run(madrid,world,previous,compute,now){
      if(!e.music?.ids?.length&&!populated(e.genre))gap("City Intelligence",scope,eid,"music_unclassified","P1","Classification evidence needed");
      if(!populated(e.poster))gap("City Intelligence",scope,eid,"poster_unknown","P2","Public artwork link needed");
      if(validNum(e.impact?.score))c.impactMeasured++;
-     if(!inactive.has(e.status)&&(e.endDate||e.date)<date){
+     if(!isInactive(e)&&(e.endDate||e.date)<date){
        if(!validNum(e.impact?.score))gap("IMPACT Engine",scope,eid,"completion_and_evidence_review",(e.endDate||e.date)>=new Date(Date.parse(date+"T00:00:00Z")-7*86400000).toISOString().slice(0,10)?"P0":"P2","Date alone cannot prove completion; local end time and observations required");
        if(!e.history?.status&&!e.historyStatus)gap("Historical Recovery",scope,eid,"history_unverified","P2","Historical evidence required");
      }

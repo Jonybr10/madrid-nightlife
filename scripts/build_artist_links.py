@@ -39,8 +39,8 @@ def build():
                 credits.append(row);by_artist[aid].append(eid);by_event[eid].append(row)
                 for alias in [profiles[aid]['name'],*profiles[aid]['aliases']]:
                     if isinstance(alias,str) and normalize(alias): by_name[normalize(alias)].append(eid)
-            linked_names={normalize(profiles[aid]['name']) for aid in explicit if aid in profiles}
-            for name in dict.fromkeys(e.get('artists') or []):
+            linked_names={normalize(name) for aid in explicit if aid in profiles for name in [profiles[aid]['name'], *profiles[aid]['aliases']] if isinstance(name,str) and normalize(name)}
+            for name in dict.fromkeys(n for n in (e.get('artists') or []) if isinstance(n,str)):
                 if not isinstance(name,str) or not normalize(name): continue
                 n=normalize(name)
                 by_name[n].append(eid)
@@ -86,7 +86,7 @@ def build():
             if a.get('id') in profiles:
                 for lid in a.get('labelIds') or []:
                     by_label.setdefault(lid,set()).add(a['id'])
-    for idx in (by_country,by_city,by_region,by_genre,by_series,by_venue,by_promoter):
+    for idx in (by_artist,by_country,by_city,by_region,by_genre,by_series,by_venue,by_promoter):
         for k,ids in idx.items():
             idx[k]=sorted(set(ids),key=lambda eid:(events[eid]['date'],eid))
     for aid,profile in profiles.items():

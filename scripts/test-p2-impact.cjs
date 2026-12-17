@@ -17,3 +17,17 @@ assert.equal(build(review("2026-12-12T12:00:00Z",["https://example.com"])).queue
 assert.equal(build(review("2026-12-11T10:00:00Z",["unverified"])).queue[0].status,"due");
 assert.equal(build(review("2026-12-11T10:00:00Z",["https://example.com"])).queue[0].status,"reviewed");
 console.log("11 IMPACT regression assertions passed");
+const madridNight={id:"night",date:"2026-12-10",time:"23:00",endTime:"05:00",source:"https://example.com/event",title:"Night",kind:"Club"};
+const mbuild=e=>buildImpact({events:[e]},{events:[]},now);
+const midnight=mbuild(madridNight);
+assert.equal(midnight.queue[0].scheduledEndDate,"2026-12-11");
+assert.equal(midnight.queue[0].endDateBasis,"derived_from_listed_madrid_times");
+assert.equal(midnight.queue[0].timeZone,"Europe/Madrid");
+assert.equal(midnight.queue[0].celebration,"not_confirmed");
+assert.equal(mbuild({...madridNight,time:"17:00",endTime:"23:00"}).queue[0].scheduledEndDate,"2026-12-10");
+assert.equal(mbuild({...madridNight,kind:"Festival"}).unknown.length,1);
+assert.equal(mbuild({...madridNight,source:null}).unknown.length,1);
+assert.equal(mbuild({...madridNight,endTime:"23:00"}).unknown.length,1);
+assert.equal(buildImpact({events:[]},{events:[madridNight]},now).unknown.length,1);
+assert.equal(mbuild({...madridNight,endDate:"2026-12-09"}).unknown.length,1);
+console.log("10 additional sourced schedule assertions passed");

@@ -11,3 +11,11 @@ assert.equal(q.retiredRows[0].id,"old");
 assert.equal(q.activeWorkers,null);
 assert.equal(q.eta,null);
 console.log("8 artist queue regression assertions passed");
+
+const aliases={groups:[{canonicalId:"a",ids:["a","b"],status:"verified_same_identity",evidence:["https://a.example","https://b.example"]}]};
+const merged=buildQueue({artists:[{id:"a"},{id:"b"}]},{artists:[]},{rows:[]}, "2026-12-17T00:00:00Z",aliases);
+assert.equal(merged.totalArtists,1);
+assert.equal(merged.totalProfiles,2);
+assert.deepEqual(merged.rows[0].profileIds,["a","b"]);
+assert.throws(()=>buildQueue({artists:[{id:"a"},{id:"b"}]},{artists:[]},{rows:[]},"2026-12-17T00:00:00Z",{groups:[{...aliases.groups[0],status:"candidate"}]}));
+console.log("4 additional verified identity assertions passed");

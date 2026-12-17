@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict"),{reconcile}=require("./build_release_recovery.cjs");
+const issue=(entityId,reason,state="not_redetected_review_pending")=>({scope:"madrid",entityId,reason,state,process:"Venue Intelligence",attempts:1});
+const evidence={fields:["lat","lon","address"],sources:["https://example.com/venue"],at:"2026-12-17"};
+const ledger={issues:[issue("v","coordinates_unknown"),issue("v","address_unknown"),issue("v","coordinates_unknown","closed"),issue("bad","coordinates_unknown"),issue("none","address_unknown")]};
+const madrid={venues:[{id:"v",lat:40,lon:-3,address:"Madrid",recoveryEvidence:[evidence]},{id:"bad",lat:91,lon:1,recoveryEvidence:[evidence]},{id:"none",address:"Madrid",recoveryEvidence:[]}]},world={venues:[]};
+assert.equal(reconcile(ledger,madrid,world),2);
+assert.equal(ledger.issues[0].state,"source_validated_publication_pending");
+assert.equal(ledger.issues[1].state,"source_validated_publication_pending");
+assert.equal(ledger.issues[0].attempts,1);
+assert.equal(ledger.issues[2].state,"closed");
+assert.equal(ledger.issues[3].state,"not_redetected_review_pending");
+assert.equal(ledger.issues[4].state,"not_redetected_review_pending");
+assert.equal(reconcile(ledger,madrid,world),0);
+console.log("8 release recovery assertions passed");

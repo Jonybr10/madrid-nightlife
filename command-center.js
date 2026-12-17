@@ -63,16 +63,22 @@
     return ["42501","28000","PGRST301","PGRST303"].includes(error?.code) ||
       [401,403].includes(error?.status);
   }
-  async function loadSnapshot(client) {
+  async function loadSnapshot(client, onSubject = () => {}) {
     try {
       const session = await client.auth.getSession();
       if (session?.error) return {state:denied(session.error) ? "denied" : "unavailable"};
       if (!session?.data?.session) return {state:"signedOut"};
+      const subject = session.data.session.user?.id;
+      if (typeof subject !== "string" || !subject) return {state:"denied"};
+      onSubject(subject);
       const {data,error} = await client.rpc(rpc);
+      // Do not display a late RPC result after a local account change.
+      const latest = await client.auth.getSession();
+      if (latest?.error || latest?.data?.session?.user?.id !== subject) return {state:"denied"};
       if (error) return {state:denied(error) ? "denied" : "unavailable"};
       if (data === null) return {state:"empty"};
       const view = project(data);
-      return view ? {state:"ready",view,subject:session.data.session.user?.id||null} : {state:"unavailable"};
+      return view ? {state:"ready",view,subject} : {state:"unavailable"};
     } catch { return {state:"unavailable"}; }
   }
   const descriptions = {
@@ -188,7 +194,7 @@
     if(!enabled(cfg)||!redirect) {render(doc,{state:"inactive"});return;}
     let client;
     try{client=await create(cfg);}catch{render(doc,{state:"unavailable"});doc.getElementById("command-refresh").hidden=true;return;}
-    let active=false,auto=0,timer=null,revision=0,stopped=false,busy=false,subject=null;
+    let active=false,auto=0,timer=null,revision=0,stopped=false,busy=false,subject=null,requestSubject=null;
     const clear=()=>{if(timer!==null)win.clearTimeout(timer);timer=null;};
     const wipe=state=>{revision++;active=false;clear();render(doc,{state});};
     function schedule(){
@@ -202,13 +208,13 @@
       clear();
       render(doc,{state:"loading"});
       try {
-        const result=await loadSnapshot(client);
+        const result=await loadSnapshot(client, id=>{requestSubject=id;});
         if(stopped||revision!==current)return;
         active=result.state==="ready";
         subject=active?result.subject:null;
         render(doc,result);
         schedule();
-      } finally {busy=false;}
+      } finally {busy=false;requestSubject=null;}
     }
     doc.getElementById("command-google").addEventListener("click",async()=>{
       wipe("loading");
@@ -227,7 +233,7 @@
     win.addEventListener("pageshow",event=>{if(event.persisted){stopped=false;auto=0;void refresh();}});
     client.auth.onAuthStateChange?.((event,session)=>{
       if(event==="SIGNED_OUT")wipe("signedOut");
-      else if(event==="USER_UPDATED"||(event==="SIGNED_IN"&&subject&&subject!==session?.user?.id))wipe("denied");
+      else if(event==="USER_UPDATED"||(event==="SIGNED_IN"&&(requestSubject||subject)&&(requestSubject||subject)!==session?.user?.id))wipe("denied");
     });
     await refresh();
   }

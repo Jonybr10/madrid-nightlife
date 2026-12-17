@@ -148,3 +148,26 @@ test("dedicated Google sign-in enforces exact Pages callback and never starts on
   const outside=fixture("different.example");
   await app.start(outside.win,outside.doc,()=>assert.fail("no OAuth outside exact callback origin"));
 });
+
+test("late owner RPC response is discarded if the session changed",async()=>{
+  const c=client({data});
+  c.rpc=async()=>{c.auth.getSession=async()=>({data:{session:{user:{id:"other"}}}});return {data};};
+  assert.deepEqual(await app.loadSnapshot(c),{state:"denied"});
+});
+test("account change event during initial RPC invalidates the response even if the SDK session is stale",async()=>{
+  const f=fixture(),c=client({data});
+  let resolveRPC;
+  c.rpc=()=>new Promise(resolve=>{resolveRPC=resolve;});
+  const started=app.start(f.win,f.doc,async()=>c);
+  await new Promise(resolve=>setImmediate(resolve));
+  c.authEvent("SIGNED_IN",{user:{id:"other"}});
+  resolveRPC({data});await started;
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.host().children.length,0);
+  assert.equal(f.timers.size,0);
+});
+test("session without an identity does not invoke the private RPC",async()=>{
+  const c=client({data},{user:{}});
+  assert.deepEqual(await app.loadSnapshot(c),{state:"denied"});
+  assert.equal(c.calls,0);
+});

@@ -1,10 +1,11 @@
 name: Publish Madrid Nightlife
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17 8,9 * * *'
+    inputs:
+      evidence_id:
+        description: Private evidence reference for this single Pages run (no credentials)
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
@@ -15,7 +16,22 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event.repository.private == false && github.repository == 'Jonybr10/madrid-nightlife'
+    # GitHub evaluates the job condition before allocating a runner.
+    if: >-
+      github.event.repository.private == false &&
+      github.repository == 'Jonybr10/madrid-nightlife' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.run_attempt == '1' &&
+      github.workflow_ref == 'Jonybr10/madrid-nightlife/.github/workflows/pages.yml@refs/heads/main' &&
+      vars.AAA_PAGES_ZERO_COST_ATTESTATION != '' &&
+      fromJSON(vars.AAA_PAGES_ZERO_COST_ATTESTATION).schemaVersion == 2 &&
+      fromJSON(vars.AAA_PAGES_ZERO_COST_ATTESTATION).purpose == 'real-pages-deployment' &&
+      fromJSON(vars.AAA_PAGES_ZERO_COST_ATTESTATION).repository == github.repository &&
+      fromJSON(vars.AAA_PAGES_ZERO_COST_ATTESTATION).workflowRef == github.workflow_ref &&
+      fromJSON(vars.AAA_PAGES_ZERO_COST_ATTESTATION).runNumber == github.run_number &&
+      fromJSON(vars.AAA_PAGES_ZERO_COST_ATTESTATION).evidenceId == inputs.evidence_id &&
+      fromJSON(vars.AAA_PAGES_ZERO_COST_ATTESTATION).sha == github.sha
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -39,6 +55,9 @@ jobs:
           PY
           mkdir -p _site
           node --check identity.js
+          node --check public-catalog.js
+          node --check private-transport.js
+          node --test scripts/test-hybrid.cjs
           node scripts/test-command-center.cjs
           node --check identity-config.js
           node --check aaa-context.js
@@ -51,13 +70,13 @@ jobs:
           node scripts/test-p2-radar-music.cjs
           node scripts/test-p0-recovery.cjs
           python3 scripts/test_p1_catalog.py
-          node scripts/zero_cost_guard.js
+          node scripts/zero_cost_guard.js --self-test
           node scripts/zero-cost-audit.cjs --self-test
           node scripts/zero-cost-audit.cjs
           node scripts/validate-music-intelligence.cjs
           # Public artifact includes only the locked Command Center shell, never a private snapshot.
           cp command-center.html command-center.js command-center.css command-center-config.js _site/
-          cp music-intelligence.html index.html agenda.json worldwide.js operations.html operations-recovery.js accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
+          cp public-catalog.js private-transport.js music-intelligence.html index.html agenda.json worldwide.js operations.html operations-recovery.js accounting.html account.html identity.js identity-config.js aaa-context.js aaa-context.css _site/
           python3 - <<'PY'
           import datetime, json, os, pathlib
           pathlib.Path('_site/operations-build.json').write_text(json.dumps({
@@ -107,11 +126,24 @@ jobs:
           test "$(du -sb _site | cut -f1)" -lt 20000000
           touch _site/.nojekyll
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+      - name: Archive and validate before Pages publication
+        env:
+          AAA_PAGES_ZERO_COST_ATTESTATION: ${{ vars.AAA_PAGES_ZERO_COST_ATTESTATION }}
+          AAA_PAGES_DISPATCH_EVIDENCE_ID: ${{ inputs.evidence_id }}
+        run: |
+          # Match the Linux archive in upload-pages-artifact v3 and upload precisely this file.
+          tar --dereference --hard-dereference --directory "_site" -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+          actual=$(stat -c %s "$RUNNER_TEMP/artifact.tar")
+          # Conservative overhead margin, not an estimate of actual billable storage.
+          projected=$((actual + actual / 100 + 65536))
+          node scripts/zero_cost_guard.js --deployment "$projected"
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
-          path: _site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
           retention-days: 1
+          if-no-files-found: error
       - name: Wait for Pages artifact metadata
         env:
           GH_TOKEN: ${{ github.token }}
@@ -123,5 +155,12 @@ jobs:
           done
           echo 'Pages artifact metadata not visible after bounded retry' >&2
           exit 1
+      - name: Recheck attestation freshness before deployment
+        env:
+          AAA_PAGES_ZERO_COST_ATTESTATION: ${{ vars.AAA_PAGES_ZERO_COST_ATTESTATION }}
+          AAA_PAGES_DISPATCH_EVIDENCE_ID: ${{ inputs.evidence_id }}
+        run: |
+          actual=$(stat -c %s "$RUNNER_TEMP/artifact.tar")
+          node scripts/zero_cost_guard.js --deployment "$((actual + actual / 100 + 65536))"
       - uses: actions/deploy-pages@v4
         id: deployment

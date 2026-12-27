@@ -5,9 +5,12 @@ function computeHype(e,data){
  const C={},add=(id,score,basis,observed=false,source=null,measured=false)=>C[id]={score:clamp(score),basis,observed,source,measured};
  let art=matched.length?matched[0][1]:artists.length?62:50;if(live)art+=8;if(special)art+=5;if(artists.length>=3||matched.length>=2)art+=4;
  add("art",art,matched.length?"Valoración editorial de cartel: "+matched.map(x=>x[0]).join(", ")+(live?"; formato especial":""):artists.length?"Cartel identificado; valoración editorial básica":live||special?"Formato artístico singular anunciado":"Base neutral: cartel insuficiente para valorar",!!(matched.length||artists.length||live||special),e.source||null);
- const snaps=(e.hypeObservations||[]).filter(o=>o&&typeof o.date==="string"&&o.date<=e.date&&o.date<=m.asOf&&o.source&&o.stage==="pre-evento");
+ // Syntax / comparability guard only: a well-formed URL does not itself establish provenance.
+ const validDate=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+ const sourceOK=u=>{if(typeof u!=="string"||u!==u.trim())return false;try{const x=new URL(u);return x.protocol==="https:"&&!!x.hostname&&!x.username&&!x.password&&x.hostname.includes(".")&&!x.hostname.endsWith(".local")}catch{return false}};
+ const snaps=(Array.isArray(e.hypeObservations)?e.hypeObservations:[]).filter(o=>o&&validDate(o.date)&&validDate(e.date)&&validDate(m.asOf)&&o.date<=e.date&&o.date<=m.asOf&&sourceOK(o.source)&&o.stage==="pre-evento");
  const valid=o=>nnum(o.value)&&nnum(o.denominator)&&o.denominator>0&&o.value>=0&&o.value<=o.denominator;
- const latest=metric=>snaps.filter(o=>o.metric===metric&&valid(o)&&(metric==="sales_ratio"?o.scope==="event_total":o.cohortSize>=10&&o.cohortId)).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ const latest=metric=>snaps.filter(o=>o.metric===metric&&valid(o)&&(metric==="sales_ratio"?o.scope==="event_total":Number.isInteger(o.cohortSize)&&o.cohortSize>=10&&typeof o.cohortId==="string"&&!!o.cohortId.trim())).sort((a,b)=>b.date.localeCompare(a.date))[0];
  const sale=latest("sales_ratio"),interest=latest("interest_percentile"),social=latest("social_percentile");
  if(sale)add("demand",100*sale.value/sale.denominator,"Ratio preevento documentado",true,sale.source,true);else if(interest)add("demand",100*interest.value/interest.denominator,"Percentil de interés preevento documentado",true,interest.source,true);else if(e.signal==="reported"&&!past)add("demand",65,"Demanda reportada en el inventario, sin contraste cuantitativo; estimación editorial",true,e.source||null);else add("demand",50,"Base neutral: sin medición previa de demanda");
  if(social)add("social",100*social.value/social.denominator,"Percentil social preevento de cohorte comparable",true,social.source,true);else add("social",50,"Base neutral: sin repercusión social preevento comparable");

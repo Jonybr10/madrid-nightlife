@@ -6,7 +6,6 @@
     ["errors", "Incidencias"], ["deployments", "Despliegues"], ["sources", "Fuentes"]
   ];
   const endpoint = "https://eqmxqgctdfzrbvsqenuo.supabase.co";
-  const sdk = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
   const callback = "https://jonybr10.github.io/madrid-nightlife/command-center.html";
   const rpc = "aaa_command_center_snapshot";
   const noData = "N/D";
@@ -81,7 +80,7 @@
     loginFailed:"No se completó el inicio de sesión con Google. No se muestran datos.",
     denied:"La cuenta no tiene acceso al Command Center.",
     empty:"No hay una instantánea privada disponible para esta cuenta.",
-    unavailable:"No se pudo verificar el acceso o recuperar la instantánea. No se muestran datos.",
+    unavailable:"Servicio privado no disponible o acceso no verificable. No se muestran datos privados. El catálogo público sigue independiente.",
     loading:"Consultando el estado privado.",
     ready:"Acceso verificado por el servidor.",
     localIdle:"Modo local. No se han solicitado datos; selecciona una instantánea.",
@@ -179,8 +178,10 @@
   }
   function approvedRedirect(loc){return loc?.origin==="https://jonybr10.github.io"&&loc.pathname==="/madrid-nightlife/command-center.html" ? callback : null;}
   async function start(win,doc,create = async cfg => {
-    const {createClient} = await import(sdk);
-    return createClient(cfg.url,cfg.publishableKey,{auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storage:win.sessionStorage,storageKey:"aaa-command-center-owner-v1"}});
+    const createClient = win.supabase?.createClient;
+    if(typeof createClient!=="function")throw Error("SDK privado no disponible");
+    const transport=win.AAAPrivateTransport.create(cfg.url);
+    return createClient(cfg.url,cfg.publishableKey,{global:{fetch:transport.request},auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storage:win.sessionStorage,storageKey:"aaa-command-center-owner-v1"}});
   }) {
     if(loopback(win.location?.hostname)){setupLocal(win,doc);return;}
     const cfg=win.AAA_COMMAND_CENTER_CONFIG;

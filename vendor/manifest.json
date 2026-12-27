@@ -1,0 +1,11 @@
+{
+  "bundleSource": "package/dist/umd/supabase.js",
+  "licenseSHA256": "d308f1759e3d866c3802a707b88374964145a978aeefd1e43441cb267bb9d6f4",
+  "lockSHA256": "f0c00d08f37c5db7db6ec6ce05c71c2406545b2f5121ed5ea80560fbbc0e6753",
+  "npmIntegrity": "sha512-KlaRwSfFA0fD73PYVMHj5/iXFtQGCcX7PSx0FdQwYEEw9b2wqM7GxadY+5YwcmuEhalmjFB/YvqaoNVF+sWUlg==",
+  "npmTarball": "https://registry.npmjs.org/@supabase/supabase-js/-/supabase-js-2.89.0.tgz",
+  "sdk": "@supabase/supabase-js",
+  "sha256": "095640c157e0463ca9676055d983d32d1236ac1f3d33e20b654f741f7d363402",
+  "sri": "sha384-sddcMIX7Ar6auuLM3TihDPYO6uOeMYsjtmZKfi8V83eeqdFWdnpAtk90odEwbXjh",
+  "version": "2.89.0"
+}

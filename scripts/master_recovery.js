@@ -1,6 +1,7 @@
 "use strict";
 // AAA recovery batch: deterministic, offline, no paid dependencies.
 // A missing gap is NOT automatically closed; only served-catalog evidence can close it.
+const {documentedHistory}=require("./impact_schedule.js");
 const inactive=new Set(["cancelled","postponed","cancelado","aplazado"]);
 const validNum=x=>typeof x==="number"&&Number.isFinite(x);
 const isInactive=e=>inactive.has(String(e.status||"").trim().toLowerCase());
@@ -57,7 +58,7 @@ function run(madrid,world,previous,compute,now){
      if(validScore(e.impact?.score))c.impactMeasured++;
      if(!isInactive(e)&&(e.endDate||e.date)<date){
        if(!validScore(e.impact?.score))gap("IMPACT Engine",scope,eid,"completion_and_evidence_review",(e.endDate||e.date)>=new Date(Date.parse(date+"T00:00:00Z")-7*86400000).toISOString().slice(0,10)?"P0":"P2","Date alone cannot prove completion; local end time and observations required");
-       if(!e.history?.status&&!e.historyStatus)gap("Historical Recovery",scope,eid,"history_unverified","P2","Historical evidence required");
+       if(!documentedHistory(e,date))gap("Historical Recovery",scope,eid,"history_unverified","P2","Historical evidence required");
      }
    }
    for(const v of d.venues){

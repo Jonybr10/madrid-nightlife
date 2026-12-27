@@ -1,9 +1,37 @@
 """Read-only AAA gap inventory. No external requests or paid dependencies."""
 import json, pathlib, datetime, collections, hashlib, os, math
 from build_artist_links import build, strings
+from urllib.parse import urlsplit
+import re
 
 def valid_number(value, lower, upper):
     return type(value) in (int, float) and lower <= value <= upper and (type(value) is int or math.isfinite(value))
+
+def valid_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value): return False
+    try: return datetime.date.fromisoformat(value).isoformat()==value
+    except ValueError: return False
+
+# Structural DNS HTTPS guard only; neither resolves nor verifies source content.
+def source_ok(value):
+    if not isinstance(value,str) or re.search(r"[\s\\\x00-\x1f\x7f]", value): return False
+    m=re.match(r"^https://([A-Za-z0-9.-]+)(?::([0-9]{1,5}))?(?:[/?#]|$)", value)
+    if not m: return False
+    host=m.group(1).lower(); labels=host.split("."); port=m.group(2)
+    if len(labels)<2 or not all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", x) for x in labels): return False
+    if not re.fullmatch(r"(?:[a-z]{2,63}|xn--[a-z0-9-]+)", labels[-1]) or labels[-1] in ("local","localhost","internal","lan","home"): return False
+    if port is not None and not 1<=int(port)<=65535: return False
+    try:
+        u=urlsplit(value); _=u.port
+        return u.scheme=="https" and u.hostname==host and u.username is None and u.password is None
+    except ValueError: return False
+
+def documented_history(event, as_of):
+    h=event.get("history")
+    if not isinstance(h,dict): return False
+    end=event.get("endDate") or event.get("date")
+    checked=h.get("checkedAt")
+    return h.get("status")=="held" and source_ok(h.get("source")) and valid_date(end) and valid_date(checked) and valid_date(as_of) and end<checked<=as_of
 
 def audit(root=pathlib.Path('.')):
     graph=build(root)
@@ -33,7 +61,7 @@ def audit(root=pathlib.Path('.')):
             # Date alone cannot prove local completion; queue for investigation only.
             if str(e.get('status') or '').strip().lower() not in ('cancelado','aplazado','cancelled','postponed') and (e.get('endDate') or e['date']) < datetime.date.today().isoformat():
                 if not valid_number((e.get('impact') or {}).get('score'),0,100): add('IMPACT Engine',scope,eid,'completion_and_evidence_review')
-                if not e.get('history') and not e.get('historyStatus'): add('Historical Recovery',scope,eid,'history_unverified')
+                if not documented_history(e, datetime.date.today().isoformat()): add('Historical Recovery',scope,eid,'history_unverified')
         for v in d['venues']:
             if v.get('lat') is None or v.get('lon') is None: add('Venue Intelligence',scope,v['id'],'coordinates_unknown')
             elif not valid_number(v['lat'],-90,90) or not valid_number(v['lon'],-180,180): add('Venue Intelligence',scope,v['id'],'coordinates_invalid')

@@ -1,7 +1,8 @@
 function computeHype(e,data){
+ const isInactive=x=>["cancelled","postponed","cancelado","aplazado"].includes(String(x.status||"").trim().toLowerCase());
  const m=data.hypeModel,clamp=n=>Math.max(0,Math.min(100,Math.round(n))),norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(),text=norm(e.title),kind=norm(e.kind),artists=Array.isArray(e.artists)?e.artists:[],hasName=name=>artists.some(a=>norm(a)===norm(name))||(" "+text+" ").replace(/[^a-z0-9]+/g," ").includes(" "+norm(name).replace(/[^a-z0-9]+/g," ").trim()+" "),nnum=x=>typeof x==="number"&&Number.isFinite(x);
  const matched=(m.artistEditorial||[]).filter(([a])=>hasName(a)).sort((a,b)=>b[1]-a[1]),live=/\blive\b|all night long|\bb2b\b|showcase|extended time|12h/.test(text),anniv=/aniversario|anniversary|\b[0-9]+\s*anos\b|inauguracion|opening|debut|release party|closing/.test(text),special=kind==="especial"||e.signal==="special",festival=kind==="festival",unusual=["warehouse","pop-up","apertura"].includes(kind),past=e.date<m.asOf;
- const prev=data.events.filter(x=>x.id!==e.id&&x.date<e.date&&x.date<m.asOf&&!["cancelado","aplazado"].includes(x.status)&&(e.seriesId&&x.seriesId===e.seriesId||e.promoter&&norm(x.promoter)===norm(e.promoter)&&norm(e.promoter)!==norm(data.venues.find(v=>v.id===e.venue)?.name)));
+ const prev=data.events.filter(x=>x.id!==e.id&&x.date<e.date&&x.date<m.asOf&&!isInactive(x)&&(e.seriesId&&x.seriesId===e.seriesId||e.promoter&&norm(x.promoter)===norm(e.promoter)&&norm(e.promoter)!==norm(data.venues.find(v=>v.id===e.venue)?.name)));
  const C={},add=(id,score,basis,observed=false,source=null,measured=false)=>C[id]={score:clamp(score),basis,observed,source,measured};
  let art=matched.length?matched[0][1]:artists.length?62:50;if(live)art+=8;if(special)art+=5;if(artists.length>=3||matched.length>=2)art+=4;
  add("art",art,matched.length?"Valoración editorial de cartel: "+matched.map(x=>x[0]).join(", ")+(live?"; formato especial":""):artists.length?"Cartel identificado; valoración editorial básica":live||special?"Formato artístico singular anunciado":"Base neutral: cartel insuficiente para valorar",!!(matched.length||artists.length||live||special),e.source||null);
@@ -19,6 +20,6 @@ function computeHype(e,data){
  const changes=snaps.filter(o=>o.metric==="sales_ratio"&&valid(o)&&o.scope==="event_total").sort((a,b)=>a.date.localeCompare(b.date)),first=changes[0],last=changes.at(-1);
  if(first&&last&&first.date!==last.date&&first.denominator===last.denominator&&first.source===last.source)add("trend",50+50*(last.value-first.value)/first.denominator,"Cambio de demanda entre dos observaciones comparables",true,last.source,true);else add("trend",50,"Base neutral: sin dos mediciones comparables");
  const score=clamp(Object.entries(m.weights).reduce((s,[id,w])=>s+C[id].score*w/100,0)),coverage=Object.entries(m.weights).reduce((s,[id,w])=>s+(C[id].observed?w:0),0),measuredCoverage=Object.entries(m.weights).reduce((s,[id,w])=>s+(C[id].measured?w:0),0);
- return {score,coverage,measuredCoverage,components:C,stage:past?"retrospectivo":"pre-evento",state:["cancelado","aplazado"].includes(e.status)?"inactive":"editorial",version:m.version,asOf:m.asOf,band:[...m.bands].reverse().find(x=>score>=x.min)?.label||"Bajo"};
+ return {score,coverage,measuredCoverage,components:C,stage:past?"retrospectivo":"pre-evento",state:isInactive(e)?"inactive":"editorial",version:m.version,asOf:m.asOf,band:[...m.bands].reverse().find(x=>score>=x.min)?.label||"Bajo"};
 }
 if(typeof module!=="undefined")module.exports=computeHype;

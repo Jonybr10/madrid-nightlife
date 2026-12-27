@@ -27,6 +27,7 @@ const ctx=vm.createContext({
 });
 function runSlice(a,b){vm.runInContext(html.slice(html.indexOf(a),html.indexOf(b)),ctx)}
 runSlice("function documentedObservations(","function dots(");
+runSlice("function eventNightDate(","function pastLabel(");
 runSlice("function ticketPriceSource(","function entityCard(");
 vm.runInContext(html.match(/^function aaaDetailSource.*$/m)[0],ctx);
 runSlice("function openEvent(","function methodology(");

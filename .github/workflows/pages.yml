@@ -62,6 +62,8 @@ jobs:
           node scripts/test-p4-archive-ui.cjs
           node scripts/test-p4-signals-agenda.cjs
           node scripts/test-p4-ticket-provenance.cjs
+          node scripts/test-p4-new-year.cjs
+          node scripts/test-p4-madrid-followup.cjs
           node scripts/test-command-center.cjs
           node --check identity-config.js
           node --check aaa-context.js

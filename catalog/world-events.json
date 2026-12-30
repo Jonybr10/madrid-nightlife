@@ -18659,7 +18659,7 @@
         "Jelsen"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "London",
       "country": "GB",
       "date": "2026-12-31",
@@ -18765,9 +18765,19 @@
       "promoter": "fabric",
       "regionId": "GB-ENG",
       "source": "https://ra.co/events/2573497",
+      "sourceEvidenceNote": "RA Tickets channel displays sold out and active resale; no claim about other sales channels or attendance. Price unknown.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2573497",
+      "ticketAvailability": {
+        "channel": "RA Tickets",
+        "checkedAt": "2026-12-30T22:30:17.674419+00:00",
+        "metric": "ticket_status",
+        "note": "Solo canal RA Tickets; no acredita venta total, aforo, demanda cuantitativa ni asistencia.",
+        "resale": "reported_active",
+        "source": "https://ra.co/events/2573497",
+        "value": "sold_out_reported"
+      },
       "time": "21:00",
       "timeZone": "Europe/London",
       "title": "fabric NYE",
@@ -20718,13 +20728,13 @@
         "Jorge Caiado"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Lisbon",
       "country": "PT",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": "2027-01-01",
-      "genre": null,
+      "genre": "House",
       "historyStatus": null,
       "hype": 50,
       "hypeCoverage": 0,
@@ -20807,6 +20817,7 @@
       "promoter": "House Mouse / Europa",
       "regionId": "PT-11",
       "source": "https://ra.co/events/2589125",
+      "sourceEvidenceNote": "RA event genre House and promoter House Mouse are explicit. Existing promoter attribution retained; prior schedule conflict not resolved, no price or time inferred.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2589125",
@@ -21287,14 +21298,14 @@
         "Dabeull"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Miami",
       "country": "US",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": "2027-01-01",
       "endTime": "03:00",
-      "genre": null,
+      "genre": "Funk / Soul",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -21392,6 +21403,7 @@
       "promoter": "Zey Zey",
       "regionId": "US-FL",
       "source": "https://ra.co/events/2577208",
+      "sourceEvidenceNote": "RA identified genre Funk/Soul. Existing date, schedule, credited artist and ticket unchanged. No price claim.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2577208",
@@ -22164,13 +22176,14 @@
         "Precious Metal"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Sydney",
       "country": "AU",
       "currency": null,
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
+      "endDate": "2027-01-01",
+      "endTime": "05:00",
       "genre": "House",
       "historyStatus": null,
       "hype": 54,
@@ -22234,6 +22247,16 @@
       ],
       "id": "ra-2548051",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "05:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2548051",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "verified city; IANA Australia/Sydney"
+      },
       "music": {
         "ids": [
           "house"
@@ -22245,9 +22268,12 @@
       "promoter": "Club 77 Promoter",
       "regionId": "AU-NSW",
       "source": "https://ra.co/events/2548051",
+      "sourceEvidenceNote": "RA 22:00–05:00 and ticket channel stated; $15–35 lacks explicit AUD currency; conditional guest-list free entry not used as general price.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2548051",
       "time": "22:00",
+      "timeZone": "Australia/Sydney",
       "title": "Club 77 NYE",
       "venueId": "au-sydney-club-77"
     },
@@ -22263,13 +22289,14 @@
         "RHYTHMICK"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Dublin",
       "country": "IE",
       "currency": null,
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
+      "endDate": "2027-01-01",
+      "endTime": "03:00",
       "genre": "Techno",
       "historyStatus": null,
       "hype": 54,
@@ -22333,6 +22360,16 @@
       ],
       "id": "ra-2537620",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "03:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2537620",
+        "startDate": "2026-12-31",
+        "startTime": "21:00",
+        "timezoneBasis": "verified city; IANA Europe/Dublin"
+      },
       "music": {
         "ids": [
           "techno"
@@ -22344,9 +22381,21 @@
       "promoter": "Yamamori Tengu",
       "regionId": "IE-D",
       "source": "https://ra.co/events/2537620",
+      "sourceEvidenceNote": "RA Tickets channel displays sold out and active resale. Explicit advertised scheduled close 03:00, not actual end.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2537620",
+      "ticketAvailability": {
+        "channel": "RA Tickets",
+        "checkedAt": "2026-12-30T22:30:17.674419+00:00",
+        "metric": "ticket_status",
+        "note": "Solo canal RA Tickets; no acredita venta total, aforo, demanda cuantitativa ni asistencia.",
+        "resale": "reported_active",
+        "source": "https://ra.co/events/2537620",
+        "value": "sold_out_reported"
+      },
       "time": "21:00",
+      "timeZone": "Europe/Dublin",
       "title": "New Year's Eve: Echo Exchange Takeover",
       "venueId": "ie-dublin-yamamori-tengu"
     },
@@ -22361,13 +22410,14 @@
         "BLACKJESUS"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Prague",
       "country": "CZ",
       "currency": null,
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
+      "endDate": "2027-01-01",
+      "endTime": "07:00",
       "genre": "House / Hip Hop",
       "historyStatus": null,
       "hype": 54,
@@ -22431,6 +22481,16 @@
       ],
       "id": "ra-2510342",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "07:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2510342",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "verified city; IANA Europe/Prague"
+      },
       "music": {
         "ids": [
           "house",
@@ -22443,9 +22503,12 @@
       "promoter": "New Bohemian Tours s.r.o.",
       "regionId": "CZ-10",
       "source": "https://ra.co/events/2510342",
+      "sourceEvidenceNote": "RA explicit schedule and ticket link. New RA lineup differs from original credits: no credit or price replacement without corroboration.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2510342",
       "time": "22:00",
+      "timeZone": "Europe/Prague",
       "title": "New Years Eve Midnight Circus",
       "venueId": "cz-prague-chapeau-rouge"
     },
@@ -22821,19 +22884,24 @@
       "venueId": "au-melbourne-melbourne-pavilion"
     },
     {
+      "additionalSources": [
+        "https://www.eventbrite.ie/e/new-years-eve-at-pyg-with-hammer-new-jackson-tickets-2005531881846"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://ra.co/events/2582775",
       "artists": [
         "Hammer",
-        "New Jackson"
+        "New Jackson",
+        "Colin Perkins"
       ],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Dublin",
       "country": "IE",
       "currency": null,
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": null,
-      "genre": null,
+      "genre": "House",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -22902,26 +22970,39 @@
         "status": "pending"
       },
       "price": null,
-      "promoter": null,
+      "promoter": "Pygmalion Dublin",
+      "promoters": [
+        "Colin Perkins",
+        "Pygmalion Dublin"
+      ],
       "regionId": "IE-D",
       "source": "https://ra.co/events/2582775",
+      "sourceEvidenceNote": "RA admin credits Colin Perkins and Pygmalion Dublin; Eventbrite organizer Pygmalion corroborates. Start discrepancy RA 20:00 versus Eventbrite 21:00: no time committed, confirm directly. Both close 03:00; price tiers RA lack currency.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2582775",
       "time": null,
       "title": "New Years Eve at Pyg with Hammer & New Jackson",
       "venueId": "ie-dublin-pygmalion"
     },
     {
-      "artists": [],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "additionalSources": [
+        "https://xceed.me/pt/porto/event/throwback-porto-new-years-eve-2026-back-to-80s-90s-00s/251190"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://ra.co/events/2577123",
+      "artists": [
+        "Miguel Vizcaino"
+      ],
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Porto",
       "country": "PT",
       "currency": null,
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
-      "genre": null,
+      "endDate": "2027-01-01",
+      "endTime": "06:00",
+      "genre": "Disco / Pop",
       "historyStatus": null,
       "hype": 50,
       "hypeCoverage": 0,
@@ -22984,18 +23065,35 @@
       ],
       "id": "ra-2577123",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "06:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2577123",
+        "startDate": "2026-12-31",
+        "startTime": "23:00",
+        "timezoneBasis": "verified city; IANA Europe/Lisbon"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
       "price": null,
-      "promoter": null,
+      "promoter": "Throwback",
+      "promoters": [
+        "Throwback",
+        "GMC WORLDWIDE Portugal"
+      ],
       "regionId": "PT-13",
       "source": "https://ra.co/events/2577123",
+      "sourceEvidenceNote": "Exact RA listing Thu 31/12 23:00–06:00, named promoter pair, Miguel Vizcaino, Disco/Pop. Venue address Vila Nova de Gaia (Porto-area listing), no precise coordinate or price verified.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2577123",
       "time": "23:00",
+      "timeZone": "Europe/Lisbon",
       "title": "Throwback PORTO – NEW YEAR'S EVE 2026",
       "venueId": "pt-porto-the-baron-s-hall"
     },
@@ -23249,19 +23347,29 @@
       "venueId": "cz-prague-fuchs2"
     },
     {
+      "additionalSources": [
+        "https://www.wigwamdublin.com/nye",
+        "https://www.eventbrite.ie/e/wigwam-x-the-shed-residents-nye-general-levy-cromby-tickets-2003650961964?aff=ebdssbdestsearch"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://ra.co/events/2565373",
       "artists": [
         "General Levy",
-        "Cromby"
+        "Cromby",
+        "Ayem",
+        "Sloane Kettering",
+        "BANSHE",
+        "Wicked Dub"
       ],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Dublin",
       "country": "IE",
       "currency": null,
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
-      "genre": null,
+      "endDate": "2027-01-01",
+      "endTime": "03:00",
+      "genre": "Jungle",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -23324,32 +23432,49 @@
       ],
       "id": "ra-2565373",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "03:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2565373",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "verified city; IANA Europe/Dublin"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
       "price": null,
-      "promoter": null,
+      "promoter": "Bodytonic",
       "regionId": "IE-D",
       "source": "https://ra.co/events/2565373",
+      "sourceEvidenceNote": "RA organizer and Wigwam page confirm named lineup; venue lists Wicked Dub as well. RA 22:00–03:00, Eventbrite organizer Bodytonic corroborates. Price 15 RA no currency, actual final price unknown.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
-      "time": null,
+      "ticket": "https://ra.co/events/2565373",
+      "time": "22:00",
+      "timeZone": "Europe/Dublin",
       "title": "Wigwam x The Shed Residents NYE: General Levy & Cromby",
       "venueId": "ie-dublin-wigwam"
     },
     {
+      "additionalSources": [
+        "https://events.tickethead.io/en/tickethead/event/5566"
+      ],
       "artists": [],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Vienna",
       "country": "AT",
-      "currency": null,
+      "currency": "EUR",
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
-      "genre": null,
+      "endDate": "2027-01-01",
+      "endTime": "04:00",
+      "genre": "House",
       "historyStatus": null,
       "hype": 50,
       "hypeCoverage": 0,
@@ -23412,18 +23537,33 @@
       ],
       "id": "ra-2547069",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "04:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2547069",
+        "startDate": "2026-12-31",
+        "startTime": "20:00",
+        "timezoneBasis": "verified city; IANA Europe/Vienna"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
-      "price": null,
+      "price": 20,
+      "priceBasis": "RA organizer advertises €20/25/30/35 tiers; checkout fees and actual availability unknown.",
+      "priceMax": 35,
       "promoter": "AWSM",
       "regionId": "AT-9",
       "source": "https://ra.co/events/2547069",
+      "sourceEvidenceNote": "RA listing explicitly states €20/25/30/35, 20:00–04:00, lineup TBA. Tickethead link in RA; ticket page JavaScript not independently priced; no checkout or guaranteed stock.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://events.tickethead.io/en/tickethead/event/5566",
       "time": "20:00",
+      "timeZone": "Europe/Vienna",
       "title": "AWSM. NYE SKYLINE EDITION",
       "venueId": "at-vienna-oktogon-am-himmel"
     },
@@ -23728,7 +23868,7 @@
         "Gunni"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-30",
       "city": "Brussels",
       "country": "BE",
       "currency": null,
@@ -23849,11 +23989,13 @@
       ],
       "regionId": "BE-BRU",
       "source": "https://ra.co/events/2589582",
+      "sourceEvidenceNote": "RA Tickets channel displays sold out and active resale; link is retained for listing/resale, not a promise of availability.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2589582",
       "ticketAvailability": {
         "channel": "RA Tickets",
-        "checkedAt": "2026-12-23T18:02:39.905284+00:00",
+        "checkedAt": "2026-12-30T22:30:17.674419+00:00",
         "metric": "ticket_status",
         "note": "Solo canal RA Tickets; no acredita venta total, aforo, demanda cuantitativa ni asistencia.",
         "resale": "reported_active",
@@ -24213,19 +24355,27 @@
       "venueId": "be-brussels-society"
     },
     {
+      "additionalSources": [
+        "https://www.cafe1001.co.uk/event/do-you-new-years-eve-with-charlie-bones-u-bend/"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://ra.co/events/2570556",
       "artists": [
         "Charlie Bones",
-        "U-BEND"
+        "U-BEND",
+        "ARLYSS",
+        "Marley Reid",
+        "Prasad"
       ],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "London",
       "country": "GB",
       "currency": null,
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
-      "genre": null,
+      "endDate": "2027-01-01",
+      "endTime": "03:00",
+      "genre": "House / Balearic",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -24288,18 +24438,40 @@
       ],
       "id": "ra-2570556",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "03:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2570556",
+        "startDate": "2026-12-31",
+        "startTime": "21:00",
+        "timezoneBasis": "verified city; IANA Europe/London"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
       "price": null,
-      "promoter": null,
+      "promoter": "Cafe 1001",
       "regionId": "GB-ENG",
       "source": "https://ra.co/events/2570556",
+      "sourceEvidenceNote": "RA event header 31/12 21:00–03:00; Cafe 1001 promoter; linked lineup adds room 2. RA channel sold out/resale only, price 20 without currency on RA, no verified total; venue page had earlier partial lineup.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
-      "time": null,
+      "ticket": "https://ra.co/events/2570556",
+      "ticketAvailability": {
+        "channel": "RA Tickets",
+        "checkedAt": "2026-12-30T22:30:17.674419+00:00",
+        "metric": "ticket_status",
+        "note": "Solo canal RA Tickets; no acredita venta total, aforo, demanda cuantitativa ni asistencia.",
+        "resale": "reported_active",
+        "source": "https://ra.co/events/2570556",
+        "value": "sold_out_reported"
+      },
+      "time": "21:00",
+      "timeZone": "Europe/London",
       "title": "Do You! New Year's Eve with Charlie Bones + U-BEND",
       "venueId": "gb-london-cafe-1001"
     },
@@ -29199,6 +29371,9 @@
       "venueId": "es-barcelona-vraba-terraza"
     },
     {
+      "additionalSources": [
+        "https://xceed.me/en/barcelona/events"
+      ],
       "artists": [
         "Richie Hawtin",
         "Adiel",
@@ -29212,13 +29387,14 @@
         "Raf & Rod"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Barcelona",
       "country": "ES",
       "currency": null,
       "date": "2027-01-01",
-      "endDate": null,
-      "genre": null,
+      "endDate": "2027-01-01",
+      "endTime": "21:00",
+      "genre": "Techno / House",
       "historyStatus": "announced",
       "hype": 54,
       "hypeCoverage": 25,
@@ -29281,6 +29457,16 @@
       ],
       "id": "aaa-xceed-es-barcelona-diverbosc-2027-01-01-output-pres-nyd-2027-with-richie-hawtin",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "21:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "explicit advertised event interval; date rollover where indicated",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2524908",
+        "startDate": "2027-01-01",
+        "startTime": "13:00",
+        "timezoneBasis": "verified city; IANA Europe/Madrid"
+      },
       "kind": "Sesión / evento",
       "music": {
         "basis": "Estilo pendiente de contraste.",
@@ -29295,15 +29481,23 @@
       "price": null,
       "priceBasis": null,
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "Output Barcelona",
+      "promoters": [
+        "checkpoint ■",
+        "INPUT High Fidelity Dance Club",
+        "Les Enfants Brillants",
+        "Output Barcelona"
+      ],
       "regionId": "ES-B",
-      "source": "https://xceed.me/en/barcelona/events",
-      "sourceGranularity": "listing",
-      "sourceProvider": "Xceed",
+      "source": "https://ra.co/events/2524908",
+      "sourceEvidenceNote": "Same date, title, venue and named lineup as existing Xceed city listing. RA 13:00–21:00, four promoters and 10 named acts. RA cost 40 lacks currency; no price added.",
+      "sourceGranularity": "event_specific",
+      "sourceProvider": "Resident Advisor",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://ra.co/events/2524908",
       "tiers": [],
-      "time": null,
+      "time": "13:00",
+      "timeZone": "Europe/Madrid",
       "title": "Output pres NYD 2027 with Richie Hawtin",
       "venueId": "es-barcelona-diverbosc"
     },
@@ -60575,7 +60769,15 @@
       "status": "venue_from_event_listing"
     },
     {
-      "address": "Vila Nova de Gaia, Portugal",
+      "additionalSources": [
+        "https://ra.co/events/2577123"
+      ],
+      "address": "Quinta dos Barões, Avenida Dom João II, 4430-415 Vila Nova de Gaia, Portugal",
+      "addressEvidence": {
+        "note": "RA venue address. City grouping Porto metro retained; no coordinates inferred.",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2577123"
+      },
       "category": "recinto",
       "city": "Porto",
       "coordinates": null,
@@ -61590,7 +61792,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://ra.co/events/2524908"
+      ],
+      "address": "C/ Riu Sec, s/n, 08290 Cerdanyola del Vallès, Barcelona, España",
+      "addressEvidence": {
+        "note": "RA exact venue page; Barcelona-area listing retained; no coordinates inferred.",
+        "observedAt": "2026-12-30T22:30:17.674419+00:00",
+        "source": "https://ra.co/events/2524908"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,

@@ -189,3 +189,14 @@
  #listtitle,#search,#mapsection{scroll-margin-top:82px}
  #listtitle:focus,#mapsection h2:focus{outline:2px solid var(--accent);outline-offset:4px;}
 }
+
+/* AAA map interaction: safe touch scrolling, visible activation, keyboard panning. */
+#map{touch-action:pan-y pinch-zoom}
+#map[data-touch-pan="true"]{touch-action:none}
+#map:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.mapinteraction{display:flex;flex-wrap:wrap;align-items:center;gap:8px 11px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+#maptouch{min-height:44px;min-width:44px;font-size:12px;padding:7px 10px;flex-shrink:0;text-align:left}
+#maptouch[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#maphelp{font-size:11px;line-height:1.45;flex:1 1 175px;max-width:100%;overflow-wrap:anywhere}
+@media (max-width:480px){.mapinteraction{gap:5px}.mapinteraction #maptouch{width:100%;text-align:center}.mapinteraction #maphelp{flex-basis:100%}}
+#map .tile[hidden]{display:none!important}

@@ -1,5 +1,5 @@
 from pathlib import Path
-import tempfile,subprocess,threading,http.server,socketserver,functools,re,json,base64,os
+import subprocess,threading,http.server,socketserver,functools,re,json
 root=Path(__file__).resolve().parents[1]
 manifest=json.loads((root/"vendor/manifest.json").read_text())
 mock="""(async()=>{
@@ -43,19 +43,20 @@ class H(http.server.SimpleHTTPRequestHandler):
   self.send_response(200);self.send_header("Content-Type",content);self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b)
 with socketserver.TCPServer(("127.0.0.1",0),functools.partial(H,directory=str(root))) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
- with tempfile.TemporaryDirectory(prefix="aaa-vendor-chrome-") as profile:
-  chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-  args=[chrome,"--headless=new","--disable-gpu","--disable-background-networking","--disable-component-update","--disable-sync","--no-first-run","--no-default-browser-check","--no-proxy-server","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1","--user-data-dir="+profile,"--virtual-time-budget=3000","--dump-dom"]
-  for route in ["sdk-proof.html","sdk-tamper.html","account.html"]:
-   proc=subprocess.run(args+[f"http://127.0.0.1:{server.server_address[1]}/{route}"],capture_output=True,timeout=25)
-   body=proc.stdout.decode("utf-8","replace")
-   assert proc.returncode==0
-   if route=="account.html":
-    assert "Preactivación · sin recopilación de datos." in body
-    print(route,"PASS: local SDK SRI and startup, identity still disabled",flush=True)
-   else:
-    result=re.findall(r'<body[^>]*data-result="([^"]+)"',body)
-    print(route,result,flush=True)
-    assert result==["PASS"]
+ routes=['sdk-proof.html','sdk-tamper.html','account.html']
+ urls=[f"http://127.0.0.1:{server.server_address[1]}/{route}" for route in routes]
+ proc=subprocess.run(['node',str(root/'scripts/read-sdk-fixture-dom.cjs'),*urls],capture_output=True,timeout=35)
+ assert proc.returncode==0,proc.stderr.decode('utf-8','replace')
+ reports=[json.loads(line) for line in proc.stdout.decode('utf-8').splitlines()]
+ assert [x['route'] for x in reports]==['/'+route for route in routes]
+ for route,report in zip(routes,reports):
+  body=report['html']
+  if route=="account.html":
+   assert "Preactivación · sin recopilación de datos." in body
+   print(route,"PASS: local SDK SRI and startup, identity still disabled",flush=True)
+  else:
+   result=re.findall(r'<body[^>]*data-result="([^"]+)"',body)
+   print(route,result,flush=True)
+   assert result==["PASS"]
  server.shutdown()
 print("3/3 browser tests PASS, all synthetic traffic intercepted by private transport, no auth, CDN or real API calls")

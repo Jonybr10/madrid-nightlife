@@ -3,6 +3,8 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const catalog=require("../public-catalog.js");
 const transport=require("../private-transport.js");
+const {lockFixture,storageFixture}=require("./private-transport-lock-fixture.cjs");
+const privateCreate=(url,options)=>transport.create(url,{storage:storageFixture(),lockManager:lockFixture(),...options});
 const base="https://jonybr10.github.io/madrid-nightlife/index.html?country=ES";
 const endpoint="https://eqmxqgctdfzrbvsqenuo.supabase.co";
 const path="agenda.json";
@@ -51,26 +53,26 @@ test("unavailable cache storage does not prevent reading published files",async(
 });
 test("private transport rejects other origins, preserves credentials, disallows HTTP cache and redirects",async()=>{
   let calls=0;
-  const t=transport.create(endpoint,{fetcher:async(u,opts)=>{calls++;assert.equal(opts.headers.Authorization,"Bearer synthetic");assert.equal(opts.cache,"no-store");assert.equal(opts.redirect,"error");return json({ok:true})}});
+  const t=privateCreate(endpoint,{fetcher:async(u,opts)=>{calls++;assert.equal(opts.headers.Authorization,"Bearer synthetic");assert.equal(opts.cache,"no-store");assert.equal(opts.redirect,"error");return json({ok:true})}});
   await assert.rejects(t.request("https://other.invalid/rest/v1/profiles"),/no autorizado/);
   const r=await t.request(endpoint+"/rest/v1/profiles",{headers:{Authorization:"Bearer synthetic"}});assert.equal(r.status,200);assert.equal(calls,1);
 });
 test("private 429 observes Retry-After, blocks repeated calls, never replays requests",async()=>{
   let now=0,calls=0;
-  const t=transport.create(endpoint,{clock:()=>now,fetcher:async()=>{calls++;return new Response("",{status:429,headers:{"Retry-After":"7200"}})}});
+  const t=privateCreate(endpoint,{clock:()=>now,fetcher:async()=>{calls++;return new Response("",{status:429,headers:{"Retry-After":"7200"}})}});
   await t.request(endpoint+"/auth/v1/token",{method:"POST"});
   assert.equal(t.isBlocked(),true);now=3600001;await assert.rejects(t.request(endpoint+"/auth/v1/token"));
   assert.equal(calls,1);now=7200001;assert.equal(t.isBlocked(),false);
 });
 test("private outage and failed mutation do not produce a success, do not replay, and never write public storage",async()=>{
   let calls=0,now=0;
-  const t=transport.create(endpoint,{clock:()=>now,fetcher:async()=>{calls++;throw Error("offline")}});
+  const t=privateCreate(endpoint,{clock:()=>now,fetcher:async()=>{calls++;throw Error("offline")}});
   await assert.rejects(t.request(endpoint+"/rest/v1/profiles",{method:"PATCH"}),/offline/);
   await assert.rejects(t.request(endpoint+"/rest/v1/profiles",{method:"PATCH"}),/temporalmente/);
   assert.equal(calls,1);now=60001;assert.equal(t.isBlocked(),false);
 });
 test("authorization errors stay authorization errors, not an anonymous public session",async()=>{
-  const t=transport.create(endpoint,{fetcher:async()=>new Response("",{status:403})});
+  const t=privateCreate(endpoint,{fetcher:async()=>new Response("",{status:403})});
   assert.equal((await t.request(endpoint+"/rest/v1/profiles")).status,403);assert.equal(t.isBlocked(),false);
 });
 test("real Madrid and worldwide catalogs remain usable when all backend traffic fails",async()=>{
@@ -112,8 +114,8 @@ test("real Madrid and worldwide catalogs remain usable when all backend traffic 
 test("private cooldown survives reload in the same tab using only a deadline, not private data",async()=>{
   const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
   const opts={storage,clock:()=>1000,fetcher:async()=>new Response("",{status:429})};
-  await transport.create(endpoint,opts).request(endpoint+"/auth/v1/token");
-  const next=transport.create(endpoint,{...opts,fetcher:()=>assert.fail("no request during cooldown")});
+  await privateCreate(endpoint,opts).request(endpoint+"/auth/v1/token");
+  const next=privateCreate(endpoint,{...opts,fetcher:()=>assert.fail("no request during cooldown")});
   assert.equal(next.isBlocked(),true);await assert.rejects(next.request(endpoint+"/auth/v1/token"));
   assert.deepEqual([...values.values()],["3601000"]);
 });

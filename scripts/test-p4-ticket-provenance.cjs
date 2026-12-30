@@ -35,7 +35,7 @@ let cases=0;function check(fn){fn();cases++}
 check(()=>{assert.equal(ctx.ticketPriceSummary(fuse).label,"Precio anunciado");assert.match(ctx.ticketPriceSummary(fuse).card,/Anunciado:.*25/)});
 check(()=>{assert.equal(ctx.ticketPriceSummary(ja).label,"Precio anunciado");assert.match(ctx.ticketPriceSummary(ja).card,/15/)});
 check(()=>assert.equal(ctx.ticketPriceSummary(hex).card,"Precio N/D"));
-check(()=>{assert.equal(ctx.channelTicketObservation(fuse).label,"RA Tickets: agotado según ficha");assert.equal(ctx.channelTicketObservation(hex).date,"23/12/2026");assert.equal(ctx.channelTicketObservation(ja),null)});
+check(()=>{assert.equal(ctx.channelTicketObservation(fuse).label,"RA Tickets: agotado según ficha");assert.equal(ctx.channelTicketObservation(hex).date,"30/12/2026");assert.equal(ctx.channelTicketObservation(ja),null)});
 check(()=>{assert.equal(ctx.demand(fuse),null);assert.equal(ctx.demand(hex),null)});
 check(()=>{const s=ctx.ticketListingDetails(fuse);assert.match(s,/Preventa.*25/s);assert.match(s,/Puerta.*30/s);assert.match(s,/no comparable/);assert.match(s,/comisiones y precio final no comprobados/);assert.match(s,/https:\/\/www.fuse.be\/events/);assert.match(s,/no confirma disponibilidad actual/i);assert.match(s,/reventa anunciada/)});
 check(()=>{const s=ctx.ticketListingDetails(ja);assert.match(s,/Preventa.*15/s);assert.match(s,/Puerta.*20/s);assert.doesNotMatch(s,/agotado/)});

@@ -58,13 +58,14 @@ jobs:
           node --check public-catalog.js
           node --check private-transport.js
           python3 -B scripts/check-vendor-sdk.py
-          node --test scripts/test-hybrid.cjs scripts/test-private-transport-p6.cjs
+          node --test scripts/test-hybrid.cjs scripts/test-private-transport-p6.cjs scripts/test-private-transport-cross-context.cjs
           node scripts/test-p4-archive-ui.cjs
           node scripts/test-p4-signals-agenda.cjs
           node scripts/test-p4-ticket-provenance.cjs
           node scripts/test-p4-new-year.cjs
           node scripts/test-p4-madrid-followup.cjs
           node scripts/test-p4-evidence-ui.cjs
+          node scripts/test-p4-map-a11y.cjs
           node scripts/test-command-center.cjs
           node --check identity-config.js
           node --check aaa-context.js

@@ -19370,18 +19370,25 @@
       "venueId": "es-barcelona-input"
     },
     {
+      "additionalSources": [
+        "https://ra.co/events/2525866?partnerId=residentadvisor&sharedId=&subId1=&subId3=44B3GvJYfAgQhWXnSFblpm",
+        "https://www.lesenfantsclub.com/evento/les-enfants-pres-nye-with-tini-peach/"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://ra.co/events/2525866?partnerId=residentadvisor&sharedId=&subId1=&subId3=44B3GvJYfAgQhWXnSFblpm",
       "artists": [
         "tINI",
-        "Peach"
+        "Peach",
+        "Angel D'lite",
+        "C.ru.z"
       ],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Barcelona",
       "country": "ES",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": null,
-      "genre": null,
+      "genre": "Techno / Electro",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -19449,11 +19456,17 @@
         "source": null,
         "status": "pending"
       },
-      "promoter": "Les Enfants",
+      "promoter": "Les Enfants Brillants",
+      "promoters": [
+        "tINI and the gang",
+        "Les Enfants Brillants"
+      ],
       "regionId": "ES-B",
       "source": "https://ra.co/events/2525866",
+      "sourceEvidenceNote": "RA documenta los promotores y dos créditos adicionales; discrepancia de cierre (RA 07:00, recinto 06:00) y crédito anunciado como secreto por el recinto, por tanto no se fija horario ni se añade dicho crédito. Precio sin moneda explícita; no se verifica disponibilidad.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2525866?partnerId=residentadvisor&sharedId=&subId1=&subId3=44B3GvJYfAgQhWXnSFblpm",
       "title": "Les Enfants NYE",
       "venueId": "es-barcelona-enfants"
     },
@@ -19729,14 +19742,14 @@
         "Lüma-G"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Paris",
       "country": "FR",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": "2027-01-01",
       "endTime": "10:00",
-      "genre": null,
+      "genre": "Techno",
       "historyStatus": null,
       "hype": 54,
       "hypeCoverage": 25,
@@ -19832,6 +19845,7 @@
       "promoter": "essaim",
       "regionId": "FR-IDF",
       "source": "https://ra.co/events/2570770",
+      "sourceEvidenceNote": "Género anunciado por RA. Entrada en puerta desde medianoche condicionada por aforo; preventa prioritaria hasta 02:00. Precio sin moneda explícita y sin disponibilidad comprobada.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "time": "23:59",
@@ -19949,6 +19963,9 @@
       "venueId": "fr-paris-silencio"
     },
     {
+      "additionalSources": [
+        "https://ra.co/events/2487282?partnerId=residentadvisor&sharedId=&subId1=&subId3=2Y5WYCcM85ilYQopdmwOTn"
+      ],
       "artists": [
         "Adiel",
         "Akua",
@@ -19991,12 +20008,13 @@
         "Schacke"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Berlin",
       "country": "DE",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": "2027-01-04",
+      "endTime": "10:00",
       "genre": "Techno",
       "historyStatus": null,
       "hype": 59,
@@ -20060,6 +20078,16 @@
       ],
       "id": "ra-2487282",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "10:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://ra.co/events/2487282?partnerId=residentadvisor&sharedId=&subId1=&subId3=2Y5WYCcM85ilYQopdmwOTn",
+        "startDate": "2026-12-31",
+        "startTime": "23:59",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "music": {
         "ids": [
           "techno"
@@ -20070,27 +20098,87 @@
       "promoter": "RSO.BERLIN",
       "regionId": "DE-BE",
       "source": "https://ra.co/events/2487282",
+      "sourceEvidenceNote": "Horario y acceso a entradas publicado en ficha RA; precio y disponibilidad no verificados.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2487282?partnerId=residentadvisor&sharedId=&subId1=&subId3=2Y5WYCcM85ilYQopdmwOTn",
+      "time": "23:59",
+      "timeZone": "Europe/Berlin",
       "title": "RSO: NULL RESET — NYE 82HR WEEKENDER",
       "venueId": "de-berlin-rso"
     },
     {
+      "additionalSources": [
+        "https://it.ra.co/events/2498052"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://it.ra.co/events/2498052",
       "artists": [
         "Skee Mask",
         "Mattias El Mansouri",
         "Rachel Noon",
         "CEM",
-        "ferrari rot"
+        "ferrari rot",
+        "Running Hot",
+        "AGILY",
+        "Amy Dabbs",
+        "AAMIROO",
+        "Aalia Iraki",
+        "alizé.e",
+        "ATTA",
+        "ATZENPUNK",
+        "Camilla Rae",
+        "Christa K",
+        "DJ CHICHI",
+        "DJ Fett Burger",
+        "elliephunk",
+        "eric.a",
+        "Felix Cornelsen",
+        "Florian Pas",
+        "groovyjuri",
+        "Handmade",
+        "Hellotrip",
+        "Hitomi (DE)",
+        "Housecall",
+        "Huijari",
+        "JD Typo",
+        "karete bu",
+        "La Schmock",
+        "le0never",
+        "Leon Licht",
+        "lex_shockwerk",
+        "Lush Lab",
+        "Lyo.",
+        "Manolo",
+        "Maryisonacid",
+        "M A R",
+        "Marco Ohboy",
+        "Matriark",
+        "MATRIX3K",
+        "Max Volume",
+        "moe.",
+        "nadia (npc)",
+        "Okouru",
+        "Organza",
+        "Pino Peña",
+        "Rafush",
+        "Richie Beige",
+        "Rill",
+        "Robin Flux",
+        "Rosa Kante",
+        "SAM (9)",
+        "SENERGI",
+        "SERA (2)",
+        "SKEW KREW"
       ],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Berlin",
       "country": "DE",
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
-      "genre": null,
+      "endDate": "2027-01-03",
+      "endTime": "10:00",
+      "genre": "Techno / House",
       "historyStatus": null,
       "hype": 54,
       "hypeCoverage": 25,
@@ -20153,16 +20241,30 @@
       ],
       "id": "ra-2498052",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "10:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://it.ra.co/events/2498052",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
-      "promoter": "Renate",
+      "promoter": "Renate Club",
       "regionId": "DE-BE",
       "source": "https://ra.co/events/2498052",
+      "sourceEvidenceNote": "Cartel nominal y programación publicados por RA; no se verifica actuación, precio ni disponibilidad.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://it.ra.co/events/2498052",
+      "time": "22:00",
+      "timeZone": "Europe/Berlin",
       "title": "Renate NYE 60h",
       "venueId": "de-berlin-renate"
     },
@@ -20969,7 +21071,7 @@
     {
       "artists": [],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Amsterdam",
       "country": "NL",
       "currency": "EUR",
@@ -20977,7 +21079,7 @@
       "demandSignal": null,
       "endDate": "2027-01-01",
       "endTime": "05:00",
-      "genre": null,
+      "genre": "Afro House / Pop",
       "historyStatus": null,
       "hype": 50,
       "hypeCoverage": 0,
@@ -21076,10 +21178,11 @@
         "source": "https://ra.co/events/2526270"
       },
       "price": 25,
-      "priceBasis": "listed cost 25; EUR inferred from Amsterdam; fees and availability unverified",
+      "priceBasis": "Precio histórico de ficha anterior; no reconfirmado en esta revisión.",
       "promoter": "Amsterdam Nightlife",
       "regionId": "NL-NH",
       "source": "https://ra.co/events/2526270",
+      "sourceEvidenceNote": "Etiquetas explícitas de RA; artistas sin confirmar. Precio preexistente de ficha anterior no reconfirmado, disponibilidad no comprobada.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2526270",
@@ -21094,13 +21197,14 @@
         "EVISSIMAX"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Los Angeles",
       "country": "US",
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
-      "genre": null,
+      "endDate": "2027-01-01",
+      "endTime": "04:00",
+      "genre": "Techno",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -21163,16 +21267,36 @@
       ],
       "id": "ra-2586628",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "04:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://ra.co/events/2586628",
+        "startDate": "2026-12-31",
+        "startTime": "21:00",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
       "promoter": "ABSTRACT",
+      "promoters": [
+        "Orlove Entertainment",
+        "1720warehouse",
+        "Abstractechno",
+        "Lick N Dip"
+      ],
       "regionId": "US-CA",
       "source": "https://ra.co/events/2586628",
+      "sourceEvidenceNote": "RA ahora utiliza el título Paolo Ferrara x KØZLØV; conserva título y créditos previos del catálogo por discrepancia no resuelta. Promotores y género de la ficha vigente; horario anunciado, no aforo ni precio.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2586628",
+      "time": "21:00",
+      "timeZone": "America/Los_Angeles",
       "title": "ABSTRACT NYE",
       "venueId": "us-la-1720"
     },
@@ -22640,6 +22764,11 @@
       "venueId": "cz-prague-sacre-coeur-prague"
     },
     {
+      "additionalSources": [
+        "https://www.moshtix.com.au/v2/event/new-years-at-the-bowl/199647",
+        "https://www.nyatthebowl.com.au/"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://www.moshtix.com.au/v2/event/new-years-at-the-bowl/199647",
       "artists": [
         "Major Lazer",
         "DJ Seinfeld",
@@ -22656,16 +22785,18 @@
         "Surusinghe",
         "Maden Lane",
         "Claire O'Brien",
-        "MzRizk"
+        "MzRizk",
+        "Mall Grab"
       ],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Melbourne",
       "country": "AU",
-      "currency": null,
+      "currency": "AUD",
       "date": "2026-12-31",
       "demandSignal": null,
-      "endDate": null,
+      "endDate": "2027-01-01",
+      "endTime": "01:30",
       "genre": null,
       "historyStatus": null,
       "hype": 54,
@@ -22729,18 +22860,32 @@
       ],
       "id": "ra-2532628",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "01:30",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://www.moshtix.com.au/v2/event/new-years-at-the-bowl/199647",
+        "startDate": "2026-12-31",
+        "startTime": "17:00",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
-      "price": null,
+      "price": 199.9,
+      "priceBasis": "General Final Release: AUD 199,90 con GST y cargos de servicio; tarifa adicional de transacción AUD 5,95 por pedido. Disponibilidad no comprobada.",
       "promoter": "Live Nation",
       "regionId": "AU-VIC",
       "source": "https://ra.co/events/2532628",
+      "sourceEvidenceNote": "Organizador y vendedor autorizado publican apertura 17:00 y fin 01:30. Precio Final Release anunciado; checkout no realizado. Mall Grab aparece en programa oficial.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://www.moshtix.com.au/v2/event/new-years-at-the-bowl/199647",
       "time": "17:00",
+      "timeZone": "Australia/Melbourne",
       "title": "New Year's At The Bowl",
       "venueId": "au-melbourne-sidney-myer-music-bowl"
     },
@@ -35197,14 +35342,21 @@
       "venueId": "fr-paris-bridge-club"
     },
     {
-      "artists": [],
-      "artistsCoverage": "not_listed",
-      "checkedAt": "2026-11-27",
+      "additionalSources": [
+        "https://r.shotgun.live/en/venues/soiree-a-paris"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://shotgun.live/en/events/rooftop-geant-new-year-2027-panoramique-paris-tour-eiffel",
+      "artists": [
+        "Charles Rikz"
+      ],
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Paris",
       "country": "FR",
       "currency": "EUR",
       "date": "2026-12-31",
-      "endDate": null,
+      "endDate": "2027-01-01",
+      "endTime": "05:00",
       "genre": "house · electro · hip-hop",
       "historyStatus": "announced",
       "hype": 50,
@@ -35268,6 +35420,16 @@
       ],
       "id": "aaa-shotgun-fr-paris-t7-club-2026-12-31-rooftop-new-year-2027",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "05:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://shotgun.live/en/events/rooftop-geant-new-year-2027-panoramique-paris-tour-eiffel",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "kind": "Sesión / evento",
       "music": {
         "basis": "Etiquetas de género de la ficha/listado o explícitas en el título.",
@@ -35284,29 +35446,42 @@
       },
       "poster": null,
       "price": 49.99,
-      "priceBasis": "precio publicado en listado; no garantiza disponibilidad ni tarifa final",
+      "priceBasis": "49,99 EUR de ficha agregada anterior; precio histórico no reconfirmado.",
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "REVEILLON PARIS | SOIREE NOUVEL AN",
+      "promoters": [
+        "REVEILLON PARIS | SOIREE NOUVEL AN",
+        "Soirée à Paris"
+      ],
       "regionId": "FR-IDF",
-      "source": "https://r.shotgun.live/en/venues/soiree-a-paris",
-      "sourceGranularity": "listing",
+      "source": "https://shotgun.live/en/events/rooftop-geant-new-year-2027-panoramique-paris-tour-eiffel",
+      "sourceEvidenceNote": "Ficha individual del organizador en Shotgun, con Charles Rikz como crédito anunciado; precio histórico no reconfirmado y sin disponibilidad comprobada.",
+      "sourceGranularity": "event",
       "sourceProvider": "Shotgun",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://shotgun.live/en/events/rooftop-geant-new-year-2027-panoramique-paris-tour-eiffel",
       "tiers": [],
       "time": "22:00",
+      "timeZone": "Europe/Paris",
       "title": "Rooftop New Year 2027",
       "venueId": "fr-paris-t7-club"
     },
     {
-      "artists": [],
-      "artistsCoverage": "not_listed",
-      "checkedAt": "2026-11-27",
+      "additionalSources": [
+        "https://r.shotgun.live/en/venues/soiree-a-paris"
+      ],
+      "artistCreditEvidence": "Public event-specific named listing, https://r.shotgun.live/fr/events/le-plus-grand-reveillon-latino-de-paris-2-salles-2ambiances?organizer=181605",
+      "artists": [
+        "Ny Aina VRN"
+      ],
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "Paris",
       "country": "FR",
       "currency": "EUR",
       "date": "2026-12-31",
-      "endDate": null,
+      "endDate": "2027-01-01",
+      "endTime": "05:00",
       "genre": "reggaeton · house · electro",
       "historyStatus": "announced",
       "hype": 50,
@@ -35370,6 +35545,16 @@
       ],
       "id": "aaa-shotgun-fr-paris-chalet-du-lac-2026-12-31-reveillon-latino",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "05:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://r.shotgun.live/fr/events/le-plus-grand-reveillon-latino-de-paris-2-salles-2ambiances?organizer=181605",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "kind": "Sesión / evento",
       "music": {
         "basis": "Etiquetas de género de la ficha/listado o explícitas en el título.",
@@ -35386,29 +35571,40 @@
       },
       "poster": null,
       "price": 29.99,
-      "priceBasis": "precio publicado en listado; no garantiza disponibilidad ni tarifa final",
+      "priceBasis": "29,99 EUR de ficha agregada anterior; precio histórico no reconfirmado.",
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "REVEILLON PARIS | SOIREE NOUVEL AN",
+      "promoters": [
+        "REVEILLON PARIS | SOIREE NOUVEL AN",
+        "Soirée à Paris"
+      ],
       "regionId": "FR-IDF",
-      "source": "https://r.shotgun.live/en/venues/soiree-a-paris",
-      "sourceGranularity": "listing",
+      "source": "https://r.shotgun.live/fr/events/le-plus-grand-reveillon-latino-de-paris-2-salles-2ambiances?organizer=181605",
+      "sourceEvidenceNote": "Ficha individual con crédito nominal y organizadores; no se fusiona con otras fiestas en el Chalet. Precio histórico no reconfirmado, disponibilidad no comprobada.",
+      "sourceGranularity": "event",
       "sourceProvider": "Shotgun",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://r.shotgun.live/fr/events/le-plus-grand-reveillon-latino-de-paris-2-salles-2ambiances?organizer=181605",
       "tiers": [],
       "time": "22:00",
+      "timeZone": "Europe/Paris",
       "title": "Réveillon Latino",
       "venueId": "fr-paris-chalet-du-lac"
     },
     {
+      "additionalSources": [
+        "https://r.shotgun.live/en/venues/soiree-a-paris",
+        "https://www.bizouk.com/events/details/famous-new-year-yoyo-palais-de-tokyo-the/135933"
+      ],
       "artists": [],
       "artistsCoverage": "not_listed",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "Paris",
       "country": "FR",
       "currency": "EUR",
       "date": "2026-12-31",
-      "endDate": null,
+      "endDate": "2027-01-01",
+      "endTime": "05:00",
       "genre": "house · electro · reggaeton",
       "historyStatus": "announced",
       "hype": 50,
@@ -35472,6 +35668,16 @@
       ],
       "id": "aaa-shotgun-fr-paris-yoyo-2026-12-31-famous-new-year-yoyo",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "05:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://r.shotgun.live/fr/events/famous-new-year-yoyo-palais-de-tokyo-the-big-party-2027",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "kind": "Sesión / evento",
       "music": {
         "basis": "Etiquetas de género de la ficha/listado o explícitas en el título.",
@@ -35487,18 +35693,24 @@
         "status": "source_declared"
       },
       "poster": null,
-      "price": 49.99,
-      "priceBasis": "precio publicado en listado; no garantiza disponibilidad ni tarifa final",
+      "price": 49,
+      "priceBasis": "Bizouk anuncia 49 EUR con llegada antes de las 23:00; 59 antes de medianoche, 65 antes de 01:00 y 79 sin límite horario. Tramos anteriores de 49 agotados. Gastos y disponibilidad no comprobados.",
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "REVEILLON PARIS | SOIREE NOUVEL AN",
+      "promoters": [
+        "REVEILLON PARIS | SOIREE NOUVEL AN",
+        "Soirée à Paris"
+      ],
       "regionId": "FR-IDF",
-      "source": "https://r.shotgun.live/en/venues/soiree-a-paris",
-      "sourceGranularity": "listing",
+      "source": "https://r.shotgun.live/fr/events/famous-new-year-yoyo-palais-de-tokyo-the-big-party-2027",
+      "sourceEvidenceNote": "Discrepancia de DJ entre Shotgun y Bizouk; se mantiene sin crédito confirmado. Bizouk anuncia varios tramos condicionados; sin verificar tasa final ni disponibilidad efectiva.",
+      "sourceGranularity": "event",
       "sourceProvider": "Shotgun",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://www.bizouk.com/events/details/famous-new-year-yoyo-palais-de-tokyo-the/135933",
       "tiers": [],
       "time": "22:00",
+      "timeZone": "Europe/Paris",
       "title": "Famous New Year Yoyo",
       "venueId": "fr-paris-yoyo"
     },
@@ -49155,9 +49367,12 @@
       "venueId": "us-san-francisco-public-works"
     },
     {
+      "additionalSources": [
+        "https://shotgun.live/en/cities/san-francisco"
+      ],
       "artists": [],
       "artistsCoverage": "not_listed",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-30",
       "city": "San Francisco",
       "country": "US",
       "currency": "USD",
@@ -49242,15 +49457,16 @@
       },
       "poster": null,
       "price": 22.7,
-      "priceBasis": "Precio mostrado en listado; disponibilidad no verificada",
+      "priceBasis": "22,70 USD de listado agregado anterior; histórico no reconfirmado.",
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "THEME PARTIES SF",
       "regionId": "US-CA",
-      "source": "https://shotgun.live/en/cities/san-francisco",
-      "sourceGranularity": "listing",
+      "source": "https://shotgun.live/en/events/nye2027",
+      "sourceEvidenceNote": "Organizador identificado en Shotgun y SF INVITE ONLY como anfitrión descrito. El encabezado contiene fecha de fin 2028 incoherente: no se fija horario de cierre. Precio agregado antiguo no reconfirmado; sin disponibilidad comprobada.",
+      "sourceGranularity": "event",
       "sourceProvider": "Shotgun",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://shotgun.live/en/events/nye2027",
       "tiers": [],
       "time": null,
       "title": "Black Tie NYE",
@@ -52748,21 +52964,36 @@
     {
       "additionalSources": [
         "https://technobeatscloud.com/en/events/deejay/indira-paganotto",
-        "https://www.ingresse.com/d-edge-sp-reveillon-2026-2027/"
+        "https://www.ingresse.com/d-edge-sp-reveillon-2026-2027/",
+        "https://www.d-edge.com.br/"
       ],
+      "artistCreditEvidence": "Public event-specific named listing, https://ra.co/events/2578568",
       "artistIds": [
         "artist-indira-paganotto"
       ],
       "artists": [
-        "Indira Paganotto"
+        "Indira Paganotto",
+        "Adnan Sharif",
+        "Anderson Noise",
+        "Bllack Rose",
+        "BETRIZA",
+        "DJ Murphy",
+        "BAPP",
+        "MIRACLE",
+        "LU.CIAN",
+        "VINTER",
+        "MISS BELINI",
+        "ANAS.TACIA",
+        "O.CAETANO"
       ],
-      "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-28",
+      "artistsCoverage": "named listing credits; identities and performance not certified",
+      "checkedAt": "2026-12-30",
       "city": "São Paulo",
       "country": "BR",
       "date": "2026-12-31",
-      "endDate": null,
-      "genre": "",
+      "endDate": "2027-01-01",
+      "endTime": "12:00",
+      "genre": "Techno / House",
       "historyStatus": "announced",
       "hype": 53,
       "hypeCoverage": 25,
@@ -52825,20 +53056,32 @@
       ],
       "id": "aaa-artist-br-sao-paulo-d-edge-2026-12-31-reveillon-d-edge-sp-pres-indira-paganotto",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endTime": "12:00",
+        "limitation": "not actual end; published schedule only",
+        "method": "published event-specific schedule",
+        "observedAt": "2026-12-30T23:12:25.080039+00:00",
+        "source": "https://ra.co/events/2578568",
+        "startDate": "2026-12-31",
+        "startTime": "22:00",
+        "timezoneBasis": "local venue city and time zone"
+      },
       "kind": "Sesión / evento",
       "music": {
         "ids": [],
         "status": "pending"
       },
       "price": null,
+      "promoter": "D-EDGE",
       "regionId": "BR-SP",
-      "source": "https://www.d-edge.com.br/",
-      "sourceEvidenceNote": "Venue program explicitly lists 31.DEZ Réveillon linking exact Ingresse event URL. Ingresse content remained loading; retain existing artists/date but leave promoter, price and end interval pending rather than infer from secondary listings.",
-      "sourceGranularity": "venue_programme",
-      "sourceProvider": "D-EDGE official program",
+      "source": "https://ra.co/events/2578568",
+      "sourceEvidenceNote": "Ficha individual RA enlaza a venta Ingresse. Cartel, género, promotor y horario anunciados; ni precio ni disponibilidad comprobados.",
+      "sourceGranularity": "event",
+      "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://www.ingresse.com/d-edge-sp-reveillon-2026-2027/",
-      "time": null,
+      "time": "22:00",
+      "timeZone": "America/Sao_Paulo",
       "title": "Réveillon D-EDGE SP pres.: Indira Paganotto",
       "venueId": "br-sao-paulo-d-edge"
     },
@@ -62865,7 +63108,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://r.shotgun.live/fr/events/famous-new-year-yoyo-palais-de-tokyo-the-big-party-2027"
+      ],
+      "address": "Palais de Tokyo, 13 avenue du Président Wilson, 75016 Paris, France",
+      "addressEvidence": {
+        "basis": "Dirección publicada en ficha individual",
+        "checkedAt": "2026-12-30",
+        "source": "https://r.shotgun.live/fr/events/famous-new-year-yoyo-palais-de-tokyo-the-big-party-2027"
+      },
       "category": "recinto",
       "city": "Paris",
       "coordinates": null,
@@ -62925,7 +63176,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://shotgun.live/en/events/rooftop-geant-new-year-2027-panoramique-paris-tour-eiffel"
+      ],
+      "address": "Place des Insurgés de Varsovie, 75015 Paris, France",
+      "addressEvidence": {
+        "basis": "Dirección publicada en ficha individual",
+        "checkedAt": "2026-12-30",
+        "source": "https://shotgun.live/en/events/rooftop-geant-new-year-2027-panoramique-paris-tour-eiffel"
+      },
       "category": "recinto",
       "city": "Paris",
       "coordinates": null,
@@ -62970,7 +63229,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://r.shotgun.live/fr/events/le-plus-grand-reveillon-latino-de-paris-2-salles-2ambiances?organizer=181605"
+      ],
+      "address": "Bois de Vincennes, 2 avenue Anna Politkovskaïa, 75012 Paris, France",
+      "addressEvidence": {
+        "basis": "Dirección publicada en ficha individual",
+        "checkedAt": "2026-12-30",
+        "source": "https://r.shotgun.live/fr/events/le-plus-grand-reveillon-latino-de-paris-2-salles-2ambiances?organizer=181605"
+      },
       "category": "recinto",
       "city": "Paris",
       "coordinates": null,
@@ -67759,7 +68026,15 @@
     },
     {
       "activeStatus": "Fuente pública localizada; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://shotgun.live/en/events/nye2027"
+      ],
+      "address": "495 Geary Street, San Francisco, CA 94102, USA",
+      "addressEvidence": {
+        "basis": "Dirección publicada en ficha individual",
+        "checkedAt": "2026-12-30",
+        "source": "https://shotgun.live/en/events/nye2027"
+      },
       "category": "recinto",
       "city": "San Francisco",
       "coordinates": null,

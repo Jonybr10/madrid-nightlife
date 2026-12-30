@@ -1,11 +1,17 @@
 "use strict";
 // AAA recovery batch: deterministic, offline, no paid dependencies.
 // A missing gap is NOT automatically closed; only served-catalog evidence can close it.
-const {documentedHistory}=require("./impact_schedule.js");
+const {documentedHistory,sourceOK}=require("./impact_schedule.js");
 const inactive=new Set(["cancelled","postponed","cancelado","aplazado"]);
 const validNum=x=>typeof x==="number"&&Number.isFinite(x);
 const isInactive=e=>inactive.has(String(e.status||"").trim().toLowerCase());
 const validScore=x=>validNum(x)&&x>=0&&x<=100;
+const validPrice=x=>validNum(x)&&x>=0;
+function priceState(e){
+ const prices=[e.price,e.priceMin,e.ticketPrice,...(Array.isArray(e.tiers)?e.tiers.filter(t=>t&&typeof t==="object").map(t=>t.price):[])];
+ if(prices.some(validPrice))return null;
+ return prices.some(v=>v!=null)?"price_invalid":"price_unknown";
+}
 const coords=(lat,lon)=>validNum(lat)&&validNum(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
 const populated=x=>typeof x==="string"?x.trim().length>0&&!/^(por verificar|por confirmar|pendiente|desconocido|unknown|n\/a|tbc|tba)$/i.test(x.trim()):Array.isArray(x)?x.some(populated):x!=null;
 const creditNames=value=>(typeof value==="string"?[value]:Array.isArray(value)?value:[]).filter(a=>typeof a==="string"&&populated(a));
@@ -49,8 +55,8 @@ function run(madrid,world,previous,compute,now){
      }
      if(!isInactive(e)&&!validScore(e.hype))c.missingHypeAfter++;
      // Unrepaired invalid scores remain visible in the pending gap count.
-     if(!populated(e.source)&&!populated(e.ticket))gap("Source Intelligence",scope,eid,"missing_source","P0","Public source needed");
-     if(e.price==null&&e.priceMin==null&&e.ticketPrice==null&&!e.tiers?.some(t=>validNum(t?.price))){c.missingPrice++;gap("Ticket Intelligence",scope,eid,"price_unknown","P1","Public price and currency required");}
+     if(![e.source,e.ticket].some(sourceOK))gap("Source Intelligence",scope,eid,e.source!=null||e.ticket!=null?"invalid_source":"missing_source","P0","Structurally valid public HTTPS source needed");
+     const priceGap=priceState(e);if(priceGap){c.missingPrice++;gap("Ticket Intelligence",scope,eid,priceGap,"P1","Public numeric non-negative price and currency required");}
      if(!populated(e.promoter)&&!populated(e.promoterId)&&!populated(e.promoters)){c.missingPromoter++;gap("Promoter & Label Intelligence",scope,eid,"promoter_unknown","P1","Organizer role must be confirmed");}
      if(!creditNames(e.artists).length&&!creditNames(e.artistIds).length){c.missingCredits++;gap("Global Artist Intelligence",scope,eid,"credits_unknown","P1","Verified lineup required");}
      if(!e.music?.ids?.length&&!populated(e.genre))gap("City Intelligence",scope,eid,"music_unclassified","P1","Classification evidence needed");
@@ -67,7 +73,7 @@ function run(madrid,world,previous,compute,now){
        const g=gap("Venue Intelligence",scope,v.id,v.lat==null||v.lon==null?"coordinates_unknown":"coordinates_invalid","P1","Verified coordinate pair required");
        const n=v.coordinates;
        // Fill only absent fields from an existing sourced, complete coordinate pair. Never overwrite conflicting fields.
-       if(g.state!=="blocked"&&n&&coords(n.lat,n.lon)&&/^https:\/\//.test(n.source||"")&&(v.lat==null||v.lat===n.lat)&&(v.lon==null||v.lon===n.lon)){
+       if(g.state!=="blocked"&&n&&coords(n.lat,n.lon)&&sourceOK(n.source)&&(v.lat==null||v.lat===n.lat)&&(v.lon==null||v.lon===n.lon)){
          v.lat=n.lat;v.lon=n.lon;repair(g,{source:n.source,lat:n.lat,lon:n.lon,method:"existing_sourced_nested_pair"});
        }
      }
@@ -84,7 +90,7 @@ function run(madrid,world,previous,compute,now){
  const ledger={schemaVersion:2,policy:"Persistent semantic identity; actual attempts only; publication evidence required for closure; max three automatic attempts.",updatedAt:now,issues:[...issues.values()].sort((a,b)=>a.priority.localeCompare(b.priority)||a.id.localeCompare(b.id))};
  return {ledger,counts,changes};
 }
-module.exports={run,coords,creditNames};
+module.exports={run,coords,creditNames,priceState};
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path"),compute=require("../hype-engine.js"),args=process.argv.slice(2);
  if(args.length!==2)throw Error("Usage: node scripts/master_recovery.js <source-root> <output-dir>");

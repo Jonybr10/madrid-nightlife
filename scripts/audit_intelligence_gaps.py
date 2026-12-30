@@ -7,6 +7,20 @@ import re
 def valid_number(value, lower, upper):
     return type(value) in (int, float) and lower <= value <= upper and (type(value) is int or math.isfinite(value))
 
+def valid_price(value):
+    # Reject bools, numeric strings, negative and non-finite amounts.
+    if not valid_number(value, 0, float('inf')): return False
+    try: return math.isfinite(value)
+    except OverflowError: return False
+
+def price_state(event):
+    # Keep an explicit legitimate zero. A priceBasis description is provenance, not a numeric amount.
+    values=[event.get(k) for k in ('price','priceMin','ticketPrice')]
+    tiers=event.get('tiers')
+    if isinstance(tiers,list): values += [t.get('price') for t in tiers if isinstance(t,dict)]
+    if any(valid_price(v) for v in values): return None
+    return 'price_invalid' if any(v is not None for v in values) else 'price_unknown'
+
 def valid_date(value):
     if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value): return False
     try: return datetime.date.fromisoformat(value).isoformat()==value
@@ -51,9 +65,10 @@ def audit(root=pathlib.Path('.')):
             start=datetime.date.fromisoformat(e['date'])
             if e.get('endDate') and datetime.date.fromisoformat(e['endDate'])<start: raise ValueError(scope+': invalid date range')
             eid=e['id']
-            if not (e.get('source') or e.get('ticket')): add('Source Intelligence',scope,eid,'missing_source')
+            if not any(source_ok(e.get(k)) for k in ('source','ticket')): add('Source Intelligence',scope,eid,'invalid_source' if any(e.get(k) is not None for k in ('source','ticket')) else 'missing_source')
             if str(e.get('status') or '').strip().lower() not in ('cancelado','aplazado','cancelled','postponed') and not valid_number(e.get('hype'),0,100): add('HYPE Engine',scope,eid,'missing_score' if e.get('hype') is None else 'invalid_score')
-            if all(e.get(k) is None for k in ('price','priceMin','ticketPrice')) and not any(isinstance(t,dict) and valid_number(t.get('price'),0,float('inf')) for t in (e.get('tiers') or [])): add('Ticket Intelligence',scope,eid,'price_unknown')
+            price_gap=price_state(e)
+            if price_gap: add('Ticket Intelligence',scope,eid,price_gap)
             if not (e.get('music') or {}).get('ids') and not e.get('genre'): add('City Intelligence',scope,eid,'music_unclassified')
             if not strings(e.get('artists')) and not strings(e.get('artistIds')): add('Global Artist Intelligence',scope,eid,'credits_unknown')
             if not any(e.get(k) for k in ('promoter','promoterId','promoters')): add('Promoter & Label Intelligence',scope,eid,'promoter_unknown')

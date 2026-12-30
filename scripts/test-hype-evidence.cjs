@@ -17,3 +17,29 @@ test('legacy signal remains editorial only',()=>{const m=score([],{signal:'repor
 test('trend requires comparable sources and distinct dates',()=>{let a={...obs,date:'2026-12-21',value:15};assert.equal(score([a,obs]).components.trend.measured,true);assert.equal(score([{...a,source:'invalid'},obs]).components.trend.measured,false)});
 test('inactive states normalize consistently across languages and whitespace',()=>{for(const status of [' CANCELLED ','postponed','Cancelado',' APLAZADO '])assert.equal(score([],{status}).state,'inactive')});
 test('inactive past editions do not inflate editorial significance',()=>{const current={...e,promoter:'Fixture Promoter',seriesId:'series'};const prior={...current,id:'old',date:'2026-12-01',status:' CANCELLED '};const d={...fixture,events:[prior]};assert.equal(computeHype(current,d).components.significance.score,computeHype(current,fixture).components.significance.score)});
+
+test('staged Madrid and worldwide catalogs both recover missing editorial HYPE without modifying valid scores or inactive entries',()=>{
+ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+ const {stage}=require('./recover_hype.js');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'aaa-hype-fixture-'));
+ try{
+  fs.mkdirSync(path.join(dir,'catalog'));
+  const model=fixture.hypeModel;
+  const m={hypeModel:model,venues:[],events:[{...e,id:'m-missing',venue:'v'},{...e,id:'m-valid',hype:0},{...e,id:'m-inactive',status:' CANCELLED '}]};
+  const w={venues:[],events:[{...e,id:'w-missing',venueId:'v'},{...e,id:'w-invalid',hype:101}]};
+  const mp=path.join(dir,'agenda.json'),wp=path.join(dir,'catalog/world-events.json');
+  fs.writeFileSync(mp,JSON.stringify(m));fs.writeFileSync(wp,JSON.stringify(w));
+  const result=stage(wp,'2026-12-23T12:00:00Z');
+  assert.equal(result.scopes.madrid.calculated,1);assert.equal(result.scopes.world.calculated,2);
+  assert.equal(result.combined.remaining,0);assert.equal(result.combined.measuredEvents,0);
+  assert.equal(result.combined.total,5);assert.equal(result.combined.excluded,1);
+  const a=JSON.parse(fs.readFileSync(mp));assert.equal(a.events[0].hypeDetails.state,'editorial');
+  assert.equal(a.events[0].hypeDetails.measuredCoverage,0);assert.equal(a.events[1].hype,0);assert.equal(a.events[2].hype,undefined);
+  const mbytes=fs.readFileSync(mp),wbytes=fs.readFileSync(wp);
+  assert.equal(stage(wp,'2026-12-23T12:00:00Z').combined.calculated,0);
+  assert.deepEqual(fs.readFileSync(mp),mbytes);assert.deepEqual(fs.readFileSync(wp),wbytes);
+  assert.throws(()=>stage(path.resolve('catalog/world-events.json'),'2026-12-23T12:00:00Z'),/Refusing to overwrite source catalog/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+});
+
+test('structural URL validation cannot promote private or malformed sources to measurement',()=>{for(const u of ["https://127.0.0.1/","https://192.168.1.1/sales","https://server.internal/","https://server.localhost/","https://example.test:0/","https://example.test:99999/","https://example..test/","https://example.test/a b","https://exam\tple.test/","https://example.test\\foo","https://%65xample.test/"])denied({...obs,source:u})});

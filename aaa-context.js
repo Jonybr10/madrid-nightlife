@@ -120,7 +120,8 @@ function explain(e){
  return null;
 }
 let active=null,enterTimer=0,leaveTimer=0,blocked=null,raf=0,hoverTip=false;
-function target(node){if(!(node instanceof Element))return null;let e=node.closest(selector);while(e&&e!==document.body){if(explain(e))return e;e=e.parentElement?.closest(selector);}return null;}
+// The labelled close control receives automatic focus on dialog entry. Do not cover the title with redundant context.
+function target(node){if(!(node instanceof Element)||node.closest("#closedetail"))return null;let e=node.closest(selector);while(e&&e!==document.body){if(explain(e))return e;e=e.parentElement?.closest(selector);}return null;}
 function preserveTitle(e){if(e.hasAttribute("title")&&!e.hasAttribute("data-aaa-native-title")){e.setAttribute("data-aaa-native-title",e.getAttribute("title"));e.removeAttribute("title");}}
 function content(cls,value){const n=document.createElement("span");n.className=cls;n.textContent=value;tip.append(n);}
 function position(){if(!active||!active.isConnected||!active.getClientRects().length){hide();return;}const a=active.getBoundingClientRect();const vw=document.documentElement.clientWidth,vh=window.innerHeight;const w=tip.offsetWidth,h=tip.offsetHeight,p=10,gap=9;let x=a.left+a.width/2-w/2;let y=a.bottom+gap;if(y+h>vh-p&&a.top-h-gap>=p)y=a.top-h-gap;if(y+h>vh-p)y=Math.max(p,Math.min(vh-h-p,a.top));x=Math.max(p,Math.min(vw-w-p,x));tip.style.left=Math.round(x)+"px";tip.style.top=Math.round(y)+"px";}

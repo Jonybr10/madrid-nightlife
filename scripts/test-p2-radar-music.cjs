@@ -15,3 +15,9 @@ assert.equal(q.totalProfiles,2);
 assert.equal(q.linkedProfiles,1);
 assert.equal(q.rows.find(x=>x.catalogArtistId==="b").musicArtistId,null);
 console.log("9 radar and music regression assertions passed");
+
+const invalid=buildRadar({radar:[{id:"a",source:"https://"},{id:"b",source:"https://127.0.0.1/"},{id:"c",source:"https://user:pass@example.com/"},{id:"d",source:"https://example.com/announcement"}]},{radar:[]},now);
+assert.equal(invalid.rejected.length,3);
+assert.equal(invalid.rows.length,1);
+assert.equal(invalid.rows[0].confirmation,"not_inferred");
+console.log("3 radar source guard assertions passed");

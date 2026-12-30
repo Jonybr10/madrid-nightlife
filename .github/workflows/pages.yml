@@ -64,6 +64,7 @@ jobs:
           node scripts/test-p4-ticket-provenance.cjs
           node scripts/test-p4-new-year.cjs
           node scripts/test-p4-madrid-followup.cjs
+          node scripts/test-p4-evidence-ui.cjs
           node scripts/test-command-center.cjs
           node --check identity-config.js
           node --check aaa-context.js
@@ -79,6 +80,7 @@ jobs:
           node scripts/test-p2-radar-music.cjs
           node scripts/test-p0-recovery.cjs
           python3 scripts/test_p1_catalog.py
+          python3 -B scripts/test-p2-catalog-delta.py
           python3 -B scripts/test_public_ingestion.py
           python3 -B scripts/test-seo-preview.py
           node scripts/zero_cost_guard.js --self-test
@@ -137,6 +139,10 @@ jobs:
           test "$(du -sb _site | cut -f1)" -lt 20000000
           touch _site/.nojekyll
           printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          # Offline fail-closed regression: generated public artifact, links, identities and queue counts.
+          qa_report_dir=$(mktemp -d)
+          python3 -B scripts/test-p6-release-artifact.py --root _site --sha "$GITHUB_SHA" --output "$qa_report_dir/public-artifact.json"
+          python3 -B scripts/test-p6-release-fixtures.py _site
       - name: Archive and validate before Pages publication
         env:
           AAA_PAGES_ZERO_COST_ATTESTATION: ${{ vars.AAA_PAGES_ZERO_COST_ATTESTATION }}

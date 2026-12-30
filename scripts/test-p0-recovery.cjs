@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {run,coords}=require("./master_recovery.js");
+const {run,coords,priceState}=require("./master_recovery.js");
 const now="2026-12-11T12:00:00Z";
 const venue={id:"v",lat:40,lon:-3,address:"Test"};
 const event=(id,hype,status)=>({id,hype,status,date:"2026-12-12",venue:"v"});
@@ -20,3 +20,16 @@ assert.equal(coords("40",-3),false);
 assert.equal(coords(0,0),true);
 assert.equal(result.counts.madrid.missingCredits,4);
 console.log("12 recovery regression assertions passed");
+
+for(const v of [-1,true,"20",Infinity,NaN])assert.equal(priceState({price:v}),"price_invalid");
+assert.equal(priceState({price:0}),null);
+assert.equal(priceState({price:-1,tiers:[{price:0}]}),null);
+assert.equal(priceState({priceBasis:"package only"}),"price_unknown");
+assert.equal(priceState({tiers:[{price:"20"}]}),"price_invalid");
+const invalidData={hypeModel:{version:"2.0.1"},venues:[{id:"v",coordinates:{lat:40,lon:-3,source:"https://127.0.0.1/"}}],events:[{...event("bad",50,"active"),source:"https://localhost/",price:-3},{...event("free",50,"active"),ticket:"https://example.test/ticket",price:0}]};
+const invalid=run(invalidData,world,{issues:[]},()=>{throw Error("unexpected HYPE repair")},now);
+assert(invalid.ledger.issues.some(g=>g.entityId==="bad"&&g.reason==="invalid_source"));
+assert(invalid.ledger.issues.some(g=>g.entityId==="bad"&&g.reason==="price_invalid"));
+assert(!invalid.ledger.issues.some(g=>g.entityId==="free"&&["price_unknown","price_invalid","missing_source","invalid_source"].includes(g.reason)));
+assert.equal(invalid.counts.madrid.missingCoordinatesAfter,1);
+console.log("13 additional evidence-gap assertions passed");

@@ -66,6 +66,7 @@ jobs:
           node scripts/test-p4-madrid-followup.cjs
           node scripts/test-p4-evidence-ui.cjs
           node scripts/test-p4-map-a11y.cjs
+          node --test scripts/test-p6-radio-isolation.cjs
           node scripts/test-identity-readiness.cjs
           node scripts/test-command-center.cjs
           node --check identity-config.js

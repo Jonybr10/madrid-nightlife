@@ -69,6 +69,7 @@ jobs:
           node scripts/test-p4-form-gates.cjs
           node scripts/test-p4-scoped-directory.cjs
           node scripts/test-p4-venue-timezone-sources.cjs
+          node scripts/test-p4-coverage-operations.cjs
           node scripts/test-p4-artist-promoter-label.cjs
           node scripts/test-p4-ticket-link-scope.cjs
           node scripts/test-p4-share-feedback.cjs
@@ -106,6 +107,8 @@ jobs:
           python3 -B scripts/test-p2-catalog-delta.py
           python3 -B scripts/test-venue-timezones.py
           python3 -B scripts/venue_timezones.py
+          python3 -B scripts/test-reconcile-coverage-queue.py
+          python3 -B scripts/reconcile_coverage_queue.py --check
           python3 -B scripts/test_public_ingestion.py
           python3 -B scripts/test-source-access-gate.py
           python3 -B scripts/test-seo-preview.py
@@ -154,6 +157,7 @@ jobs:
             cp catalog/dice/*.json _site/catalog/dice/
             python3 -B scripts/quarantine_dice_venues.py --source-root . --stage-root _site
             python3 -B scripts/quarantine_dice_venues.py --source-root . --stage-root _site --check
+            python3 -B scripts/reconcile_coverage_queue.py --root _site --check
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
             node scripts/artist_identity.js agenda.json catalog/world-events.json catalog/artist-identity-crosswalk.json catalog/artist-research-progress.json _site/catalog/artist-links.json _site/catalog/artist-research-index.json
             node scripts/recover_hype.js _site/catalog/world-events.json

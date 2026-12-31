@@ -96,6 +96,13 @@ class OpsReadinessTests(unittest.TestCase):
   row=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[7]
   self.assertEqual(row["state"],"independent_promoter_queue_executed");self.assertIs(row["metrics"]["independent_promoter_queue"],e);self.assertFalse(row["continuous_external_execution_certified"])
   r["promoter_tests"]["exit_code"]=1;row=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[7];self.assertEqual(row["state"],"inventory_only");self.assertIsNone(row["metrics"]["independent_promoter_queue"])
+ def test_independent_city_venue_only_on_actual_passes(self):
+  e={"verifiedCityCoverage":None,"verifiedVenueCoverage":None};r={"city_venue":{"exit_code":0,"metrics":e},"city_venue_tests":{"exit_code":0}}
+  q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)
+  for idx,state in ((4,"independent_city_readiness_executed"),(6,"independent_venue_readiness_executed")):
+   self.assertEqual(q[idx]["state"],state);self.assertIs(q[idx]["metrics"]["independent_city_venue_readiness"],e);self.assertFalse(q[idx]["continuous_external_execution_certified"])
+  r["city_venue_tests"]["exit_code"]=1;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)
+  for idx in (4,6):self.assertEqual(q[idx]["state"],"inventory_only");self.assertIsNone(q[idx]["metrics"]["independent_city_venue_readiness"])
  def test_fresh_finance_unknown_not_zero(self):
   r=o.engine_matrix(o.fixture_metrics(),{},{"latest_pair_verified":False},None)
   self.assertIsNone(r[0]["metrics"]["providers_reviewed"])

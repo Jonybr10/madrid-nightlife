@@ -6,7 +6,7 @@ TZ=ZoneInfo("Europe/Madrid")
 UTC=dt.timezone.utc
 MODULE_SUFFIX={"aaa_hourly":"AAA-HOURLY","local_integrity":"LOCAL-INTEGRITY"}
 ENGINE_NAMES=("Financial Engine","Integrity Engine","Self-Healing Engine","Worldwide Intelligence","City Intelligence","Artist Intelligence","Venue Intelligence","Promoter Intelligence","Label Intelligence","Ticket Intelligence","HYPE Engine 2.0.1","IMPACT Engine D+1/D+3/D+7","Historical Intelligence","Cultural Radar","Source Intelligence","Interlink Engine","Operations Intelligence")
-ARTIFACT_FILES=("operations-build.json","agenda.json","catalog/world-events.json","catalog/intelligence-gaps.json","catalog/artist-links.json","catalog/hype-recovery.json","catalog/impact-schedule.json","catalog/artist-research-queue.json","catalog/radar-queue.json","catalog/music-intelligence.json","catalog/music-research-queue.json","catalog/source-candidates.json","catalog/recovery-ledger.json")
+ARTIFACT_FILES=("operations-build.json","agenda.json","catalog/world-events.json","catalog/intelligence-gaps.json","catalog/artist-links.json","catalog/hype-recovery.json","catalog/impact-schedule.json","catalog/artist-research-queue.json","catalog/radar-queue.json","catalog/music-intelligence.json","catalog/music-research-queue.json","catalog/source-candidates.json","catalog/recovery-ledger.json","catalog/dice/manifest.json","catalog/dice/venues.json","catalog/dice/geography.json","catalog/dice/review.json","catalog/dice/candidate-links.json")
 MAX_BYTES=20_000_000
 class InvalidEvidence(ValueError):pass
 def need(test,msg):
@@ -160,6 +160,13 @@ def bridge_evidence(bridge,reports):
   if first!=end:return {"state":"concurrent_manifest_change","matching_unique_reports":None,"scope":"retry next existing slot; no lock/write"}
   return {"state":"verified" if relevant and not mismatch and all(index_checks.values()) else "mismatch","manifest_sha256":sha(first),"index_checks":index_checks,"matching_unique_reports":len(relevant)-len(set(mismatch)),"mismatch_references":sorted(set(mismatch)),"latest_bound_references":sorted(ref for ref in relevant if ref not in mismatch)[-3:],"scope":"only operational refs; inconsistency can be concurrent writer; no other private scope read"}
  except (OSError,ValueError,TypeError,KeyError):return {"state":"unverified","matching_unique_reports":None}
+def city_venue_summary(d):
+ need(d.get("mode")=="independent_city_venue_evidence_readiness" and d.get("sourceContentReverified") is False and all(d.get(k) is None for k in ("verifiedCityCoverage","verifiedVenueCoverage","confirmedEntranceCoordinates")),"unexpected city venue coverage assertion")
+ c=d["counts"];a=d["addressStates"];v=d["coordinateStates"];q=d["diceQuarantine"]
+ need(all(isinstance(x,dict) and all(type(n) is int and n>=0 for n in x.values()) for x in (c,a,v)),"invalid city venue counters")
+ need(c["events"]==len(d["eventRows"]) and c["venues"]==len(d["venueRows"])==sum(a.values())==sum(v.values()) and c["exact_event_venue_links"]+c["unresolved_event_venue_links"]==c["events"],"inconsistent city venue counts")
+ need(q.get("canonicalContribution")==0 and q.get("automaticMerges")==0 and q.get("state")=="quarantine_metadata_consistent" and q.get("checksPassed")==q.get("checksTotal"),"DICE quarantine not reconciled")
+ return {"counts":c,"addressStates":a,"coordinateStates":v,"cityGroups":len(d["cityRows"]),"diceQuarantine":q,"verifiedCityCoverage":None,"verifiedVenueCoverage":None,"confirmedEntranceCoordinates":None}
 def promoter_queue_summary(d):
  need(d.get("mode")=="independent_promoter_role_queue" and d.get("globalCoverage") is None and d.get("verifiedPromoterRoles") is None,"unexpected promoter queue scope")
  fields=("events","knownProfileNames","namedRoleClaims","unknownRoleEvents","primaryListDisagreements","matchedRoleProfiles","unmatchedRoleProfiles","legacyEventEvidence","invalidRoleEvidenceRecords","evidenceReadyRoleClaims","pendingTasks")
@@ -210,9 +217,9 @@ def engine_matrix(m,r,ops,finance):
  row(2,"offline_artifact_pass" if passed("artifact") else "unverified",{"events":m["events"],"venues":m["venues"]},["artifact","catalog_tests"],"Source factual correctness/continuous operation not implied."),
  row(3,"dry_run_executed" if passed("recovery") else "unverified",m["recovery"]|{"run_result":r.get("recovery",{}).get("metrics")},["recovery","recovery_tests"],"Publish/rollback/real private recovery separate; no automatic action."),
  row(4,"published_inventory_only",{"madrid":m["madrid"],"world":m["world"],"countries":m["countries"],"cities":m["cities"]},["artifact"],"No external worldwide ingest execution demonstrated by this inventory."),
- row(5,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"city_keys":m["cities"],"published_gap_records":gaps.get("City Intelligence",0)},["gaps"],"Source-backed classification/posters/coverage incomplete."),
+ row(5,"independent_city_readiness_executed" if passed("city_venue") and passed("city_venue_tests") else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"city_keys":m["cities"],"published_gap_records":gaps.get("City Intelligence",0),"independent_city_venue_readiness":r.get("city_venue",{}).get("metrics") if passed("city_venue") and passed("city_venue_tests") else None},["city_venue","city_venue_tests","gaps"],"Exact market key audit is not municipal identity, source coverage or independent external operation."),
  row(6,"queue_executed" if passed("artist_queue") else "inventory_only",m["artist"]|{"credit_gaps":gaps.get("Global Artist Intelligence",0)},["artist_queue","artist_tests"],"Research/identity source truth and real operations not proved."),
- row(7,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0)},["gaps"],"Coordinate/address truth requires direct sources."),
+ row(7,"independent_venue_readiness_executed" if passed("city_venue") and passed("city_venue_tests") else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0),"independent_city_venue_readiness":r.get("city_venue",{}).get("metrics") if passed("city_venue") and passed("city_venue_tests") else None},["city_venue","city_venue_tests","gaps"],"Recorded source-bound coordinate pairs are not freshly verified entrances; coordinate/address truth remains bounded."),
  row(8,"independent_promoter_queue_executed" if passed("promoter_queue") and passed("promoter_tests") else "inventory_only",{"event_promoter_unknown":reasons.get("promoter_unknown",0),"combined_promoter_label_gap_records":gaps.get("Promoter & Label Intelligence",0),"graph_promoter_keys":graph.get("promotersWithEvents"),"independent_promoter_queue":r.get("promoter_queue",{}).get("metrics") if passed("promoter_queue") and passed("promoter_tests") else None},["promoter_queue","promoter_tests","gaps"],"Independent role-review queue executed locally; no newly verified organizer, source content or global coverage asserted."),
  row(9,"independent_label_queue_executed" if passed("label_queue") else "music_validator_executed" if passed("music_validate") else "inventory_only",{"label_profiles":m["music"].get("labels"),"label_artist_links":graph.get("labelArtistLinks"),"published_label_queue":m.get("label"),"independent_label_queue":r.get("label_queue",{}).get("metrics") if passed("label_queue") else None},["label_queue","label_tests","music_validate","music_queue"],"Independent direct-role evidence queue executed locally; source content, label identities, global coverage and continuous operation remain open."),
  row(10,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"price_unknown":reasons.get("price_unknown",0),"events":m["events"]},["gaps"],"No live availability or price query in this check."),
@@ -229,7 +236,7 @@ def verify_source_tree(source,base_git,expected_sha):
  # Only the three explicitly reviewed candidate scripts and their documentation
  # may differ; no arbitrary extra importable file accepted.
  need(source.resolve()!=base_git.resolve() and not (source/".git").exists(),"require isolated source archive")
- allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py"}
+ allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py","scripts/city_venue_readiness.py","scripts/test-city-venue-readiness.py"}
  env={"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(source),"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_OPTIONAL_LOCKS":"0"}
  def git(*args):
   p=subprocess.run(["git","-C",str(base_git),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20,check=False)
@@ -273,6 +280,8 @@ def run_checks(source,artifact,out,expected_sha):
  ("gaps",[py,"-B",S/"audit_intelligence_gaps.py","--output",out/"gaps.json"],artifact,"gaps.json"),
  ("artist_queue",[node,S/"artist_research_queue.cjs",m,w,cat/"artist-research-progress.json",out/"artist-queue.json"],source,"artist-queue.json"),
  ("artist_tests",[node,S/"test-p2-artist-queue.cjs"],source,None),
+ ("city_venue",[py,"-B",S/"city_venue_readiness.py","--madrid",m,"--world",w,"--dice-dir",cat/"dice","--raw-source-root",source,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"city-venue.json"],source,"city-venue.json"),
+ ("city_venue_tests",[py,"-B",S/"test-city-venue-readiness.py"],source,None),
  ("promoter_queue",[py,"-B",S/"promoter_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"promoter-queue.json"],source,"promoter-queue.json"),
  ("promoter_tests",[py,"-B",S/"test-promoter-research-queue.py"],source,None),
  ("label_queue",[py,"-B",S/"label_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"label-queue.json"],source,"label-queue.json"),
@@ -316,6 +325,7 @@ def run_checks(source,artifact,out,expected_sha):
     elif name=="music_queue":one["metrics"]={"profiles":d["totalProfiles"],"linked":d["linkedProfiles"]}
     elif name=="label_queue":one["metrics"]=label_queue_summary(d)
     elif name=="promoter_queue":one["metrics"]=promoter_queue_summary(d)
+    elif name=="city_venue":one["metrics"]=city_venue_summary(d)
    # Exact bounded local diagnostics: commands receive only the public catalog/source,
    # not the private ledger or financial receipt. Never include these in Pages output.
    for kind,data in (("stdout",p.stdout),("stderr",p.stderr)):

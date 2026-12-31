@@ -91,6 +91,7 @@ jobs:
           python3 scripts/test_p1_catalog.py
           python3 -B scripts/test-label-research-queue.py
           python3 -B scripts/test-promoter-research-queue.py
+          python3 -B scripts/test-city-venue-readiness.py
           python3 -B scripts/test-historical-duplicate-review.py
           python3 -B scripts/test-embedded-agenda.py
           python3 -B scripts/update_embedded_agenda.py --check
@@ -141,6 +142,8 @@ jobs:
             mkdir -p _site/catalog/dice
             cp catalog/index.json catalog/world-events.json catalog/recovery-ledger.json catalog/recovery-cycle.json catalog/recovery-cycle-004.json catalog/recovery-cycle-005.json catalog/artist-identity-crosswalk.json catalog/artist-research-index.json catalog/artist-research-leads.json catalog/artist-research-progress.json catalog/source-candidates.json catalog/music-intelligence.json catalog/master-recovery-report.json catalog/recovery-cycle-003.json catalog/recovery-cycle-003-ledger.json _site/catalog/
             cp catalog/dice/*.json _site/catalog/dice/
+            python3 -B scripts/quarantine_dice_venues.py --source-root . --stage-root _site
+            python3 -B scripts/quarantine_dice_venues.py --source-root . --stage-root _site --check
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
             node scripts/artist_identity.js agenda.json catalog/world-events.json catalog/artist-identity-crosswalk.json catalog/artist-research-progress.json _site/catalog/artist-links.json
             node scripts/recover_hype.js _site/catalog/world-events.json
@@ -164,6 +167,9 @@ jobs:
           python3 -B scripts/test-p6-release-artifact.py --root _site --sha "$GITHUB_SHA" --output "$qa_report_dir/public-artifact.json"
           python3 -B scripts/test-p6-release-fixtures.py _site
           AAA_CONTRACT_ARTIFACT="$PWD/_site" node --test scripts/test-public-catalog-contract.cjs
+          python3 -B scripts/test-p4-public-integrity.py --root _site --output "$qa_report_dir/public-integrity.json"
+          node scripts/test-p4-ocr-venue-quarantine.cjs _site
+          python3 -B scripts/test-p4-dice-quarantine.py _site
       - name: Archive and validate before Pages publication
         env:
           AAA_PAGES_ZERO_COST_ATTESTATION: ${{ vars.AAA_PAGES_ZERO_COST_ATTESTATION }}

@@ -2,19 +2,38 @@
 (function(root){
   // Closed allowlist of public static files. No identity, tokens, private snapshots or external URLs.
   const record=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
-  const arrays=(x,keys)=>record(x)&&keys.every(k=>Array.isArray(x[k]));
-  const agenda=x=>arrays(x,["venues","events","artists"])&&
-    x.venues.every(v=>record(v)&&typeof v.id==="string")&&
-    x.events.every(e=>record(e)&&typeof e.id==="string"&&typeof e.date==="string");
-  const rows=x=>arrays(x,["rows"])&&x.rows.every(Array.isArray);
+  const list=(x,valid)=>Array.isArray(x)&&x.every(valid);
+  const text=x=>typeof x==="string"&&x.trim().length>0;
+  const objects=x=>list(x,record),texts=x=>list(x,text);
+  const optional=(x,valid)=>x==null||valid(x);
+  const fields=(x,keys,valid)=>record(x)&&keys.every(k=>valid(x[k]));
+  const optionalFields=(x,keys,valid)=>keys.every(k=>optional(x[k],valid));
+  const profile=x=>record(x)&&text(x.id)&&text(x.name)&&optionalFields(x,["aliases","labelIds"],texts);
+  const event=x=>record(x)&&text(x.id)&&text(x.date)&&
+    optionalFields(x,["artists","artistIds","promoters","additionalSources"],texts)&&
+    optionalFields(x,["tiers","priceHistory"],objects)&&
+    optional(x.impact,v=>record(v)&&optional(v.observations,objects));
+  // Consumers iterate graph indexes, nested arrays and candidate rows. Validate
+  // those shapes before either returning or caching a published response.
+  const agenda=x=>record(x)&&list(x.venues,v=>record(v)&&text(v.id))&&list(x.events,event)&&list(x.artists,profile)&&
+    optionalFields(x,["promoters","radar","creators","labels","discoveryQueue","sourceRegistry","sources"],objects)&&
+    optional(x.series,v=>list(v,s=>record(s)&&optionalFields(s,["eventIds","venueIds","promoters"],texts)))&&
+    optional(x.territory,v=>record(v)&&optional(v.subdivisions,s=>list(s,r=>record(r)&&text(r.id)&&text(r.country)&&text(r.name)&&optional(r.cities,texts))))&&
+    optional(x.coverageQueue,v=>record(v)&&optionalFields(v,["rows","countryRows"],objects));
+  const rows=(x,min)=>record(x)&&list(x.rows,r=>Array.isArray(r)&&r.length>=min&&r.slice(0,3).every(Number.isInteger)&&text(r[3]));
+  const index=x=>record(x)&&Object.values(x).every(texts);
+  const linkIndex=x=>fields(x,["artists","events"],objects)&&index(x.byArtist)&&optional(x.byName,index);
+  const music=x=>fields(x,["sources","artists","sets","tracks","evidence","appearances","recordings","labels"],objects)&&
+    [...x.sets,...x.tracks].every(r=>optional(r.artistIds,texts));
+  const impact=x=>record(x)&&list(x.queue,r=>record(r)&&text(r.eventId)&&[1,3,7].includes(r.day)&&text(r.dueLocalDate)&&text(r.status));
   const validators=Object.freeze({
     "agenda.json":agenda,
     "catalog/world-events.json":agenda,
-    "catalog/dice/venues.json":rows,
-    "catalog/dice/artists.json":rows,
-    "catalog/artist-links.json":x=>arrays(x,["artists","events"])&&record(x.byArtist),
-    "catalog/music-intelligence.json":x=>arrays(x,["sources","artists","sets","tracks","evidence","appearances","recordings","labels"]),
-    "catalog/impact-schedule.json":x=>arrays(x,["queue"])
+    "catalog/dice/venues.json":x=>rows(x,10),
+    "catalog/dice/artists.json":x=>rows(x,6),
+    "catalog/artist-links.json":linkIndex,
+    "catalog/music-intelligence.json":music,
+    "catalog/impact-schedule.json":impact
   });
   const maxAge=7*24*60*60*1000,maxBytes=8*1024*1024,timeoutMs=8000;
   function create({base,fetcher,cacheStorage,clock=Date.now,timeout=timeoutMs}){

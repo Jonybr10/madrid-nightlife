@@ -91,6 +91,11 @@ class OpsReadinessTests(unittest.TestCase):
   r["label_queue"]["exit_code"]=1
   row=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[8]
   self.assertIsNone(row["metrics"]["independent_label_queue"])
+ def test_independent_promoter_only_on_both_actual_passes(self):
+  e={"namedRoleClaims":1,"verifiedPromoterRoles":None};r={"promoter_queue":{"exit_code":0,"metrics":e},"promoter_tests":{"exit_code":0}}
+  row=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[7]
+  self.assertEqual(row["state"],"independent_promoter_queue_executed");self.assertIs(row["metrics"]["independent_promoter_queue"],e);self.assertFalse(row["continuous_external_execution_certified"])
+  r["promoter_tests"]["exit_code"]=1;row=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[7];self.assertEqual(row["state"],"inventory_only");self.assertIsNone(row["metrics"]["independent_promoter_queue"])
  def test_fresh_finance_unknown_not_zero(self):
   r=o.engine_matrix(o.fixture_metrics(),{},{"latest_pair_verified":False},None)
   self.assertIsNone(r[0]["metrics"]["providers_reviewed"])

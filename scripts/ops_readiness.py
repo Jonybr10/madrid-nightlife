@@ -160,6 +160,12 @@ def bridge_evidence(bridge,reports):
   if first!=end:return {"state":"concurrent_manifest_change","matching_unique_reports":None,"scope":"retry next existing slot; no lock/write"}
   return {"state":"verified" if relevant and not mismatch and all(index_checks.values()) else "mismatch","manifest_sha256":sha(first),"index_checks":index_checks,"matching_unique_reports":len(relevant)-len(set(mismatch)),"mismatch_references":sorted(set(mismatch)),"latest_bound_references":sorted(ref for ref in relevant if ref not in mismatch)[-3:],"scope":"only operational refs; inconsistency can be concurrent writer; no other private scope read"}
  except (OSError,ValueError,TypeError,KeyError):return {"state":"unverified","matching_unique_reports":None}
+def promoter_queue_summary(d):
+ need(d.get("mode")=="independent_promoter_role_queue" and d.get("globalCoverage") is None and d.get("verifiedPromoterRoles") is None,"unexpected promoter queue scope")
+ fields=("events","knownProfileNames","namedRoleClaims","unknownRoleEvents","primaryListDisagreements","matchedRoleProfiles","unmatchedRoleProfiles","legacyEventEvidence","invalidRoleEvidenceRecords","evidenceReadyRoleClaims","pendingTasks")
+ need(all(type(d.get(k)) is int and d[k]>=0 for k in fields),"invalid promoter queue counters")
+ need(d["matchedRoleProfiles"]+d["unmatchedRoleProfiles"]==d["namedRoleClaims"] and d["pendingTasks"]+d["evidenceReadyRoleClaims"]==d["namedRoleClaims"]+d["unknownRoleEvents"],"inconsistent promoter queue counters")
+ return {k:d[k] for k in fields}|{"globalCoverage":None,"verifiedPromoterRoles":None}
 def label_queue_summary(d):
  need(isinstance(d,dict) and d.get("schemaVersion")==1 and d.get("mode")=="independent_label_review_queue","invalid independent label queue")
  rows=d.get("rows");queue=d.get("queue");unresolved=d.get("unresolvedLabelLinks")
@@ -207,7 +213,7 @@ def engine_matrix(m,r,ops,finance):
  row(5,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"city_keys":m["cities"],"published_gap_records":gaps.get("City Intelligence",0)},["gaps"],"Source-backed classification/posters/coverage incomplete."),
  row(6,"queue_executed" if passed("artist_queue") else "inventory_only",m["artist"]|{"credit_gaps":gaps.get("Global Artist Intelligence",0)},["artist_queue","artist_tests"],"Research/identity source truth and real operations not proved."),
  row(7,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0)},["gaps"],"Coordinate/address truth requires direct sources."),
- row(8,"inventory_only",{"event_promoter_unknown":reasons.get("promoter_unknown",0),"combined_promoter_label_gap_records":gaps.get("Promoter & Label Intelligence",0),"graph_promoter_keys":graph.get("promotersWithEvents")},["gaps"],"No newly verified organizer or independent operational promoter run."),
+ row(8,"independent_promoter_queue_executed" if passed("promoter_queue") and passed("promoter_tests") else "inventory_only",{"event_promoter_unknown":reasons.get("promoter_unknown",0),"combined_promoter_label_gap_records":gaps.get("Promoter & Label Intelligence",0),"graph_promoter_keys":graph.get("promotersWithEvents"),"independent_promoter_queue":r.get("promoter_queue",{}).get("metrics") if passed("promoter_queue") and passed("promoter_tests") else None},["promoter_queue","promoter_tests","gaps"],"Independent role-review queue executed locally; no newly verified organizer, source content or global coverage asserted."),
  row(9,"independent_label_queue_executed" if passed("label_queue") else "music_validator_executed" if passed("music_validate") else "inventory_only",{"label_profiles":m["music"].get("labels"),"label_artist_links":graph.get("labelArtistLinks"),"published_label_queue":m.get("label"),"independent_label_queue":r.get("label_queue",{}).get("metrics") if passed("label_queue") else None},["label_queue","label_tests","music_validate","music_queue"],"Independent direct-role evidence queue executed locally; source content, label identities, global coverage and continuous operation remain open."),
  row(10,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"price_unknown":reasons.get("price_unknown",0),"events":m["events"]},["gaps"],"No live availability or price query in this check."),
  row(11,"editorial_calculation_executed" if passed("hype") else "inventory_only",m["hype"],["hype","hype_tests"],"Editorial scores are not measured demand."),
@@ -223,7 +229,7 @@ def verify_source_tree(source,base_git,expected_sha):
  # Only the three explicitly reviewed candidate scripts and their documentation
  # may differ; no arbitrary extra importable file accepted.
  need(source.resolve()!=base_git.resolve() and not (source/".git").exists(),"require isolated source archive")
- allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md"}
+ allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py"}
  env={"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(source),"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_OPTIONAL_LOCKS":"0"}
  def git(*args):
   p=subprocess.run(["git","-C",str(base_git),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20,check=False)
@@ -267,6 +273,8 @@ def run_checks(source,artifact,out,expected_sha):
  ("gaps",[py,"-B",S/"audit_intelligence_gaps.py","--output",out/"gaps.json"],artifact,"gaps.json"),
  ("artist_queue",[node,S/"artist_research_queue.cjs",m,w,cat/"artist-research-progress.json",out/"artist-queue.json"],source,"artist-queue.json"),
  ("artist_tests",[node,S/"test-p2-artist-queue.cjs"],source,None),
+ ("promoter_queue",[py,"-B",S/"promoter_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"promoter-queue.json"],source,"promoter-queue.json"),
+ ("promoter_tests",[py,"-B",S/"test-promoter-research-queue.py"],source,None),
  ("label_queue",[py,"-B",S/"label_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"label-queue.json"],source,"label-queue.json"),
  ("label_tests",[py,"-B",S/"test-label-research-queue.py"],source,None),
  ("music_validate",[node,S/"validate-music-intelligence.cjs"],artifact,None),
@@ -307,6 +315,7 @@ def run_checks(source,artifact,out,expected_sha):
     elif name in ("artist_graph","artist_identity"):one["metrics"]=d["stats"]
     elif name=="music_queue":one["metrics"]={"profiles":d["totalProfiles"],"linked":d["linkedProfiles"]}
     elif name=="label_queue":one["metrics"]=label_queue_summary(d)
+    elif name=="promoter_queue":one["metrics"]=promoter_queue_summary(d)
    # Exact bounded local diagnostics: commands receive only the public catalog/source,
    # not the private ledger or financial receipt. Never include these in Pages output.
    for kind,data in (("stdout",p.stdout),("stderr",p.stderr)):

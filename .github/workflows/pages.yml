@@ -90,11 +90,13 @@ jobs:
           node scripts/test-p0-recovery.cjs
           python3 scripts/test_p1_catalog.py
           python3 -B scripts/test-label-research-queue.py
+          python3 -B scripts/test-promoter-research-queue.py
           python3 -B scripts/test-historical-duplicate-review.py
           python3 -B scripts/test-embedded-agenda.py
           python3 -B scripts/update_embedded_agenda.py --check
           python3 -B scripts/test-p2-catalog-delta.py
           python3 -B scripts/test_public_ingestion.py
+          python3 -B scripts/test-source-access-gate.py
           python3 -B scripts/test-seo-preview.py
           node scripts/zero_cost_guard.js --self-test
           node scripts/zero-cost-audit.cjs --self-test
@@ -161,6 +163,7 @@ jobs:
           qa_report_dir=$(mktemp -d)
           python3 -B scripts/test-p6-release-artifact.py --root _site --sha "$GITHUB_SHA" --output "$qa_report_dir/public-artifact.json"
           python3 -B scripts/test-p6-release-fixtures.py _site
+          AAA_CONTRACT_ARTIFACT="$PWD/_site" node --test scripts/test-public-catalog-contract.cjs
       - name: Archive and validate before Pages publication
         env:
           AAA_PAGES_ZERO_COST_ATTESTATION: ${{ vars.AAA_PAGES_ZERO_COST_ATTESTATION }}

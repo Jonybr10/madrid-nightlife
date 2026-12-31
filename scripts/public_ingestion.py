@@ -6,6 +6,7 @@ The local SQLite ledger serializes cooperating callers; uncoordinated writers ar
 import argparse, datetime as dt, hashlib, json, math, os, pathlib, re, sqlite3, tempfile, unicodedata
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
+from source_access_gate import require_ingestion_authorized
 ZONES={("GB","London"):"Europe/London",("ES","Barcelona"):"Europe/Madrid",("ES","Madrid"):"Europe/Madrid",("FR","Paris"):"Europe/Paris",("PT","Lisbon"):"Europe/Lisbon",("NL","Amsterdam"):"Europe/Amsterdam",("US","Miami"):"America/New_York"}
 CURRENCIES={"GB":"GBP","ES":"EUR","FR":"EUR","PT":"EUR","NL":"EUR","US":"USD"}
 FIELDS={"schedule","artists","promoter","ticket","price"}
@@ -127,8 +128,13 @@ def preview(raw,m):
         pending.append(r)
     for r in pending: events[r["id"]].update(r["new"])
     return (json.dumps(d,ensure_ascii=False,separators=(",",":")).encode() if pending else raw),len(pending),len(already)
-def execute(path,ledger,m,after_replace=None):
+def execute(path,ledger,m,after_replace=None,*,fixture_only=False):
     """Lock, validate, write atomically, then commit ledger. Crash after replace is recognized via exact new fields."""
+    records=m.get("records");require(isinstance(records,list) and bool(records),"source authorization requires nonempty records")
+    claims=[r.get("claim") for r in records]
+    if fixture_only:
+        require(all(isinstance(c,dict) and isinstance(c.get("eventId"),str) and re.fullmatch(r"ra-90000000[0-7]",c["eventId"]) and c.get("venueId")=="test-amsterdam-venue" and c.get("venueName")=="Synthetic venue" and c.get("note")=="Synthetic fixture: no external request" for c in claims),"only exact synthetic test fixtures allowed")
+    else:require_ingestion_authorized(claims)
     path=path.resolve(); ledger=ledger.resolve()
     require(not path.is_relative_to(pathlib.Path.home()/"AAA_P2_WORKSPACE_20261223"),"shared source worktree is protected")
     require(path.is_file() and not ledger.is_symlink() and path!=ledger,"invalid local target/ledger")
@@ -165,7 +171,8 @@ if __name__=="__main__":
     p=s.add_parser("apply");p.add_argument("catalog",type=pathlib.Path);p.add_argument("manifest",type=pathlib.Path);p.add_argument("ledger",type=pathlib.Path)
     args=a.parse_args();os.umask(0o077)
     if args.cmd=="prepare":
-        m=prepare(args.catalog.read_bytes(),json.loads(args.claims.read_text()),args.batch)
+        claims=json.loads(args.claims.read_text());require_ingestion_authorized(claims)
+        m=prepare(args.catalog.read_bytes(),claims,args.batch)
         with args.manifest.open("x") as f:json.dump(m,f,ensure_ascii=False,indent=2)
         print(json.dumps({"records":len(m["records"]),"manifestSha256":digest(m)}))
     else:print(json.dumps(execute(args.catalog,args.ledger,json.loads(args.manifest.read_text()))))

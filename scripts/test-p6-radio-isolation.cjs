@@ -15,7 +15,7 @@ function fixture(saved){
   return {tag,id,hidden:["aaa-radio-panel","aaa-radio-video","aaa-radio-next","aaa-radio-list","aaa-radio-toggle","aaa-radio-off"].includes(id),
    children:[],disabled:["aaa-radio-next","aaa-radio-list"].includes(id),textContent:"",attrs,classes,
    classList:{add:(...x)=>x.forEach(k=>classes.add(k)),remove:(...x)=>x.forEach(k=>classes.delete(k)),toggle(k,on){if(on)classes.add(k);else classes.delete(k)}},
-   setAttribute:(k,v)=>attrs.set(k,v),replaceChildren(...nodes){this.children=nodes}
+   focus(){doc.activeElement=this},setAttribute:(k,v)=>attrs.set(k,v),replaceChildren(...nodes){this.children=nodes}
   };
  }
  for(const id of ids)els.set(id,el("div",id));
@@ -68,4 +68,10 @@ test("hidden tab/off removes frames, and visibility restoration never reconnects
  const count=f.created.length;f.doc.hidden=false;f.visibility();assert.equal(f.created.length,count);
  f.get("enable").onclick();f.get("off").onclick();assert.equal(f.get("audio").children.length,0);assert.equal(f.get("panel").hidden,true);
  assert.deepEqual(f.stats(),{storageReads:0,storageWrites:0,fetches:0,sessionReads:0});
+});
+
+test("explicit keyboard controls retain logical focus; hidden-tab stop does not move focus",()=>{
+ const f=fixture(null);f.get("enable").focus();f.get("enable").onclick();assert.equal(f.doc.activeElement,f.get("next"));
+ f.get("off").focus();f.get("off").onclick();assert.equal(f.doc.activeElement,f.get("enable"));
+ f.get("enable").onclick();f.doc.hidden=true;f.visibility();assert.equal(f.doc.activeElement,f.get("next"));
 });

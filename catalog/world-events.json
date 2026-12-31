@@ -36894,13 +36894,21 @@
       "venueId": "de-berlin-m-bia-club-berlin"
     },
     {
+      "additionalSources": [
+        "https://shotgun.live/en/cities/berlin",
+        "https://shotgun.live/en/events/linear-movement-der-kunftige-musikant-twilight-ritual"
+      ],
+      "artistCreditEvidence": "Nominal credits directly from event-specific listing; no identity/performance inference.",
       "artists": [
         "Linear Movement",
         "Der Künftige Musikant",
-        "Twilight Ritual"
+        "Twilight Ritual",
+        "Ben Bloodygrave",
+        "Luca Gillian",
+        "Philipp Strobel"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "Berlin",
       "country": "DE",
       "currency": "EUR",
@@ -36984,17 +36992,23 @@
       },
       "poster": null,
       "price": 34.56,
-      "priceBasis": "precio publicado en listado; no garantiza disponibilidad ni tarifa final",
+      "priceBasis": "34,56 EUR anunciado por Urban Spree; precio final, gastos y stock no comprobados.",
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "Aufnahme + Wiedergabe",
+      "promoters": [
+        "Aufnahme + Wiedergabe",
+        "Wehe! Musik"
+      ],
       "regionId": "DE-BE",
-      "source": "https://shotgun.live/en/cities/berlin",
-      "sourceGranularity": "listing",
-      "sourceProvider": "Shotgun",
+      "source": "https://www.urbanspree.com/de/program/concerts/linear-movement-der-k%C3%BCnftige-musikant-twilight-ritual.html",
+      "sourceEvidenceNote": "Urban Spree anuncia el 09/01/2027 a las 20:00; 34,56 EUR publicado, gastos y disponibilidad no comprobados. El anuncio identifica Aufnahme + Wiedergabe y Wehe! Musik y seis créditos nominales; enlace de entradas publicado por el recinto. No se afirma hora de fin.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Urban Spree",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://shotgun.live/en/events/linear-movement-der-kunftige-musikant-twilight-ritual",
       "tiers": [],
       "time": "20:00",
+      "timeZone": "Europe/Berlin",
       "title": "Linear Movement + Der Künftige Musikant + Twilight Ritual",
       "venueId": "de-berlin-urban-spree"
     },
@@ -63335,11 +63349,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.slowbarcelona.es/en/contact/"
+      ],
+      "address": "Carrer de París 186, 08036 Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Carrer de Paris 186, 08036 Barcelona, provincia de Barcelona, Espafia"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.slowbarcelona.es/en/contact/"
       },
       "category": "recinto",
       "city": "Barcelona",
@@ -63653,7 +63675,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://mtsproductions.com/venues/hush-lounge-garden/contact/"
+      ],
+      "address": "70-10 Grand Avenue, Maspeth, NY 11378, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://mtsproductions.com/venues/hush-lounge-garden/contact/"
+      },
       "category": "recinto",
       "city": "New York City",
       "coordinates": null,
@@ -63905,11 +63935,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://penicheanako.org/"
+      ],
+      "address": "Face au 34 quai de la Loire, 75019 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "34 Quai De La Loire, 75019 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://penicheanako.org/"
       },
       "category": "recinto",
       "city": "Paris",
@@ -63945,7 +63983,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://lesdisquaires.com/le-lieu/"
+      ],
+      "address": "6 rue des Taillandiers, 75011 Paris, France",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://lesdisquaires.com/le-lieu/"
+      },
       "category": "recinto",
       "city": "Paris",
       "coordinates": null,
@@ -63985,11 +64031,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://laboule-noire.fr/infos-pratiques/"
+      ],
+      "address": "120 boulevard de Rochechouart, 75018 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "120 Boulevard de Rochechouart, 75018 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://laboule-noire.fr/infos-pratiques/"
       },
       "category": "recinto",
       "city": "Paris",
@@ -64210,7 +64264,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.damedecanton.com/"
+      ],
+      "address": "Port de la Gare, 75013 Paris, France",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.damedecanton.com/"
+      },
       "category": "recinto",
       "city": "Paris",
       "coordinates": null,
@@ -64386,7 +64448,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://cafe-oz.com/etablissement/cafe-oz-chatelet/"
+      ],
+      "address": "18 rue Saint-Denis, 75001 Paris, France",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://cafe-oz.com/etablissement/cafe-oz-chatelet/"
+      },
       "category": "recinto",
       "city": "Paris",
       "coordinates": null,
@@ -64749,11 +64819,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://neue-zukunft.org/impressum.html"
+      ],
+      "address": "Alt-Stralau 68, 10245 Berlin, Deutschland",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Alt-Stralau 68, 10245 Berlin, Deutschland"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://neue-zukunft.org/impressum.html"
       },
       "category": "recinto",
       "city": "Berlin",
@@ -64805,11 +64883,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.visitberlin.de/en/cassiopeia-club-summer-garden"
+      ],
+      "address": "Revaler Straße 99, 10245 Berlin, Deutschland",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Revaler Str. 99, 10245 Berlin, Germany"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.visitberlin.de/en/cassiopeia-club-summer-garden"
       },
       "category": "recinto",
       "city": "Berlin",
@@ -64850,11 +64936,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://berghain.berlin/en/contact/"
+      ],
+      "address": "Am Wriezener Bahnhof, 10243 Berlin, Deutschland",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Am Wriezener bhf 70, 10243 Berlin, Germany"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://berghain.berlin/en/contact/"
       },
       "category": "recinto",
       "city": "Berlin",
@@ -64895,7 +64989,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.m-bia.de/about-us"
+      ],
+      "address": "Dircksenstraße 123/124, 10178 Berlin, Deutschland",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.m-bia.de/about-us"
+      },
       "category": "recinto",
       "city": "Berlin",
       "coordinates": null,
@@ -65019,7 +65121,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://casapalestina.pt/"
+      ],
+      "address": "Rua Gilberto Rola 24, 1350-155 Lisboa, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://casapalestina.pt/"
+      },
       "category": "recinto",
       "city": "Lisbon",
       "coordinates": null,
@@ -65089,7 +65199,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://republicadamusica.pt/contactos/"
+      ],
+      "address": "Rua do Centro Cultural 29, Alvalade, 1700-106 Lisboa, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://republicadamusica.pt/contactos/"
+      },
       "category": "recinto",
       "city": "Lisbon",
       "coordinates": null,
@@ -65472,7 +65590,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.agenda-porto.pt/local/maria-pistolas/"
+      ],
+      "address": "Praça de Dona Filipa de Lencastre 175, Porto, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.agenda-porto.pt/local/maria-pistolas/"
+      },
       "category": "recinto",
       "city": "Porto",
       "coordinates": null,
@@ -65933,7 +66059,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://madradio.co/spot/miami/"
+      ],
+      "address": "7700 Biscayne Blvd, Miami, FL 33138, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://madradio.co/spot/miami/"
+      },
       "category": "recinto",
       "city": "Miami",
       "coordinates": null,
@@ -66140,7 +66274,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.apothekemixology.com/location/apotheke-los-angeles/"
+      ],
+      "address": "1746 N Spring Street, Los Angeles, CA 90012, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.apothekemixology.com/location/apotheke-los-angeles/"
+      },
       "category": "recinto",
       "city": "Los Angeles",
       "coordinates": null,
@@ -66504,7 +66646,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://lasourcebeer.be/pages/contact"
+      ],
+      "address": "4 Rue Dieudonné Lefèvre, 1020 Bruxelles, Belgique",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://lasourcebeer.be/pages/contact"
+      },
       "category": "recinto",
       "city": "Brussels",
       "coordinates": null,
@@ -66589,7 +66739,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://beerproject.be/pages/bailli-taproom"
+      ],
+      "address": "Rue du Bailli 1/A, 1000 Bruxelles, Belgique",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://beerproject.be/pages/bailli-taproom"
+      },
       "category": "recinto",
       "city": "Brussels",
       "coordinates": null,
@@ -66634,7 +66792,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.studiocitygate.be/find-us"
+      ],
+      "address": "Rue des Goujons 152, 1070 Anderlecht, Bruxelles, Belgique",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.studiocitygate.be/find-us"
+      },
       "category": "recinto",
       "city": "Brussels",
       "coordinates": null,
@@ -66669,7 +66835,16 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.cinejoia.com.br/eventos/vhs-9-anos/",
+        "https://www.livenation.com.br/cine-joia-tickets-vdp1244401"
+      ],
+      "address": "Praça Carlos Gomes 82, São Paulo, SP 01501-040, Brasil",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.cinejoia.com.br/eventos/vhs-9-anos/"
+      },
       "category": "recinto",
       "city": "São Paulo",
       "coordinates": null,
@@ -66789,7 +66964,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://linktr.ee/nossacasaconfrariadasideias"
+      ],
+      "address": "Rua Mourato Coelho 1032, Pinheiros, São Paulo, Brasil",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://linktr.ee/nossacasaconfrariadasideias"
+      },
       "category": "recinto",
       "city": "São Paulo",
       "coordinates": null,
@@ -66930,7 +67113,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.jaiclub.com.br/Contact"
+      ],
+      "address": "Rua Vergueiro 2676, São Paulo, SP, Brasil",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.jaiclub.com.br/Contact"
+      },
       "category": "recinto",
       "city": "São Paulo",
       "coordinates": null,
@@ -66996,7 +67187,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.fundicaoprogresso.com.br/Informacoes/Contato"
+      ],
+      "address": "Rua dos Arcos 24, Centro, Rio de Janeiro, RJ, Brasil",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.fundicaoprogresso.com.br/Informacoes/Contato"
+      },
       "category": "recinto",
       "city": "Rio de Janeiro",
       "coordinates": null,
@@ -67076,7 +67275,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://casasavana.com.br/contato"
+      ],
+      "address": "Rua Camerino 162, Centro, Rio de Janeiro, RJ 20080-010, Brasil",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://casasavana.com.br/contato"
+      },
       "category": "recinto",
       "city": "Rio de Janeiro",
       "coordinates": null,
@@ -67458,7 +67665,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.flashdc.com/about"
+      ],
+      "address": "645 Florida Avenue NW, Washington, DC 20001, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.flashdc.com/about"
+      },
       "category": "recinto",
       "city": "Washington DC",
       "coordinates": null,
@@ -67563,11 +67778,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://transmissiondc.com/"
+      ],
+      "address": "1353 H Street NE, Washington, DC 20002, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "1353 H Street Northeast, Washington, District of Columbia 20002, United States"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://transmissiondc.com/"
       },
       "category": "recinto",
       "city": "Washington DC",
@@ -67584,7 +67807,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://veradc.com/"
+      ],
+      "address": "2002 Fenwick Street NE, Washington, DC 20002, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://veradc.com/"
+      },
       "category": "recinto",
       "city": "Washington DC",
       "coordinates": null,
@@ -67629,11 +67860,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.throwsocialdc.com/faq"
+      ],
+      "address": "1401 Okie Street NE, Washington, DC 20002, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "1401 Okie Street Northeast, Washington, District of Columbia 20002, United States"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.throwsocialdc.com/faq"
       },
       "category": "recinto",
       "city": "Washington DC",
@@ -67669,7 +67908,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.jimmyvalentineslhc.com/"
+      ],
+      "address": "1103 Bladensburg Road NE, Washington, DC, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.jimmyvalentineslhc.com/"
+      },
       "category": "recinto",
       "city": "Washington DC",
       "coordinates": null,
@@ -67709,7 +67956,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.culturedc.com/contact"
+      ],
+      "address": "2006 Fenwick Street NE, Washington, DC 20002, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.culturedc.com/contact"
+      },
       "category": "recinto",
       "city": "Washington DC",
       "coordinates": null,
@@ -67744,7 +67999,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.bar618.com/home"
+      ],
+      "address": "618 H Street NW, 2nd floor, Washington, DC 20001, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.bar618.com/home"
+      },
       "category": "recinto",
       "city": "Washington DC",
       "coordinates": null,
@@ -67779,7 +68042,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://techopalma.com/catering"
+      ],
+      "address": "606 Florida Ave NW, Washington, DC 20001, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://techopalma.com/catering"
+      },
       "category": "recinto",
       "city": "Washington DC",
       "coordinates": null,
@@ -67874,7 +68145,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://echoroomatl.com/hours-and-location/"
+      ],
+      "address": "705 Echo St NW, Atlanta, GA, USA (WestSide Motor Lounge complex)",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://echoroomatl.com/hours-and-location/"
+      },
       "category": "recinto",
       "city": "Atlanta",
       "coordinates": null,
@@ -68166,7 +68445,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://hven.jp/general-information"
+      ],
+      "address": "1-6-10 Kamimeguro, Meguro-ku, Tokyo 153-0051, Japan (under the train tracks)",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://hven.jp/general-information"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -68182,7 +68469,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://shibuya-oto.com/access/"
+      ],
+      "address": "3-18-7 Shibuya, Shibuya-ku, Tokyo 150-0002, Japan (Shibuya Higashi Ichigokan 5F)",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://shibuya-oto.com/access/"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -68222,7 +68517,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.rasaspace.com/contact"
+      ],
+      "address": "9 Raffles Place, Republic Plaza Tower 1, #02-01/02, Singapore 048619",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.rasaspace.com/contact"
+      },
       "category": "recinto",
       "city": "Singapore",
       "coordinates": null,
@@ -68368,20 +68671,35 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.cityhallbarcelona.com/en-us/blank-1",
+        "https://agenda.cultura.gencat.cat/ca/activitat.html/20260223007/marc-a-la-sala-city-hall-barcelona"
+      ],
+      "address": "Rambla de Catalunya 2-4, Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Rambla De Catalunya 2, 4, 08007 Barcelona, Barcelona, Spain"
       },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.cityhallbarcelona.com/en-us/blank-1"
+      },
       "category": "recinto",
       "city": "Barcelona",
-      "coordinates": null,
+      "coordinates": {
+        "checkedAt": "2026-12-31",
+        "lat": 41.387778,
+        "lon": 2.168208,
+        "precision": "destino explícito de enlace regional Com arribar-hi",
+        "source": "https://agenda.cultura.gencat.cat/ca/activitat.html/20260223007/marc-a-la-sala-city-hall-barcelona"
+      },
       "country": "ES",
       "id": "es-barcelona-city-hall",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 41.387778,
+      "locationAccuracy": "aproximada · destino explícito de enlace regional Com arribar-hi",
+      "lon": 2.168208,
       "name": "City Hall",
       "regionId": "ES-B",
       "source": "https://xceed.me/en/barcelona/venues?venueType=club",
@@ -68389,11 +68707,19 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.ottozutz.com/en"
+      ],
+      "address": "Carrer de Lincoln 15, Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Carrer de Lincoln 15, 08006 Barcelona, provincia de Barcelona, Espafia"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.ottozutz.com/en"
       },
       "category": "recinto",
       "city": "Barcelona",
@@ -68431,7 +68757,15 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://lafiragroup.com/provenca/"
+      ],
+      "address": "Carrer de Provença 171, Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://lafiragroup.com/provenca/"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,
@@ -68463,7 +68797,15 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://lafiragroup.com/"
+      ],
+      "address": "Carrer de Villarroel 216, Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://lafiragroup.com/"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,
@@ -68495,11 +68837,19 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://lafiragroup.com/casanova/"
+      ],
+      "address": "Carrer de Casanova 171, Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Carrer De Casanova 171, 08036 Barcelona, Barcelona, Spain"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://lafiragroup.com/casanova/"
       },
       "category": "recinto",
       "city": "Barcelona",
@@ -68548,11 +68898,19 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.hydebcn.com/"
+      ],
+      "address": "Passatge de Domingo 3 bis, Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Passatge de Domingo 3, 08007 Barcelona, provincia de Barcelona, Espafia"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.hydebcn.com/"
       },
       "category": "recinto",
       "city": "Barcelona",
@@ -68601,7 +68959,15 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://macarenaclub.com/contact/"
+      ],
+      "address": "Carrer Nou de Sant Francesc 5, 08002 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://macarenaclub.com/contact/"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,
@@ -68629,15 +68995,29 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://agenda.cultura.gencat.cat/ca/espai.html/1014191/moog"
+      ],
+      "address": "Carrer de l’Arc del Teatre 3, 08002 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://agenda.cultura.gencat.cat/ca/espai.html/1014191/moog"
+      },
       "category": "recinto",
       "city": "Barcelona",
-      "coordinates": null,
+      "coordinates": {
+        "checkedAt": "2026-12-31",
+        "lat": 41.3779954,
+        "lon": 2.1750805,
+        "precision": "destino explícito de enlace regional Com arribar-hi",
+        "source": "https://agenda.cultura.gencat.cat/ca/espai.html/1014191/moog"
+      },
       "country": "ES",
       "id": "es-barcelona-moog",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 41.3779954,
+      "locationAccuracy": "aproximada · destino explícito de enlace regional Com arribar-hi",
+      "lon": 2.1750805,
       "music": {
         "basis": "Estilos indicados por fuente local; no aplica a toda sesión.",
         "confidence": "medium",
@@ -68657,7 +69037,15 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://shoko.biz/pages/contact"
+      ],
+      "address": "Passeig Marítim de la Barceloneta 36, 08005 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://shoko.biz/pages/contact"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,
@@ -68673,7 +69061,15 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://suttonbarcelona.com/en/"
+      ],
+      "address": "Carrer de Tuset 13, 08006 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://suttonbarcelona.com/en/"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,
@@ -68689,7 +69085,15 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://londonbar1909.com/en/"
+      ],
+      "address": "Carrer Nou de la Rambla 34, 08001 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://londonbar1909.com/en/"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,
@@ -68810,15 +69214,29 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://agenda.cultura.gencat.cat/ca/espai.html/1014143/marula-cafe"
+      ],
+      "address": "Carrer dels Escudellers 49, 08002 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://agenda.cultura.gencat.cat/ca/espai.html/1014143/marula-cafe"
+      },
       "category": "recinto",
       "city": "Barcelona",
-      "coordinates": null,
+      "coordinates": {
+        "checkedAt": "2026-12-31",
+        "lat": 41.3801212,
+        "lon": 2.1768281,
+        "precision": "destino explícito de enlace regional Com arribar-hi",
+        "source": "https://agenda.cultura.gencat.cat/ca/espai.html/1014143/marula-cafe"
+      },
       "country": "ES",
       "id": "es-barcelona-marula-cafe",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 41.3801212,
+      "locationAccuracy": "aproximada · destino explícito de enlace regional Com arribar-hi",
+      "lon": 2.1768281,
       "music": {
         "basis": "Estilos indicados por fuente local; no aplica a toda sesión.",
         "confidence": "medium",
@@ -69369,11 +69787,19 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://bunkerdc.com/"
+      ],
+      "address": "2001 14th Street NW, Washington, DC 20009, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "2001 14th Street Northwest, Washington, District of Columbia 20009, United States"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://bunkerdc.com/"
       },
       "category": "recinto",
       "city": "Washington DC",
@@ -70587,7 +71013,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://www.livnightclub.com/miami/faq/"
+      ],
+      "address": "4441 Collins Avenue, Miami Beach, FL 33140, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.livnightclub.com/miami/faq/"
+      },
       "category": "Recinto musical",
       "city": "Miami Beach",
       "country": "US",
@@ -70601,7 +71035,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://timenightclub.com/contact/"
+      ],
+      "address": "1875 Newport Boulevard B245, Costa Mesa, CA 92627, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://timenightclub.com/contact/"
+      },
       "category": "Recinto musical",
       "city": "Costa Mesa",
       "country": "US",
@@ -70718,7 +71160,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://visitbogota.co/es/que-hacer-en-bogota/cultura-entretenimiento-y-vida-nocturna/coliseo-medplus"
+      ],
+      "address": "Vía Cota, Calle 80 km 1,5, vereda Vuelta Grande, Cota, Cundinamarca, Colombia",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://visitbogota.co/es/que-hacer-en-bogota/cultura-entretenimiento-y-vida-nocturna/coliseo-medplus"
+      },
       "category": "recinto",
       "city": "Cota",
       "country": "CO",
@@ -70732,7 +71182,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://sohogardendxb.com/contact/"
+      ],
+      "address": "Meydan Racecourse, Al Meydan Road, Nad Al Sheba 1, Dubai, UAE",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://sohogardendxb.com/contact/"
+      },
       "category": "Recinto musical",
       "city": "Dubai",
       "country": "AE",
@@ -70851,7 +71309,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.exposantafe.com.mx/ubicacion"
+      ],
+      "address": "Av. Santa Fe 270, Santa Fe, Álvaro Obregón, 01210 Ciudad de México, México",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.exposantafe.com.mx/ubicacion"
+      },
       "category": "recinto",
       "city": "Mexico City",
       "country": "MX",
@@ -70879,7 +71345,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.bolivar.gr/contact/"
+      ],
+      "address": "Leoforos Poseidonos, Akti tou Hliou Beach, Alimos 17455, Athens, Greece",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.bolivar.gr/contact/"
+      },
       "category": "Recinto musical",
       "city": "Athens",
       "country": "GR",
@@ -70952,7 +71426,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.z2ent.com/contact-us"
+      ],
+      "address": "2032 14th Street, Boulder, CO 80302, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.z2ent.com/contact-us"
+      },
       "category": "Recinto musical",
       "city": "Boulder",
       "country": "US",

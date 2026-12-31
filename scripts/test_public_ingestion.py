@@ -49,26 +49,26 @@ class IngestionTests(unittest.TestCase):
     def test_restart_recovery(self):
         with tempfile.TemporaryDirectory() as t:
             p=pathlib.Path(t)/"cat.json";l=pathlib.Path(t)/"ledger.sqlite";p.write_bytes(RAW)
-            first=execute(p,l,MANIFEST);self.assertEqual(first["applied"],8)
-            second=execute(p,l,MANIFEST);self.assertEqual(second["state"],"already_applied")
+            first=execute(p,l,MANIFEST,fixture_only=True);self.assertEqual(first["applied"],8)
+            second=execute(p,l,MANIFEST,fixture_only=True);self.assertEqual(second["state"],"already_applied")
             self.assertEqual(first["sha256"],second["sha256"])
     def test_crash_after_replace(self):
         with tempfile.TemporaryDirectory() as t:
             p=pathlib.Path(t)/"cat.json";l=pathlib.Path(t)/"ledger.sqlite";p.write_bytes(RAW)
             def crash():raise RuntimeError("simulated termination after replace")
-            with self.assertRaises(RuntimeError):execute(p,l,MANIFEST,after_replace=crash)
-            result=execute(p,l,MANIFEST);self.assertEqual(result["state"],"recovered_or_preapplied");self.assertEqual(result["already"],8)
-            self.assertEqual(execute(p,l,MANIFEST)["applied"],0)
+            with self.assertRaises(RuntimeError):execute(p,l,MANIFEST,after_replace=crash,fixture_only=True)
+            result=execute(p,l,MANIFEST,fixture_only=True);self.assertEqual(result["state"],"recovered_or_preapplied");self.assertEqual(result["already"],8)
+            self.assertEqual(execute(p,l,MANIFEST,fixture_only=True)["applied"],0)
     def test_concurrent_apply(self):
         with tempfile.TemporaryDirectory() as t:
             p=pathlib.Path(t)/"cat.json";l=pathlib.Path(t)/"ledger.sqlite";p.write_bytes(RAW)
             with concurrent.futures.ThreadPoolExecutor(2) as pool:
-                results=[f.result() for f in [pool.submit(execute,p,l,MANIFEST),pool.submit(execute,p,l,MANIFEST)]]
+                results=[f.result() for f in [pool.submit(execute,p,l,MANIFEST,fixture_only=True),pool.submit(execute,p,l,MANIFEST,fixture_only=True)]]
             self.assertEqual(sum(r["applied"] for r in results),8)
             with sqlite3.connect(l) as con:self.assertEqual(con.execute("select count(*) from applied").fetchone()[0],1)
     def test_collision_batch(self):
         with tempfile.TemporaryDirectory() as t:
-            p=pathlib.Path(t)/"cat.json";l=pathlib.Path(t)/"ledger.sqlite";p.write_bytes(RAW);execute(p,l,MANIFEST)
+            p=pathlib.Path(t)/"cat.json";l=pathlib.Path(t)/"ledger.sqlite";p.write_bytes(RAW);execute(p,l,MANIFEST,fixture_only=True)
             m=copy.deepcopy(MANIFEST);m["baseSha256"]="a"*64
-            with self.assertRaises(ValueError):execute(p,l,m)
+            with self.assertRaises(ValueError):execute(p,l,m,fixture_only=True)
 if __name__=="__main__":unittest.main(verbosity=2)

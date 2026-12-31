@@ -62,16 +62,24 @@
     return ["42501","28000","PGRST301","PGRST303"].includes(error?.code) ||
       [401,403].includes(error?.status);
   }
-  async function loadSnapshot(client) {
+  // Bind every private response to the authenticated subject observed when the
+  // RPC is admitted. Missing or malformed identity metadata fails closed.
+  function sessionSubject(session) {
+    const id=session?.user?.id;
+    return typeof id==="string" && id.length>0 && id.length<=200 && id.trim()===id ? id : null;
+  }
+  async function loadSnapshot(client, bindSubject = () => true) {
     try {
       const session = await client.auth.getSession();
       if (session?.error) return {state:denied(session.error) ? "denied" : "unavailable"};
       if (!session?.data?.session) return {state:"signedOut"};
+      const subject = sessionSubject(session.data.session);
+      if (!subject || !bindSubject(subject)) return {state:"denied"};
       const {data,error} = await client.rpc(rpc);
       if (error) return {state:denied(error) ? "denied" : "unavailable"};
       if (data === null) return {state:"empty"};
       const view = project(data);
-      return view ? {state:"ready",view,subject:session.data.session.user?.id||null} : {state:"unavailable"};
+      return view ? {state:"ready",view,subject} : {state:"unavailable"};
     } catch { return {state:"unavailable"}; }
   }
   const descriptions = {
@@ -190,8 +198,11 @@
     let client;
     try{client=await create(cfg);}catch{render(doc,{state:"unavailable"});doc.getElementById("command-refresh").hidden=true;return;}
     let active=false,auto=0,timer=null,revision=0,stopped=false,busy=false,subject=null;
+    // Undefined means no SDK auth event has been observed; null means that an
+    // observed event has no usable subject. This is intentionally in-memory.
+    let observedSubject;
     const clear=()=>{if(timer!==null)win.clearTimeout(timer);timer=null;};
-    const wipe=state=>{revision++;active=false;clear();render(doc,{state});};
+    const wipe=state=>{revision++;active=false;subject=null;clear();render(doc,{state});};
     function schedule(){
       clear();
       if(active&&!stopped&&!doc.hidden&&auto<maxAutomatic) timer=win.setTimeout(()=>{if(!doc.hidden){auto++;void refresh();}},refreshMs);
@@ -203,7 +214,15 @@
       clear();
       render(doc,{state:"loading"});
       try {
-        const result=await loadSnapshot(client);
+        const result=await loadSnapshot(client,candidate=>{
+          // getSession itself may resolve after an auth transition. Reject
+          // its old subject before the RPC; bind before starting the RPC so an
+          // event during the first load invalidates the response as well.
+          if(stopped||revision!==current||
+             (observedSubject!==undefined && observedSubject!==candidate))return false;
+          subject=candidate;
+          return true;
+        });
         if(stopped||revision!==current)return;
         active=result.state==="ready";
         subject=active?result.subject:null;
@@ -219,7 +238,7 @@
       } catch {wipe("loginFailed");}
     });
     doc.getElementById("command-signout").addEventListener("click",async()=>{
-      wipe("signedOut");
+      observedSubject=null;wipe("signedOut");
       try{await client.auth.signOut({scope:"local"});}catch{}
     });
     doc.getElementById("command-refresh").addEventListener("click",()=>{auto=0;void refresh();});
@@ -227,8 +246,15 @@
     win.addEventListener("pagehide",()=>{stopped=true;wipe("inactive");});
     win.addEventListener("pageshow",event=>{if(event.persisted){stopped=false;auto=0;void refresh();}});
     client.auth.onAuthStateChange?.((event,session)=>{
-      if(event==="SIGNED_OUT")wipe("signedOut");
-      else if(event==="USER_UPDATED"||(event==="SIGNED_IN"&&subject&&subject!==session?.user?.id))wipe("denied");
+      // Only synchronous local state changes here: no SDK call inside the auth
+      // callback, no additional requests, polling restart or write replay.
+      if(event==="SIGNED_OUT"){observedSubject=null;wipe("signedOut");return;}
+      if(event==="USER_UPDATED"){observedSubject=sessionSubject(session);wipe("denied");return;}
+      if(!["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","MFA_CHALLENGE_VERIFIED","PASSWORD_RECOVERY"].includes(event))return;
+      const previous=observedSubject,next=sessionSubject(session);
+      observedSubject=next;
+      if(!next){wipe(event==="INITIAL_SESSION"&&!session?"signedOut":"denied");return;}
+      if((subject&&subject!==next)||(previous&&previous!==next))wipe("denied");
     });
     await refresh();
   }

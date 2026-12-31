@@ -148,3 +148,123 @@ test("dedicated Google sign-in enforces exact Pages callback and never starts on
   const outside=fixture("different.example");
   await app.start(outside.win,outside.doc,()=>assert.fail("no OAuth outside exact callback origin"));
 });
+
+test("initial owner RPC is invalidated before completion by a different signed-in subject",async()=>{
+  const f=fixture(),c=client({data});
+  let release,started;
+  const waiting=new Promise(r=>release=r),entered=new Promise(r=>started=r);
+  c.rpc=async()=>{c.calls++;started();return waiting;};
+  const initial=app.start(f.win,f.doc,async()=>c);
+  await entered;
+  c.authEvent("SIGNED_IN",{user:{id:"synthetic-other"}});
+  release({data});
+  await initial;
+  assert.equal(c.calls,1,"original read only; no automatic replay");
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.host().children.length,0);
+  assert.equal(f.timers.size,0);
+  assert.match(f.doc.getElementById("command-status").textContent,/no tiene acceso/);
+});
+test("different auth subject observed before initial getSession result prevents any RPC",async()=>{
+  const f=fixture(),c=client({data});
+  let release,started;
+  const waiting=new Promise(r=>release=r),entered=new Promise(r=>started=r);
+  c.auth.getSession=async()=>{started();return waiting;};
+  const initial=app.start(f.win,f.doc,async()=>c);
+  await entered;
+  c.authEvent("SIGNED_IN",{user:{id:"synthetic-other"}});
+  release({data:{session:{user:{id:"owner"}}}});
+  await initial;
+  assert.equal(c.calls,0,"stale session must never initiate an RPC");
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.timers.size,0);
+});
+test("changed token subject wipes current snapshot and requires manual verification",async()=>{
+  const f=fixture(),c=client({data});
+  await app.start(f.win,f.doc,async()=>c);
+  assert.equal(f.host().hidden,false);
+  c.authEvent("TOKEN_REFRESHED",{user:{id:"synthetic-other"}});
+  assert.equal(c.calls,1);
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.host().children.length,0);
+  assert.equal(f.timers.size,0);
+  assert.match(f.doc.getElementById("command-status").textContent,/no tiene acceso/);
+});
+test("changed subject on initial token restoration invalidates a delayed response",async()=>{
+  const f=fixture(),c=client({data});
+  let release,started;
+  const waiting=new Promise(r=>release=r),entered=new Promise(r=>started=r);
+  c.rpc=async()=>{c.calls++;started();return waiting;};
+  const initial=app.start(f.win,f.doc,async()=>c);
+  await entered;
+  c.authEvent("TOKEN_REFRESHED",{user:{id:"synthetic-other"}});
+  release({data});
+  await initial;
+  assert.equal(c.calls,1);
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.timers.size,0);
+});
+test("malformed session never calls RPC or shows private rows",async()=>{
+  for(const session of [{},{user:{}},{user:{id:""}},{user:{id:123}},{user:{id:"   "}}]){
+    const f=fixture(),c=client({data},session);
+    await app.start(f.win,f.doc,async()=>c);
+    assert.equal(c.calls,0);
+    assert.equal(f.host().hidden,true);
+    assert.equal(f.timers.size,0);
+  }
+});
+test("same-subject auth events are harmless and do not add requests",async()=>{
+  const f=fixture(),c=client({data});
+  await app.start(f.win,f.doc,async()=>c);
+  for(const event of ["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","MFA_CHALLENGE_VERIFIED"]){
+    c.authEvent(event,{user:{id:"owner"}});
+    assert.equal(c.calls,1);
+    assert.equal(f.host().hidden,false);
+    assert.equal(f.timers.size,1);
+  }
+});
+test("missing subject in a refresh event wipes existing private rows",async()=>{
+  const f=fixture(),c=client({data});
+  await app.start(f.win,f.doc,async()=>c);
+  c.authEvent("TOKEN_REFRESHED",{user:{}});
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.host().children.length,0);
+  assert.equal(f.timers.size,0);
+  assert.equal(c.calls,1);
+});
+test("signed-out transition during first RPC permanently rejects the stale response",async()=>{
+  const f=fixture(),c=client({data});
+  let release,started;
+  const waiting=new Promise(r=>release=r),entered=new Promise(r=>started=r);
+  c.rpc=async()=>{c.calls++;started();return waiting;};
+  const initial=app.start(f.win,f.doc,async()=>c);
+  await entered;c.authEvent("SIGNED_OUT",null);release({data});await initial;
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.timers.size,0);
+  assert.equal(c.calls,1);
+});
+test("valid new identity still requires successful server RPC",async()=>{
+  const f=fixture(),c=client({data});
+  await app.start(f.win,f.doc,async()=>c);
+  c.authEvent("SIGNED_IN",{user:{id:"synthetic-other"}});
+  assert.equal(f.host().hidden,true);
+  assert.equal(c.calls,1);
+  c.auth.getSession=async()=>({data:{session:{user:{id:"synthetic-other"}}}});
+  c.rpc=async()=>{c.calls++;return {error:{status:403}};};
+  // Explicit manual refresh remains hidden on denied state, but calling the
+  // handler simulates its logic to assert the server decision still controls it.
+  f.doc.getElementById("command-refresh").listeners.click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(c.calls,2);
+  assert.equal(f.host().hidden,true);
+  assert.equal(f.timers.size,0);
+});
+test("initial same-subject auth event received while RPC is pending preserves readiness",async()=>{
+  const f=fixture(),c=client({data});
+  let release,started;
+  const waiting=new Promise(r=>release=r),entered=new Promise(r=>started=r);
+  c.rpc=async()=>{c.calls++;started();return waiting;};
+  const initial=app.start(f.win,f.doc,async()=>c);
+  await entered;c.authEvent("INITIAL_SESSION",{user:{id:"owner"}});release({data});await initial;
+  assert.equal(f.host().hidden,false);assert.equal(c.calls,1);assert.equal(f.timers.size,1);
+});

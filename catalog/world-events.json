@@ -46219,6 +46219,9 @@
       "venueId": "us-atlanta-echo-room"
     },
     {
+      "additionalSources": [
+        "https://shibuya-o.com/east/schedule/moodymann-in-tokyo/"
+      ],
       "advertisedTicketPrices": [
         {
           "channel": "presale",
@@ -46359,6 +46362,9 @@
       "venueId": "jp-tokyo-midnight-east"
     },
     {
+      "additionalSources": [
+        "https://zerotokyo.jp/event/mau-p-1212/"
+      ],
       "advertisedTicketPrices": [
         {
           "channel": "door",
@@ -46706,6 +46712,9 @@
       "venueId": "jp-tokyo-vent"
     },
     {
+      "additionalSources": [
+        "https://www.unit-tokyo.com/schedule/15321/"
+      ],
       "advertisedTicketPrices": [
         {
           "channel": "presale",
@@ -51952,7 +51961,8 @@
       "additionalSources": [
         "https://www.axs.com/artists/1110880/matroda-tickets",
         "https://www.prysmchicago.com/events",
-        "https://www.axs.com/events/1680061/day-one-2027-tickets?skin=prysm"
+        "https://www.axs.com/events/1680061/day-one-2027-tickets?skin=prysm",
+        "https://aurispresents.com/transitions-2026-2027/"
       ],
       "artistCreditEvidence": "Named artists on dated event listing or organizer program; credits do not confirm identity or performance.",
       "artistIds": [
@@ -52063,9 +52073,10 @@
         "status": "editorial"
       },
       "price": null,
+      "promoter": "Auris Presents",
       "regionId": "US-IL",
       "source": "https://www.prysmchicago.com/events/detail/1680061",
-      "sourceEvidenceNote": "Venue's event calendar and AXS identify 07:00 doors, final named set ends 04:00 next day; added GUDFELLA and Nick C. No exact promoter role documented; no checkout price. El recinto confirma fecha, artistas y horarios nominales 07:00–04:00. Publica enlace AXS; sin precio ni disponibilidad real, promotor jurídico no explícito; no se añade nombre inferido.",
+      "sourceEvidenceNote": "Venue's event calendar and AXS identify 07:00 doors, final named set ends 04:00 next day; added GUDFELLA and Nick C. No exact promoter role documented; no checkout price. El recinto confirma fecha, artistas y horarios nominales 07:00–04:00. Publica enlace AXS; sin precio ni disponibilidad real, promotor jurídico no explícito; no se añade nombre inferido. El calendario de TRANSITIONS de Auris Presents identifica DAY ONE 2027, PRYSM Chicago, 1 enero 07:00 y cartel concordante con el recinto. Se documenta Auris como marca presentadora de la programación, no atribución jurídica exclusiva. Precio y disponibilidad actuales no publicados en el recinto; se mantienen desconocidos.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "PRYSM Chicago",
       "status": "listed",
@@ -63629,7 +63640,16 @@
     },
     {
       "activeStatus": "Anuncio localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://openhousebsas.org/catalogo/la-nube/",
+        "https://www.buenosaliens.com/agenda.cfm/cod.87793.t.ric-piccolo-mystery-friend-y-mas-en-highlife-la-nube.htm"
+      ],
+      "address": "Av. Int. Güiraldes 2851, Belgrano, Buenos Aires, Argentina",
+      "addressEvidence": {
+        "basis": "Dirección documentada; ubicación no comprobada físicamente",
+        "checkedAt": "2026-12-31",
+        "source": "https://openhousebsas.org/catalogo/la-nube/"
+      },
       "category": "recinto",
       "city": "Buenos Aires",
       "coordinates": null,
@@ -68041,7 +68061,16 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://eventos.ufrj.br/evento/5a-edicao-dobra-festival-internacional-de-cinema-experimental/",
+        "https://www.durockrj.com.br/locais/galpao-ladeira-das-artes/"
+      ],
+      "address": "Rua Conselheiro Lampreia 225, Cosme Velho, Rio de Janeiro, Brazil",
+      "addressEvidence": {
+        "basis": "Dirección documentada; ubicación no comprobada físicamente",
+        "checkedAt": "2026-12-31",
+        "source": "https://eventos.ufrj.br/evento/5a-edicao-dobra-festival-internacional-de-cinema-experimental/"
+      },
       "category": "recinto",
       "city": "Rio de Janeiro",
       "coordinates": null,
@@ -68576,7 +68605,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.tigresdelanoche.com/home"
+      ],
+      "address": "405 Morse St NE, 2nd Floor, alley entrance, Washington, DC 20002, USA",
+      "addressEvidence": {
+        "basis": "Dirección documentada; ubicación no comprobada físicamente",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.tigresdelanoche.com/home"
+      },
       "category": "recinto",
       "city": "Washington DC",
       "coordinates": null,
@@ -70543,7 +70580,15 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://camra.org.uk/pubs/lighthouse-bar-club-london-154713"
+      ],
+      "address": "68 Rivington Street, Shoreditch, London EC2A 3AY, UK",
+      "addressEvidence": {
+        "basis": "Dirección documentada; ubicación no comprobada físicamente",
+        "checkedAt": "2026-12-31",
+        "source": "https://camra.org.uk/pubs/lighthouse-bar-club-london-154713"
+      },
       "category": "recinto",
       "city": "London",
       "coordinates": null,
@@ -71894,7 +71939,15 @@
     },
     {
       "activeStatus": "Fuente pública localizada; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://aoyama-tunnel.com/"
+      ],
+      "address": "Aoyama Building B1, 4-5-9 Shibuya, Shibuya-ku, Tokyo, Japan",
+      "addressEvidence": {
+        "basis": "Dirección documentada; ubicación no comprobada físicamente",
+        "checkedAt": "2026-12-31",
+        "source": "https://aoyama-tunnel.com/"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,

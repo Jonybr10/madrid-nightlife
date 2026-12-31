@@ -120,6 +120,37 @@ class OpsReadinessTests(unittest.TestCase):
   with self.assertRaises(o.InvalidEvidence):o.ticket_readiness_summary(d,{("world","wrong")})
   x=copy.deepcopy(d);x["availabilityStates"]["unknown"]=2
   with self.assertRaises(o.InvalidEvidence):o.ticket_readiness_summary(x,expected)
+ def test_worldwide_independent_runtime_and_guards_required(self):
+  e={"counts":{"worldEvents":1},"globalCoverageVerified":None};r={"worldwide_readiness":{"exit_code":0,"metrics":e},"worldwide_tests":{"exit_code":0}}
+  q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[3];self.assertEqual(q["state"],"independent_worldwide_inventory_readiness_executed");self.assertIs(q["metrics"]["independent_worldwide_readiness"],e);self.assertFalse(q["continuous_external_execution_certified"])
+  r["worldwide_tests"]["exit_code"]=1;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[3];self.assertEqual(q["state"],"published_inventory_only");self.assertIsNone(q["metrics"]["independent_worldwide_readiness"])
+ def test_worldwide_summary_scope_and_unsupported_claims(self):
+  from worldwide_readiness import build_worldwide
+  import copy
+  d=build_worldwide({"events":[],"sourceRegistry":[]},{"events":[{"id":"e","date":"2027-01-01","country":"BE","city":"Brussels","status":"listed"}],"coverageQueue":{"rows":[],"countryRows":[]},"sources":[]},"2026-12-31");expected={("world","e")};self.assertEqual(o.worldwide_readiness_summary(d,expected)["counts"]["events"],1)
+  for field,value in (("globalCoverageVerified",100),("externalIngestionExecuted",True),("horizonEndInclusive","2027-04-01")):
+   x=copy.deepcopy(d);x[field]=value
+   with self.assertRaises(o.InvalidEvidence):o.worldwide_readiness_summary(x,expected)
+  x=copy.deepcopy(d);x["eventRows"][0]["sourceEligibility"]=True
+  with self.assertRaises(o.InvalidEvidence):o.worldwide_readiness_summary(x,expected)
+  with self.assertRaises(o.InvalidEvidence):o.worldwide_readiness_summary(d,{("world","wrong")})
+  x=copy.deepcopy(d);x["inventory"]["announcedInHorizon"]=2
+  with self.assertRaises(o.InvalidEvidence):o.worldwide_readiness_summary(x,expected)
+ def test_history_independent_requires_both_passes_and_gap_parity(self):
+  e={"exactGapParity":True,"attendanceVerified":None};r={"historical_readiness":{"exit_code":0,"metrics":e},"historical_readiness_tests":{"exit_code":0}}
+  q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[12];self.assertEqual(q["state"],"independent_historical_readiness_executed");self.assertIs(q["metrics"]["independent_historical_readiness"],e);self.assertFalse(q["continuous_external_execution_certified"])
+  r["historical_readiness_tests"]["exit_code"]=1;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[12];self.assertEqual(q["state"],"inventory_only");self.assertIsNone(q["metrics"]["independent_historical_readiness"])
+  r["historical_readiness_tests"]["exit_code"]=0;e["exactGapParity"]=False;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[12];self.assertEqual(q["state"],"inventory_only")
+ def test_history_summary_exact_gap_ids_and_source_binding(self):
+  from historical_readiness import build
+  import copy
+  day="2026-12-31";ids={("madrid","e")};inputs={"agenda.json":"a"*64,"catalog/world-events.json":"b"*64};d=build({"madrid":{"events":[{"id":"e","date":"2026-01-01","status":"listed"}]},"world":{"events":[]}},day);d["inputSha256"]=inputs;self.assertTrue(o.historical_readiness_summary(d,ids,inputs,ids,day)["exactGapParity"])
+  with self.assertRaises(o.InvalidEvidence):o.historical_readiness_summary(d,ids,inputs,{("world","wrong")},day)
+  with self.assertRaises(o.InvalidEvidence):o.historical_readiness_summary(d,ids,{},ids,day)
+  x=copy.deepcopy(d);x["summary"]["attendanceVerified"]=1
+  with self.assertRaises(o.InvalidEvidence):o.historical_readiness_summary(x,ids,inputs,ids,day)
+  x=copy.deepcopy(d);x["events"][0]["impactScore"]=20
+  with self.assertRaises(o.InvalidEvidence):o.historical_readiness_summary(x,ids,inputs,ids,day)
  def test_fresh_finance_unknown_not_zero(self):
   r=o.engine_matrix(o.fixture_metrics(),{},{"latest_pair_verified":False},None)
   self.assertIsNone(r[0]["metrics"]["providers_reviewed"])

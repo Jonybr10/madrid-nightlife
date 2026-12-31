@@ -167,6 +167,30 @@ def city_venue_summary(d):
  need(c["events"]==len(d["eventRows"]) and c["venues"]==len(d["venueRows"])==sum(a.values())==sum(v.values()) and c["exact_event_venue_links"]+c["unresolved_event_venue_links"]==c["events"],"inconsistent city venue counts")
  need(q.get("canonicalContribution")==0 and q.get("automaticMerges")==0 and q.get("state")=="quarantine_metadata_consistent" and q.get("checksPassed")==q.get("checksTotal"),"DICE quarantine not reconciled")
  return {"counts":c,"addressStates":a,"coordinateStates":v,"cityGroups":len(d["cityRows"]),"diceQuarantine":q,"verifiedCityCoverage":None,"verifiedVenueCoverage":None,"confirmedEntranceCoordinates":None}
+def historical_readiness_summary(d,expected,inputs,gap_expected,as_of):
+ need(d.get("mode")=="offline_existing_claims_only" and d.get("asOf")==as_of and d.get("inputSha256")==inputs,"historical report source/date binding mismatch")
+ q=d["summary"];rows=d["events"]
+ need(all(k in q and q[k] is None for k in ("attendanceVerified","measuredImpact","sourceRightsVerified")),"unsupported historical attendance/impact/rights assertion")
+ need(len(rows)==len(expected)==q["total"] and {(r["scope"],r["eventId"]) for r in rows}==expected,"historical exact scoped event identity mismatch")
+ need(all(r.get("attendanceVerified",False) is None and r.get("impactScore",False) is None and type(r["activePast"]) is bool and type(r["historicalGap"]) is bool and type(r["heldClaim"]) is bool for r in rows),"unsupported historical measured event assertion")
+ counts=collections.Counter(r["classification"] for r in rows);dated=counts["held_dated_post_event"];legacy=counts["held_undated_legacy"];past=sum(r["activePast"] for r in rows);gaps=sum(r["historicalGap"] for r in rows)
+ need(q["classifications"]==dict(counts) and q["datedPostEventClaims"]==dated and q["undatedLegacyClaims"]==legacy and q["activePast"]==past==dated+legacy+gaps and q["historicalGaps"]==gaps and q["cancelled"]==counts["cancelled"] and q["postponed"]==counts["postponed"],"historical evidence partition mismatch")
+ need(all(r["heldClaim"]==(r["classification"] in ("held_dated_post_event","held_undated_legacy")) and r["historicalGap"]==(r["activePast"] and not r["heldClaim"]) for r in rows),"historical row classification mismatch")
+ need({(r["scope"],r["eventId"]) for r in rows if r["historicalGap"]}==gap_expected and len(gap_expected)==gaps,"historical gap IDs differ from independently recomputed audit")
+ return q|{"inputSha256":inputs,"exactGapParity":True,"scope":"existing stored historical claims; dated and undated separated, no content or rights revalidation"}
+def worldwide_readiness_summary(d,expected):
+ from worldwide_readiness import horizon,metric
+ need(d.get("mode")=="independent_worldwide_inventory_readiness" and d.get("globalCoverageVerified",False) is None and d.get("actualAvailabilityCoverage",False) is None and d.get("externalIngestionExecuted") is False and d.get("sourceContentReverified") is False,"unsupported worldwide coverage/ingestion assertion")
+ need(d["horizonEndInclusive"]==horizon(d["asOf"]),"worldwide calendar horizon mismatch")
+ rows=d["eventRows"];m=d["marketRows"];co=d["countryRows"];reg=d["sourceRegistryRows"];c=d["counts"]
+ need(len(rows)==len(expected)==c["events"] and {(x["scope"],x["eventId"]) for x in rows}==expected,"worldwide exact event identity mismatch")
+ need(c["madridMarketEvents"]+c["worldEvents"]==len(rows) and c["madridMarketEvents"]==sum(r["scope"]=="madrid_market" for r in rows) and c["marketRows"]==len(m) and c["countryRows"]==len(co) and c["sourceRegistryRows"]==len(reg),"worldwide inventory count mismatch")
+ need(all(r.get("sourceEligibility") is False and all(k in r and r[k] is None for k in ("actualOccurrenceVerified","actualAvailabilityVerified","globalCoverageVerified")) for r in rows) and all(r.get("eligible") is False for r in reg) and c["eligibleEventSources"]==c["eligibleRegistrySources"]==c["networkRequests"]==0,"unsupported worldwide source acquisition or actual coverage")
+ need(len({(r["scope"],r["country"],r["city"]) for r in m})==len(m) and len({(r["scope"],r["country"]) for r in co})==len(co) and all(r.get("verifiedCoverage",False) is None for r in m+co),"duplicate worldwide market/country or unsupported coverage")
+ need(d["inventory"]==metric(rows) and sum(r["stats"]["listedRecords"] for r in m)==sum(r["stats"]["listedRecords"] for r in co)==len(rows) and sum(r["stats"]["announcedInHorizon"] for r in m)==sum(r["stats"]["announcedInHorizon"] for r in co)==d["inventory"]["announcedInHorizon"],"worldwide scope counters mismatch")
+ need(all(r["announcedInHorizon"]==(r["listingStatus"]=="announced" and r["timeState"] in ("starts_today","overlapping_horizon_started","future_within_horizon")) for r in rows),"worldwide announced horizon status mismatch")
+ need(all(type(v) is int and v>=0 for v in c.values()),"invalid worldwide counters")
+ return {k:d[k] for k in ("asOf","horizonEndInclusive","counts","inventory","sourceEligibilityReasons","globalCoverageVerified","actualAvailabilityCoverage","externalIngestionExecuted","sourceContentReverified")}
 def ticket_readiness_summary(d,expected):
  need(d.get("mode")=="independent_ticket_readiness" and d.get("sourceContentReverified") is False and all(k in d and d[k] is None for k in ("currentStockCoverage","commercialRightsCoverage","salesCoverage")),"unexpected ticket coverage assertion")
  rows=d["rows"];c=d["counts"]
@@ -222,6 +246,8 @@ def finance_summary(p,end):
 def engine_matrix(m,r,ops,finance):
  gaps=m["gaps"];reasons=m["reason_counts"];graph=m["graph"]
  passed=lambda n:r.get(n,{}).get("exit_code")==0
+ history_pass=passed("historical_readiness") and passed("historical_readiness_tests") and r.get("historical_readiness",{}).get("metrics",{}).get("exactGapParity") is True
+ world_pass=passed("worldwide_readiness") and passed("worldwide_tests") and r.get("worldwide_readiness",{}).get("metrics",{}).get("counts",{}).get("worldEvents",0)>0
  ticket_pass=passed("ticket_readiness") and passed("ticket_tests") and r.get("ticket_readiness",{}).get("metrics",{}).get("counts",{}).get("eventsWithDatedSourceBoundAdvertisedTariffs",0)>0
  def row(i,state,metrics,checks,remain):
   return {"id":f"P3-{i:02}","name":ENGINE_NAMES[i-1],"state":state,"metrics":metrics,"local_checks":{n:r.get(n) for n in checks},"continuous_external_execution_certified":False,"next_validation":remain}
@@ -230,7 +256,7 @@ def engine_matrix(m,r,ops,finance):
  row(1,"evidence_missing" if finance is None else "partial_finance_evidence" if finance["fresh_within_24h"] else "stale_evidence",finance or {"providers_reviewed":None,"historic_certified":False},["cost_guard"],"Historical provider reconciliation and live billing remain open."),
  row(2,"offline_artifact_pass" if passed("artifact") else "unverified",{"events":m["events"],"venues":m["venues"]},["artifact","catalog_tests"],"Source factual correctness/continuous operation not implied."),
  row(3,"dry_run_executed" if passed("recovery") else "unverified",m["recovery"]|{"run_result":r.get("recovery",{}).get("metrics")},["recovery","recovery_tests"],"Publish/rollback/real private recovery separate; no automatic action."),
- row(4,"published_inventory_only",{"madrid":m["madrid"],"world":m["world"],"countries":m["countries"],"cities":m["cities"]},["artifact"],"No external worldwide ingest execution demonstrated by this inventory."),
+ row(4,"independent_worldwide_inventory_readiness_executed" if world_pass else "published_inventory_only",{"madrid":m["madrid"],"world":m["world"],"countries":m["countries"],"cities":m["cities"],"independent_worldwide_readiness":r.get("worldwide_readiness",{}).get("metrics") if world_pass else None},["worldwide_readiness","worldwide_tests","artifact"],"Rolling calendar horizon and exact stored inventory only; no external ingest, global coverage or actual availability verified."),
  row(5,"independent_city_readiness_executed" if passed("city_venue") and passed("city_venue_tests") else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"city_keys":m["cities"],"published_gap_records":gaps.get("City Intelligence",0),"independent_city_venue_readiness":r.get("city_venue",{}).get("metrics") if passed("city_venue") and passed("city_venue_tests") else None},["city_venue","city_venue_tests","gaps"],"Exact market key audit is not municipal identity, source coverage or independent external operation."),
  row(6,"queue_executed" if passed("artist_queue") else "inventory_only",m["artist"]|{"credit_gaps":gaps.get("Global Artist Intelligence",0)},["artist_queue","artist_tests"],"Research/identity source truth and real operations not proved."),
  row(7,"independent_venue_readiness_executed" if passed("city_venue") and passed("city_venue_tests") else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0),"independent_city_venue_readiness":r.get("city_venue",{}).get("metrics") if passed("city_venue") and passed("city_venue_tests") else None},["city_venue","city_venue_tests","gaps"],"Recorded source-bound coordinate pairs are not freshly verified entrances; coordinate/address truth remains bounded."),
@@ -239,7 +265,7 @@ def engine_matrix(m,r,ops,finance):
  row(10,"independent_ticket_readiness_executed" if ticket_pass else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"price_unknown":reasons.get("price_unknown",0),"events":m["events"],"independent_ticket_readiness":r.get("ticket_readiness",{}).get("metrics") if ticket_pass else None},["ticket_readiness","ticket_tests","gaps"],"Stored advertised tariff and named-channel status only; current offer, stock, sales, commercial rights and global coverage not verified."),
  row(11,"editorial_calculation_executed" if passed("hype") else "inventory_only",m["hype"],["hype","hype_tests"],"Editorial scores are not measured demand."),
  row(12,"schedule_executed" if passed("impact") else "inventory_only",m["impact"],["impact","impact_tests"],"Scheduled review is not confirmed celebration or measured impact."),
- row(13,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"history_unverified":reasons.get("history_unverified",0)},["gaps","history_tests"],"Real recap/history source verification remains separate."),
+ row(13,"independent_historical_readiness_executed" if history_pass else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"history_unverified":reasons.get("history_unverified",0),"independent_historical_readiness":r.get("historical_readiness",{}).get("metrics") if history_pass else None},["historical_readiness","historical_readiness_tests","gaps","history_tests"],"Existing dated and undated historical claims only; real occurrence/source, rights, attendance, IMPACT and global completeness remain separate."),
  row(14,"queue_executed" if passed("radar") else "inventory_only",m["radar"],["radar","radar_tests"],"Lead/date status not confirmed event."),
  row(15,"policy_tested" if passed("source_policy") else "inventory_only",m["source"],["source_policy"],"Robots fixture PASS is not current source permissions or data rights."),
  row(16,"graph_executed" if passed("artist_graph") and passed("artist_identity") else "inventory_only",graph,["artist_graph","artist_identity"],"Nominal links separated; ambiguous identities require evidence."),
@@ -250,7 +276,7 @@ def verify_source_tree(source,base_git,expected_sha):
  # Only the three explicitly reviewed candidate scripts and their documentation
  # may differ; no arbitrary extra importable file accepted.
  need(source.resolve()!=base_git.resolve() and not (source/".git").exists(),"require isolated source archive")
- allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py","scripts/city_venue_readiness.py","scripts/test-city-venue-readiness.py","scripts/ticket_readiness.py","scripts/test-ticket-readiness.py","docs/ticket-evidence-readiness.md"}
+ allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py","scripts/city_venue_readiness.py","scripts/test-city-venue-readiness.py","scripts/ticket_readiness.py","scripts/test-ticket-readiness.py","docs/ticket-evidence-readiness.md","scripts/worldwide_readiness.py","scripts/test-worldwide-readiness.py","docs/worldwide-inventory-readiness.md","scripts/historical_readiness.py","scripts/test-historical-readiness.py","docs/HISTORICAL-READINESS.md"}
  env={"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(source),"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_OPTIONAL_LOCKS":"0"}
  def git(*args):
   p=subprocess.run(["git","-C",str(base_git),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20,check=False)
@@ -283,7 +309,7 @@ def run_checks(source,artifact,out,expected_sha):
  need(not out.exists(),"new proof directory required");out.mkdir(mode=0o700)
  # All commands hardcoded, stdout/stderr only hashes; actual independent runtime measured.
  py=sys.executable;node=shutil.which("node");need(node is not None,"node missing")
- S=source/"scripts";cat=artifact/"catalog";m=artifact/"agenda.json";w=cat/"world-events.json"
+ S=source/"scripts";cat=artifact/"catalog";m=artifact/"agenda.json";w=cat/"world-events.json";history_day=dt.datetime.now(UTC).date().isoformat()
  env={"PATH":"/usr/local/bin:/usr/bin:/bin","LANG":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GITHUB_SHA":expected_sha,"HOME":str(out)}
  commands=[
  ("artifact",[py,"-B",S/"test-p6-release-artifact.py","--root",artifact,"--sha",expected_sha,"--output",out/"artifact.json"],source,"artifact.json"),
@@ -296,6 +322,8 @@ def run_checks(source,artifact,out,expected_sha):
  ("artist_tests",[node,S/"test-p2-artist-queue.cjs"],source,None),
  ("city_venue",[py,"-B",S/"city_venue_readiness.py","--madrid",m,"--world",w,"--dice-dir",cat/"dice","--raw-source-root",source,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"city-venue.json"],source,"city-venue.json"),
  ("city_venue_tests",[py,"-B",S/"test-city-venue-readiness.py"],source,None),
+ ("worldwide_readiness",[py,"-B",S/"worldwide_readiness.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"worldwide-readiness.json"],source,"worldwide-readiness.json"),
+ ("worldwide_tests",[py,"-B",S/"test-worldwide-readiness.py"],source,None),
  ("ticket_readiness",[py,"-B",S/"ticket_readiness.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"ticket-readiness.json"],source,"ticket-readiness.json"),
  ("ticket_tests",[py,"-B",S/"test-ticket-readiness.py"],source,None),
  ("promoter_queue",[py,"-B",S/"promoter_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"promoter-queue.json"],source,"promoter-queue.json"),
@@ -307,6 +335,8 @@ def run_checks(source,artifact,out,expected_sha):
  ("impact",[node,S/"impact_schedule.js",m,w,out/"impact.json"],source,"impact.json"),
  ("impact_tests",[node,S/"test-p2-impact.cjs"],source,None),
  ("history_tests",[py,"-B",S/"test_history_evidence.py"],source,None),
+ ("historical_readiness",[py,"-B",S/"historical_readiness.py","--root",artifact,"--as-of",history_day,"--output",out/"historical-readiness.json"],source,"historical-readiness.json"),
+ ("historical_readiness_tests",[py,"-B",S/"test-historical-readiness.py"],source,None),
  ("radar",[node,S/"radar_queue.cjs",m,w,out/"radar.json"],source,"radar.json"),
  ("radar_tests",[node,S/"test-p2-radar-music.cjs"],source,None),
  ("source_policy",[py,"-B",S/"test_source_robots_guard.py"],source,None),
@@ -342,6 +372,16 @@ def run_checks(source,artifact,out,expected_sha):
     elif name=="label_queue":one["metrics"]=label_queue_summary(d)
     elif name=="promoter_queue":one["metrics"]=promoter_queue_summary(d)
     elif name=="city_venue":one["metrics"]=city_venue_summary(d)
+    elif name=="historical_readiness":
+     need(runs.get("gaps",{}).get("exit_code")==0,"historical model requires recomputed audit")
+     inputs={"agenda.json":sha(safe_bytes(m)),"catalog/world-events.json":sha(safe_bytes(w))}
+     expected={(scope,e["id"]) for scope,p in (("madrid",m),("world",w)) for e in strict_load(safe_bytes(p))["events"]}
+     gaprows=[x for x in strict_load(safe_bytes(out/"gaps.json"))["gaps"] if x["process"]=="Historical Recovery" and x["reason"]=="history_unverified"]
+     gaps={(x["scope"],x["entityId"]) for x in gaprows};need(len(gaps)==len(gaprows),"duplicate recomputed historical gap")
+     one["metrics"]=historical_readiness_summary(d,expected,inputs,gaps,history_day)
+    elif name=="worldwide_readiness":
+     expected={(scope,e["id"]) for scope,p in (("madrid_market",m),("world",w)) for e in strict_load(safe_bytes(p))["events"]}
+     one["metrics"]=worldwide_readiness_summary(d,expected)
     elif name=="ticket_readiness":
      expected={(scope,e["id"]) for scope,p in (("madrid_market",m),("world",w)) for e in strict_load(safe_bytes(p))["events"]}
      one["metrics"]=ticket_readiness_summary(d,expected)

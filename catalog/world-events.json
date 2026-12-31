@@ -19,7 +19,18 @@
       "web": "https://matrodamusic.com/"
     },
     {
-      "aliases": [],
+      "aliasEvidence": [
+        {
+          "alias": "ID-22",
+          "basis": "La artista identifica directamente su antiguo alias en entrevista.",
+          "checkedAt": "2026-12-31",
+          "publishedAt": "2025-10-09",
+          "source": "https://www.hiibiza.com/news/the-indira-paganotto-hi-ibiza-interview"
+        }
+      ],
+      "aliases": [
+        "ID-22"
+      ],
       "id": "artist-indira-paganotto",
       "identityStatus": "Perfil artístico identificado por Resident Advisor y programación oficial de Hï Ibiza.",
       "labelIds": [
@@ -66,6 +77,63 @@
       "name": "San Pacho",
       "source": "https://www.sanpachomusic.com/",
       "web": "https://www.sanpachomusic.com/"
+    },
+    {
+      "id": "artist-lee-foss",
+      "identityStatus": "Perfil artístico directo contrastado; no acredita actuación.",
+      "labelIds": [
+        "hot-creations",
+        "repopulate-mars"
+      ],
+      "name": "Lee Foss",
+      "profileEvidence": {
+        "additionalSources": [
+          "https://hotcreations.com/newsitem/",
+          "https://www.liaisonartists.com/artists/lee-foss/"
+        ],
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "source": "https://hotcreations.com/artist/lee-foss/"
+      },
+      "source": "https://hotcreations.com/artist/lee-foss/"
+    },
+    {
+      "id": "artist-richy-ahmed",
+      "identityStatus": "Perfil artístico directo contrastado; no acredita actuación.",
+      "labelIds": [
+        "four-thirty-two"
+      ],
+      "name": "Richy Ahmed",
+      "profileEvidence": {
+        "additionalSources": [
+          "https://fourthirtytwo.bandcamp.com/",
+          "https://fourthirtytwo.bandcamp.com/album/put-me-in-a-trance",
+          "https://ra.co/dj/richyahmed/biography",
+          "https://xceed.me/es/artist/richy-ahmed"
+        ],
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "source": "https://hotcreations.com/artist/richy-ahmed/"
+      },
+      "source": "https://ra.co/dj/richyahmed/biography"
+    },
+    {
+      "id": "artist-yaya",
+      "identityStatus": "Perfil artístico directo contrastado; no acredita actuación.",
+      "labelIds": [
+        "tamango-records"
+      ],
+      "name": "Yaya",
+      "profileEvidence": {
+        "additionalSources": [
+          "https://tamangorecords.bandcamp.com/",
+          "https://www.amsterdam-dance-event.nl/en/artists-speakers/yaya/22239/"
+        ],
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "source": "https://yayatamango.bandcamp.com/"
+      },
+      "source": "https://yayatamango.bandcamp.com/"
     }
   ],
   "coveragePolicy": {
@@ -18974,10 +19042,34 @@
       "venueId": "es-barcelona-poble"
     },
     {
+      "additionalSources": [
+        "https://ra.co/events/2518326"
+      ],
+      "artistEvidence": {
+        "additionalSources": [],
+        "artistIds": [
+          "artist-richy-ahmed"
+        ],
+        "basis": "Cartel anunciado en RA; encabezado 27/11, texto menciona octubre. No actuación ni celebración confirmada.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "Manda Moor",
+          "Richy Ahmed",
+          "Rossko",
+          "Max Haas"
+        ],
+        "publishedAt": null,
+        "source": "https://ra.co/events/2518326"
+      },
+      "artistIds": [
+        "artist-richy-ahmed"
+      ],
       "artists": [
         "Manda Moor",
         "Richy Ahmed",
-        "Rossko"
+        "Rossko",
+        "Max Haas"
       ],
       "artistsCoverage": "partial_listing_extract",
       "checkedAt": "2026-11-27",
@@ -18985,6 +19077,37 @@
       "country": "ES",
       "date": "2026-11-27",
       "demandSignal": null,
+      "duplicateReviews": [
+        {
+          "decision": "source_conflict_keep_both",
+          "eventIds": [
+            "aaa-xceed-es-barcelona-bikini-2026-11-27-input-pres-hot-creations",
+            "ra-2518326"
+          ],
+          "note": "Mismos encabezados de fecha y recinto, artistas nominales coincidentes, pero descripciones internas de octubre y septiembre; posible reutilización de anuncio. Conservar ambos IDs, no combinar interesados, venta, horario o celebración.",
+          "observations": [
+            {
+              "checkedAt": "2026-12-31",
+              "eventId": "ra-2518326",
+              "recordDate": "2026-11-27",
+              "recordVenueId": "es-barcelona-bikini",
+              "scheduledStart": "23:59",
+              "source": "https://ra.co/events/2518326",
+              "sourceNote": "RA encabezado 27/11, 23:59–06:00; texto menciona 27 octubre. Cuatro nombres."
+            },
+            {
+              "checkedAt": "2026-12-31",
+              "eventId": "aaa-xceed-es-barcelona-bikini-2026-11-27-input-pres-hot-creations",
+              "recordDate": "2026-11-27",
+              "recordVenueId": "es-barcelona-bikini",
+              "scheduledStart": "23:59",
+              "source": "https://xceed.me/es/barcelona/event/input-pres-hot-creations/242148",
+              "sourceNote": "Xceed encabezado 27/11, 23:59, Bikini; texto menciona SEASEACLUB 17 septiembre 15:00–01:30 y cartel distinto."
+            }
+          ],
+          "schemaVersion": 1
+        }
+      ],
       "endDate": null,
       "genre": null,
       "historyStatus": null,
@@ -19048,13 +19171,44 @@
         }
       ],
       "id": "ra-2518326",
-      "impact": null,
+      "impact": {
+        "components": {},
+        "coverage": 0,
+        "modelVersion": "1.0.0",
+        "note": "Datos parciales sin puntuación global ni comparabilidad.",
+        "observations": [
+          {
+            "checkedAt": "2026-12-31",
+            "metric": "platform_interest_count_observed",
+            "note": "Interesados mostrados por RA al consultar ficha el 31/12; no ventas, asistencia, interés preevento comparable ni dato combinado con otro listado.",
+            "publishedAt": null,
+            "qualifier": "platform_snapshot",
+            "scoringEligible": false,
+            "source": "https://ra.co/events/2518326",
+            "sourceType": "plataforma pública de eventos",
+            "value": 709,
+            "window": "histórico"
+          }
+        ],
+        "score": null,
+        "state": "insufficient"
+      },
       "music": {
         "ids": [],
         "source": null,
         "status": "pending"
       },
-      "promoter": "Hot Creations",
+      "promoter": "INPUT High Fidelity Dance Club",
+      "promoterEvidence": {
+        "checkedAt": "2026-12-31",
+        "note": "Promotores explícitos en ficha RA; Hot Creations es marca/sello del título, no se infiere su rol de promotor.",
+        "source": "https://ra.co/events/2518326"
+      },
+      "promoters": [
+        "Kaluki",
+        "INPUT High Fidelity Dance Club",
+        "Seaseaclub Barcelona"
+      ],
       "regionId": "ES-B",
       "source": "https://ra.co/events/2518326",
       "sourceProvider": "Resident Advisor",
@@ -28510,6 +28664,29 @@
       "venueId": "es-barcelona-mirablau"
     },
     {
+      "additionalSources": [
+        "https://xceed.me/es/barcelona/event/input-pres-hot-creations/242148"
+      ],
+      "artistEvidence": {
+        "additionalSources": [
+          "https://xceed.me/es/artist/richy-ahmed",
+          "https://hotcreations.com/artist/richy-ahmed/"
+        ],
+        "artistIds": [
+          "artist-richy-ahmed"
+        ],
+        "basis": "Ficha Xceed enlaza directamente perfil de Richy Ahmed; identidad contrastada con ficha oficial del sello. Fecha interna contradictoria; vínculo solo con artista anunciado, no actuación ni fusión de listas.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "Richy Ahmed"
+        ],
+        "publishedAt": null,
+        "source": "https://xceed.me/es/barcelona/event/input-pres-hot-creations/242148"
+      },
+      "artistIds": [
+        "artist-richy-ahmed"
+      ],
       "artists": [
         "Manda Moor",
         "Richy Ahmed",
@@ -28522,6 +28699,37 @@
       "country": "ES",
       "currency": null,
       "date": "2026-11-27",
+      "duplicateReviews": [
+        {
+          "decision": "source_conflict_keep_both",
+          "eventIds": [
+            "aaa-xceed-es-barcelona-bikini-2026-11-27-input-pres-hot-creations",
+            "ra-2518326"
+          ],
+          "note": "Mismos encabezados de fecha y recinto, artistas nominales coincidentes, pero descripciones internas de octubre y septiembre; posible reutilización de anuncio. Conservar ambos IDs, no combinar interesados, venta, horario o celebración.",
+          "observations": [
+            {
+              "checkedAt": "2026-12-31",
+              "eventId": "ra-2518326",
+              "recordDate": "2026-11-27",
+              "recordVenueId": "es-barcelona-bikini",
+              "scheduledStart": "23:59",
+              "source": "https://ra.co/events/2518326",
+              "sourceNote": "RA encabezado 27/11, 23:59–06:00; texto menciona 27 octubre. Cuatro nombres."
+            },
+            {
+              "checkedAt": "2026-12-31",
+              "eventId": "aaa-xceed-es-barcelona-bikini-2026-11-27-input-pres-hot-creations",
+              "recordDate": "2026-11-27",
+              "recordVenueId": "es-barcelona-bikini",
+              "scheduledStart": "23:59",
+              "source": "https://xceed.me/es/barcelona/event/input-pres-hot-creations/242148",
+              "sourceNote": "Xceed encabezado 27/11, 23:59, Bikini; texto menciona SEASEACLUB 17 septiembre 15:00–01:30 y cartel distinto."
+            }
+          ],
+          "schemaVersion": 1
+        }
+      ],
       "endDate": null,
       "genre": null,
       "historyStatus": "announced",
@@ -48976,8 +49184,45 @@
       "venueId": "us-san-francisco-oasis"
     },
     {
+      "additionalSources": [
+        "https://ra.co/events/2586809",
+        "https://www.eventbrite.com/e/lee-foss-repopulate-mars-hot-creations-presented-by-set-all-i-need-tickets-2003682503305"
+      ],
+      "artistEvidence": {
+        "additionalSources": [
+          "https://www.eventbrite.com/e/lee-foss-repopulate-mars-hot-creations-presented-by-set-all-i-need-tickets-2003682503305"
+        ],
+        "artistIds": [
+          "artist-lee-foss"
+        ],
+        "basis": "Cartel anunciado por promotor para 05/12, no actuaciones confirmadas. Variante de escritura de Drose en Eventbrite no se transforma en alias identificado.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "Lee Foss",
+          "Aaron Parker",
+          "Thalia",
+          "Corbin Mason",
+          "Jake Vance",
+          "Asceph",
+          "Drose",
+          "Bellevue"
+        ],
+        "publishedAt": null,
+        "source": "https://ra.co/events/2586809"
+      },
+      "artistIds": [
+        "artist-lee-foss"
+      ],
       "artists": [
-        "Lee Foss"
+        "Lee Foss",
+        "Aaron Parker",
+        "Thalia",
+        "Corbin Mason",
+        "Jake Vance",
+        "Asceph",
+        "Drose",
+        "Bellevue"
       ],
       "artistsCoverage": "partial_listing_extract",
       "checkedAt": "2026-11-27",
@@ -48985,7 +49230,8 @@
       "country": "US",
       "currency": "USD",
       "date": "2026-12-05",
-      "endDate": null,
+      "endDate": "2026-12-06",
+      "endTime": "03:00",
       "genre": "house · tech-house",
       "historyStatus": "announced",
       "hype": 53,
@@ -49049,6 +49295,16 @@
       ],
       "id": "aaa-shotgun-us-san-francisco-madarae-2026-12-05-lee-foss",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2026-12-06",
+        "endTime": "03:00",
+        "limitation": "Horario programado de noche local en RA, corroborado por promotor; no final real.",
+        "observedAt": "2026-12-31",
+        "source": "https://ra.co/events/2586809",
+        "startDate": "2026-12-05",
+        "startTime": "21:00",
+        "timeZone": "America/Los_Angeles"
+      },
       "kind": "Sesión / evento",
       "music": {
         "basis": "Etiquetas del anuncio público.",
@@ -49075,6 +49331,7 @@
       "ticket": null,
       "tiers": [],
       "time": "21:00",
+      "timeZone": "America/Los_Angeles",
       "title": "Lee Foss",
       "venueId": "us-san-francisco-madarae"
     },
@@ -51547,19 +51804,28 @@
       "venueId": "us-las-vegas-liv-nightclub-las-vegas"
     },
     {
+      "additionalSources": [
+        "https://www.axs.com/artists/1110880/matroda-tickets",
+        "https://www.tixr.com/groups/midwaysf/events/matroda-215113",
+        "https://themidwaysf.com/venue/ride"
+      ],
+      "artistCreditEvidence": "Nominal credits in official listing, no identity or performance inferred.",
       "artistIds": [
         "artist-matroda"
       ],
       "artists": [
-        "Matroda"
+        "Matroda",
+        "Slugg",
+        "Nat Kara"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "San Francisco",
       "country": "US",
       "currency": "USD",
       "date": "2027-01-16",
-      "endDate": null,
+      "endDate": "2027-01-17",
+      "endTime": "02:00",
       "genre": "tech-house · bass-house",
       "historyStatus": "announced",
       "hype": 59,
@@ -51623,6 +51889,17 @@
       ],
       "id": "aaa-artist-us-san-francisco-the-midway-2027-01-16-matroda",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-01-17",
+        "endTime": "02:00",
+        "limitation": "not actual end; published schedule only; festival may close between days",
+        "method": "published advertised event window",
+        "observedAt": "2026-12-31T00:46:04.714044+00:00",
+        "source": "https://www.insomniac.com/events/matroda-2027-01-16-san-francisco-ca/",
+        "startDate": "2027-01-16",
+        "startTime": "21:00",
+        "timezoneBasis": "verified city"
+      },
       "kind": "Sesión / evento",
       "music": {
         "basis": "Afinidad con artista anunciado; programación completa pendiente",
@@ -51633,14 +51910,22 @@
         "primary": "tech-house",
         "status": "editorial"
       },
-      "price": null,
+      "price": 44.99,
+      "priceBasis": "Desde USD 44,99 según FAQ de la ficha Tixr del evento; precio por tipo y disponibilidad pueden cambiar, comisiones y total no comprobados.",
+      "promoter": "Insomniac",
+      "promoters": [
+        "Insomniac",
+        "The Midway SF"
+      ],
       "regionId": "US-CA",
-      "source": "https://www.axs.com/artists/1110880/matroda-tickets",
-      "sourceGranularity": "artist_calendar",
-      "sourceProvider": "AXS",
+      "source": "https://www.insomniac.com/events/matroda-2027-01-16-san-francisco-ca/",
+      "sourceEvidenceNote": "Insomniac página de evento anuncia 21:00–02:00; Tixr identifica ambos promotores, artistas y precio desde 44,99 USD en venta estadounidense autorizada. No garantía de tarifa ni disponibilidad.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Insomniac",
       "status": "listed",
-      "ticket": null,
-      "time": null,
+      "ticket": "https://www.tixr.com/groups/midwaysf/events/matroda-215113",
+      "time": "21:00",
+      "timeZone": "America/Los_Angeles",
       "title": "Matroda",
       "venueId": "us-san-francisco-the-midway"
     },
@@ -51743,6 +52028,12 @@
       "venueId": "us-las-vegas-liv-nightclub-las-vegas"
     },
     {
+      "additionalSources": [
+        "https://ra.co/dj/matroda",
+        "https://www.crssd.com/event/crssd-festival-spring-2027/",
+        "https://www.kpbs.org/events/ongoing/crssd-festival-spring-27"
+      ],
+      "artistCreditEvidence": "Nominal credits in official listing, no identity or performance inferred.",
       "artistIds": [
         "artist-matroda",
         "artist-indira-paganotto"
@@ -51761,15 +52052,24 @@
         "Eric Prydz",
         "Josh Baker",
         "DJ Tennis",
-        "Indira Paganotto"
+        "Indira Paganotto",
+        "Boris Brejcha",
+        "DJ Hell",
+        "Joseph Capriati",
+        "Maceo Plex",
+        "Sven Väth",
+        "Noga Erez",
+        "Digitalism",
+        "Disco Lines"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "San Diego",
       "country": "US",
       "currency": "USD",
       "date": "2027-03-13",
-      "endDate": null,
+      "endDate": "2027-03-14",
+      "endTime": "22:00",
       "genre": "",
       "historyStatus": "announced",
       "hype": 65,
@@ -51833,19 +52133,35 @@
       ],
       "id": "aaa-artist-us-san-diego-waterfront-park-2027-03-13-crssd-festival-spring-27",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-03-14",
+        "endTime": "22:00",
+        "limitation": "not actual end; published schedule only; festival may close between days",
+        "method": "published advertised event window",
+        "observedAt": "2026-12-31T00:46:04.714044+00:00",
+        "source": "https://events.leapevents.com/event/fngrs-crssd-presents-crssd-festival-spring-27",
+        "startDate": "2027-03-13",
+        "startTime": "12:00",
+        "timezoneBasis": "verified city"
+      },
       "kind": "Festival",
       "music": {
         "ids": [],
         "status": "pending"
       },
-      "price": null,
+      "price": 269,
+      "priceBasis": "2-Day GA Tier 1 USD 269, Tier 2 USD 279 con cargos de servicio publicados; no orden, disponibilidad ni precio final verificados.",
+      "priceMax": 279,
+      "promoter": "FNGRS CRSSD",
       "regionId": "US-CA",
-      "source": "https://ra.co/dj/matroda",
-      "sourceGranularity": "artist_calendar",
-      "sourceProvider": "Resident Advisor",
+      "source": "https://events.leapevents.com/event/fngrs-crssd-presents-crssd-festival-spring-27",
+      "sourceEvidenceNote": "FNGRS CRSSD se identifica como promotor en su venta oficial Leap/ShowClix y en agenda KPBS. Rango publicado para dos días, no entrada diaria. Ventana de festival, no actividad ininterrumpida, ni disponibilidad confirmada.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Leap Events / ShowClix",
       "status": "listed",
-      "ticket": null,
-      "time": null,
+      "ticket": "https://events.leapevents.com/event/fngrs-crssd-presents-crssd-festival-spring-27",
+      "time": "12:00",
+      "timeZone": "America/Los_Angeles",
       "title": "CRSSD Festival Spring '27",
       "venueId": "us-san-diego-waterfront-park"
     },
@@ -52536,15 +52852,47 @@
       "venueId": "ca-toronto-cabana-pool-bar"
     },
     {
+      "additionalSources": [
+        "https://grayarea.co/events/matroda-day-into-night-aug-14-2026/lineup",
+        "https://ra.co/events/2396115"
+      ],
+      "artistEvidence": {
+        "additionalSources": [
+          "https://ra.co/events/2396115"
+        ],
+        "artistIds": [
+          "artist-richy-ahmed",
+          "artist-yaya"
+        ],
+        "basis": "Cartel anunciado por el organizador para 14/08; no confirmación de actuaciones ni celebración. Horas distintas en encabezado RA y texto; no se añade horario.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "Nacho Scoppa",
+          "LUMI",
+          "AAT",
+          "Mellizos",
+          "Richy Ahmed",
+          "Yaya"
+        ],
+        "publishedAt": null,
+        "source": "https://grayarea.co/events/matroda-day-into-night-aug-14-2026/lineup"
+      },
       "artistIds": [
-        "artist-matroda"
+        "artist-matroda",
+        "artist-richy-ahmed",
+        "artist-yaya"
       ],
       "artists": [
         "Matroda",
         "Richy Ahmed",
         "Ammo Avenue",
         "Yaya",
-        "Mary Jane (US)"
+        "Mary Jane (US)",
+        "Nacho Scoppa",
+        "LUMI",
+        "AAT",
+        "Mellizos"
       ],
       "artistsCoverage": "partial_listing_extract",
       "checkedAt": "2026-11-27",
@@ -52736,20 +53084,65 @@
       "venueId": "us-austin-the-concourse-project"
     },
     {
+      "additionalSources": [
+        "https://de.linkedin.com/posts/neumannmueller_teamyellow-fairgroundfestival-veranstaltungstechnik-activity-7536791893310054400-3tOv",
+        "https://fairground-festival.de/alfred-heinrichs/",
+        "https://www.visit-hannover.com/en/Event-Highlights%2C-Kultur-Freizeit/Top-Events-und-Veranstaltungen/Veranstaltungen-in-Hannover-am-Wochenende-entdecken/Fairground-Festival-2026"
+      ],
+      "artistEvidence": {
+        "additionalSources": [
+          "https://fairground-festival.de/alfred-heinrichs/",
+          "https://www.visit-hannover.com/en/Event-Highlights%2C-Kultur-Freizeit/Top-Events-und-Veranstaltungen/Veranstaltungen-in-Hannover-am-Wochenende-entdecken/Fairground-Festival-2026"
+        ],
+        "artistIds": [],
+        "basis": "Proveedor técnico menciona explícitamente tres artistas participantes; Indira consta como anunciada, no confirmada por este informe.",
+        "checkedAt": "2026-12-31",
+        "claims": [
+          {
+            "basis": "Actuación retrospectiva confirmada por el organizador.",
+            "checkedAt": "2026-12-31",
+            "name": "Alfred Heinrichs",
+            "publishedAt": null,
+            "source": "https://fairground-festival.de/alfred-heinrichs/"
+          }
+        ],
+        "coverage": "partial",
+        "names": [
+          "Armin van Buuren",
+          "Boris Brejcha",
+          "Deborah De Luca"
+        ],
+        "publishedAt": null,
+        "source": "https://de.linkedin.com/posts/neumannmueller_teamyellow-fairgroundfestival-veranstaltungstechnik-activity-7536791893310054400-3tOv"
+      },
       "artistIds": [
         "artist-indira-paganotto"
       ],
       "artists": [
-        "Indira Paganotto"
+        "Indira Paganotto",
+        "Armin van Buuren",
+        "Boris Brejcha",
+        "Deborah De Luca",
+        "Alfred Heinrichs"
       ],
       "artistsCoverage": "partial_listing_extract",
       "checkedAt": "2026-11-27",
       "city": "Hanover",
       "country": "DE",
       "date": "2026-11-28",
-      "endDate": null,
+      "endDate": "2026-11-29",
+      "endTime": "06:00",
       "genre": "",
-      "historyStatus": "announced",
+      "history": {
+        "checkedAt": "2026-12-31",
+        "note": "El festival confirma actuación de Alfred Heinrichs en Hannover 28/11/2026; proveedor técnico confirma celebración y cifra aproximada, fecha de publicación exacta no visible.",
+        "previousListingStatus": "announced",
+        "publishedAt": null,
+        "source": "https://fairground-festival.de/alfred-heinrichs/",
+        "sourceType": "organizador, perfil retrospectivo del artista",
+        "status": "held"
+      },
+      "historyStatus": "held",
       "hype": 58,
       "hypeCoverage": 45,
       "hypeDetails": {
@@ -52810,7 +53203,38 @@
         }
       ],
       "id": "aaa-artist-de-hanover-messegelande-hannover-2026-11-28-fairground-festival-2026",
-      "impact": null,
+      "impact": {
+        "components": {},
+        "coverage": 0,
+        "modelVersion": "1.0.0",
+        "note": "Datos parciales sin puntuación global ni comparabilidad.",
+        "observations": [
+          {
+            "checkedAt": "2026-12-31",
+            "metric": "attendance_reported",
+            "note": "El proveedor declara aproximadamente 20.000 visitantes; fecha del post mostrada de forma relativa. Sin cifras auditadas, capacidad operativa ni ratio.",
+            "publishedAt": null,
+            "qualifier": "approximate_total",
+            "scoringEligible": false,
+            "source": "https://de.linkedin.com/posts/neumannmueller_teamyellow-fairgroundfestival-veranstaltungstechnik-activity-7536791893310054400-3tOv",
+            "sourceType": "proveedor técnico del evento",
+            "value": 20000,
+            "window": "histórico"
+          }
+        ],
+        "score": null,
+        "state": "insufficient"
+      },
+      "impactScheduleEvidence": {
+        "endDate": "2026-11-29",
+        "endTime": "06:00",
+        "limitation": "Horario programado publicado por oficina de turismo; no acredita final real.",
+        "observedAt": "2026-12-31",
+        "source": "https://www.visit-hannover.com/en/Event-Highlights%2C-Kultur-Freizeit/Top-Events-und-Veranstaltungen/Veranstaltungen-in-Hannover-am-Wochenende-entdecken/Fairground-Festival-2026",
+        "startDate": "2026-11-28",
+        "startTime": "18:00",
+        "timeZone": "Europe/Berlin"
+      },
       "kind": "Festival",
       "music": {
         "ids": [],
@@ -52823,7 +53247,8 @@
       "sourceProvider": "TechnoBeatsCloud",
       "status": "listed",
       "ticket": null,
-      "time": null,
+      "time": "18:00",
+      "timeZone": "Europe/Berlin",
       "title": "FAIRGROUND Festival 2026",
       "venueId": "de-hanover-messegelande-hannover"
     },
@@ -53228,19 +53653,36 @@
       "venueId": "au-sydney-sydney-showground"
     },
     {
+      "additionalSources": [
+        "https://www.ticketmaster.com/indira-paganotto-tickets/artist/3134510",
+        "https://ultramusicfestival.com/festival-info",
+        "https://ultramusicfestival.com/tickets",
+        "https://ultramusicfestival.com/"
+      ],
+      "artistCreditEvidence": "Nominal credits in official listing, no identity or performance inferred.",
       "artistIds": [
         "artist-indira-paganotto"
       ],
       "artists": [
-        "Indira Paganotto"
+        "Indira Paganotto",
+        "Adam Beyer",
+        "Armin van Buuren",
+        "Calvin Harris",
+        "Dom Dolla",
+        "Martin Garrix",
+        "Mau P",
+        "Michael Bibi",
+        "I Hate Models"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "Miami",
       "country": "US",
+      "currency": "USD",
       "date": "2027-03-26",
       "endDate": "2027-03-28",
-      "genre": "",
+      "endTime": "22:00",
+      "genre": "Electronic",
       "historyStatus": "announced",
       "hype": 58,
       "hypeCoverage": 45,
@@ -53303,19 +53745,34 @@
       ],
       "id": "aaa-artist-us-miami-bayfront-park-2027-03-26-ultra-music-festival",
       "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-03-28",
+        "endTime": "22:00",
+        "limitation": "not actual end; published schedule only; festival may close between days",
+        "method": "published advertised event window",
+        "observedAt": "2026-12-31T00:46:04.714044+00:00",
+        "source": "https://ultramusicfestival.com/festival-info",
+        "startDate": "2027-03-26",
+        "startTime": "16:00",
+        "timezoneBasis": "verified city"
+      },
       "kind": "Festival",
       "music": {
         "ids": [],
         "status": "pending"
       },
-      "price": null,
+      "price": 539.07,
+      "priceBasis": "GA tres días, Tier 4: USD 539,07 publicado por Ultra. Impuestos y envío añadidos en checkout; disponibilidad y total no comprobados.",
+      "promoter": "Ultra Worldwide",
       "regionId": "US-FL",
-      "source": "https://www.ticketmaster.com/indira-paganotto-tickets/artist/3134510",
-      "sourceGranularity": "artist_calendar",
-      "sourceProvider": "Ticketmaster",
+      "source": "https://ultramusicfestival.com/lineup",
+      "sourceEvidenceNote": "Cartel fase 2 oficial y página de festival coinciden en 26–28 marzo 2027. La web se presenta como Ultra Worldwide y lista ULTRA Miami como evento propio; marca organizadora, no entidad jurídica certificada. Horarios de apertura por jornada en fuente propia. Precio GA 3-Day Tier 4 en USD; impuestos y envío extra.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Ultra Music Festival",
       "status": "listed",
-      "ticket": null,
-      "time": null,
+      "ticket": "https://ultramusicfestival.com/tickets",
+      "time": "16:00",
+      "timeZone": "America/New_York",
       "title": "Ultra Music Festival",
       "venueId": "us-miami-bayfront-park"
     },
@@ -53504,11 +53961,34 @@
       "venueId": "nl-hilvarenbeek-beekse-bergen"
     },
     {
+      "additionalSources": [
+        "https://www.mehaceruido.com/2026/11/el-inicio-de-time-warp-en-mexico-expo-santa-fe/",
+        "https://www.time-warp.de/mexico/mxcity/2026/"
+      ],
+      "artistEvidence": {
+        "additionalSources": [
+          "https://www.time-warp.de/mexico/mxcity/2026/"
+        ],
+        "artistIds": [],
+        "basis": "Actuaciones del sábado confirmadas en crónica; Indira ya figuraba como anunciada, no se atribuye actuación mediante este documento.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "Reinier Zonneveld",
+          "DJ Tennis",
+          "Seth Troxler"
+        ],
+        "publishedAt": "2026-11-24",
+        "source": "https://www.mehaceruido.com/2026/11/el-inicio-de-time-warp-en-mexico-expo-santa-fe/"
+      },
       "artistIds": [
         "artist-indira-paganotto"
       ],
       "artists": [
-        "Indira Paganotto"
+        "Indira Paganotto",
+        "Reinier Zonneveld",
+        "DJ Tennis",
+        "Seth Troxler"
       ],
       "artistsCoverage": "partial_listing_extract",
       "checkedAt": "2026-11-27",
@@ -53517,7 +53997,16 @@
       "date": "2026-11-21",
       "endDate": null,
       "genre": "",
-      "historyStatus": "past_listing_not_confirmed_held",
+      "history": {
+        "checkedAt": "2026-12-31",
+        "note": "Crónica identifica segunda jornada del sábado y actuaciones en ambos escenarios; sitio oficial confirma primera edición realizada 20–21/11. Registro conservado como jornada sábado.",
+        "previousListingStatus": "past_listing_not_confirmed_held",
+        "publishedAt": "2026-11-24",
+        "source": "https://www.mehaceruido.com/2026/11/el-inicio-de-time-warp-en-mexico-expo-santa-fe/",
+        "sourceType": "crónica presencial con imágenes facilitadas por OCESA",
+        "status": "held"
+      },
+      "historyStatus": "held",
       "hype": 58,
       "hypeCoverage": 45,
       "hypeDetails": {
@@ -54392,6 +54881,11 @@
       "venueId": "us-new-york-city-elsewhere"
     },
     {
+      "additionalSources": [
+        "https://selectormap.com/dj/san-pacho",
+        "https://www.ticketmaster.com/odd-mob-new-york-new-york-05-29-2027/event/00006436DE90D883?preferredOfferProvider=LN",
+        "https://www.livenation.com/event/k7vGF_dhr0uxd/odd-mob"
+      ],
       "artistIds": [
         "artist-san-pacho"
       ],
@@ -54401,7 +54895,7 @@
         "Coco Prosecco"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "New York City",
       "country": "US",
       "currency": "USD",
@@ -54479,13 +54973,17 @@
         "primary": "tech-house",
         "status": "artist_inference"
       },
-      "price": null,
+      "price": 71,
+      "priceBasis": "Rango mínimo/máximo 71–76 USD publicado por Ticketmaster para la fecha reprogramada; disponibilidad, tipo de entrada, comisiones y total no comprobados.",
+      "priceMax": 76,
+      "promoter": "EMW Presents",
       "regionId": "US-NY",
-      "source": "https://selectormap.com/dj/san-pacho",
-      "sourceGranularity": "artist_calendar",
-      "sourceProvider": "DJ Selector",
+      "source": "https://www.emwpresents.com/events/odd-mob",
+      "sourceEvidenceNote": "EMW Presents anuncia el evento en su programa y enlaza Ticketmaster. Ticketmaster indica reprogramación de 03/07/2026 y rango explícito USD 71–76. Live Nation coincide en fecha y artistas. Ticketmaster/LN inicio 17:00 frente a EMW 17:30; horario se conserva sin resolver. Sin garantía de tarifa final, disponibilidad ni reventa.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "EMW Presents",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://www.ticketmaster.com/odd-mob-new-york-new-york-05-29-2027/event/00006436DE90D883?preferredOfferProvider=LN",
       "time": null,
       "title": "Odd Mob & San Pacho",
       "venueId": "us-new-york-city-capital-one-city-parks-foundation-summerstage"
@@ -57130,6 +57628,37 @@
         "artist-indira-paganotto"
       ],
       "id": "artcore-records",
+      "labelEvidence": {
+        "identity": [
+          {
+            "checkedAt": "2026-12-31",
+            "claim": "identity",
+            "datePrecision": "undated",
+            "labelId": "artcore-records",
+            "note": "Biografía oficial identifica ARTCORE como sello y marca de eventos.",
+            "publishedAt": null,
+            "publisher": "Indira Paganotto",
+            "source": "https://indirapaganotto.com/indira/about/",
+            "sourceKind": "direct_artist"
+          }
+        ],
+        "relationships": [
+          {
+            "artistId": "artist-indira-paganotto",
+            "checkedAt": "2026-12-31",
+            "claim": "relationship",
+            "datePrecision": "exact",
+            "labelId": "artcore-records",
+            "note": "Entrevista directa identifica fundación de ARTCORE.",
+            "publishedAt": "2025-10-09",
+            "publisher": "Hï Ibiza",
+            "role": "founder",
+            "source": "https://www.hiibiza.com/news/the-indira-paganotto-hi-ibiza-interview",
+            "sourceKind": "first_person_interview"
+          }
+        ],
+        "schemaVersion": 1
+      },
       "music": {
         "ids": [],
         "status": "pending"
@@ -57137,6 +57666,153 @@
       "name": "ARTCORE",
       "operatorArtistIds": [],
       "source": "https://indirapaganotto.com/artcore/"
+    },
+    {
+      "additionalSources": [
+        "https://hotcreations.com/newsitem/"
+      ],
+      "coverage": "partial",
+      "evidenceCheckedAt": "2026-12-31",
+      "founderArtistIds": [
+        "artist-lee-foss"
+      ],
+      "id": "repopulate-mars",
+      "labelEvidence": {
+        "identity": [
+          {
+            "checkedAt": "2026-12-31",
+            "claim": "identity",
+            "datePrecision": "undated",
+            "labelId": "repopulate-mars",
+            "note": "Biografía de agencia de Lee identifica Repopulate Mars como su sello.",
+            "publishedAt": null,
+            "publisher": "Liaison Artists",
+            "source": "https://www.liaisonartists.com/artists/lee-foss/",
+            "sourceKind": "authorized_representation"
+          }
+        ],
+        "relationships": [
+          {
+            "artistId": "artist-lee-foss",
+            "checkedAt": "2026-12-31",
+            "claim": "relationship",
+            "datePrecision": "undated",
+            "labelId": "repopulate-mars",
+            "note": "La biografía atribuye lanzamiento del sello a Lee.",
+            "publishedAt": null,
+            "publisher": "Liaison Artists",
+            "role": "founder",
+            "source": "https://www.liaisonartists.com/artists/lee-foss/",
+            "sourceKind": "authorized_representation"
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "music": {
+        "ids": [],
+        "status": "pending"
+      },
+      "name": "Repopulate Mars",
+      "operatorArtistIds": [],
+      "source": "https://www.liaisonartists.com/artists/lee-foss/"
+    },
+    {
+      "additionalSources": [
+        "https://ra.co/dj/richyahmed/biography"
+      ],
+      "coverage": "partial",
+      "evidenceCheckedAt": "2026-12-31",
+      "founderArtistIds": [
+        "artist-richy-ahmed"
+      ],
+      "id": "four-thirty-two",
+      "labelEvidence": {
+        "identity": [
+          {
+            "checkedAt": "2026-12-31",
+            "claim": "identity",
+            "datePrecision": "undated",
+            "labelId": "four-thirty-two",
+            "note": "Ficha del propio sello declara identidad de discográfica.",
+            "publishedAt": null,
+            "publisher": "Four Thirty Two",
+            "source": "https://fourthirtytwo.bandcamp.com/",
+            "sourceKind": "direct_label"
+          }
+        ],
+        "relationships": [
+          {
+            "artistId": "artist-richy-ahmed",
+            "checkedAt": "2026-12-31",
+            "claim": "relationship",
+            "datePrecision": "undated",
+            "labelId": "four-thirty-two",
+            "note": "Nota editorial del sello describe su lanzamiento por Richy Ahmed.",
+            "publishedAt": null,
+            "publisher": "Four Thirty Two",
+            "role": "founder",
+            "source": "https://fourthirtytwo.bandcamp.com/album/put-me-in-a-trance",
+            "sourceKind": "direct_label"
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "music": {
+        "ids": [],
+        "status": "pending"
+      },
+      "name": "Four Thirty Two",
+      "operatorArtistIds": [],
+      "source": "https://fourthirtytwo.bandcamp.com/"
+    },
+    {
+      "additionalSources": [
+        "https://yayatamango.bandcamp.com/"
+      ],
+      "coverage": "partial",
+      "evidenceCheckedAt": "2026-12-31",
+      "founderArtistIds": [
+        "artist-yaya"
+      ],
+      "id": "tamango-records",
+      "labelEvidence": {
+        "identity": [
+          {
+            "checkedAt": "2026-12-31",
+            "claim": "identity",
+            "datePrecision": "undated",
+            "labelId": "tamango-records",
+            "note": "Ficha propia del sello lo identifica como imprint de Yaya.",
+            "publishedAt": null,
+            "publisher": "Tamango Records",
+            "source": "https://tamangorecords.bandcamp.com/",
+            "sourceKind": "direct_label"
+          }
+        ],
+        "relationships": [
+          {
+            "artistId": "artist-yaya",
+            "checkedAt": "2026-12-31",
+            "claim": "relationship",
+            "datePrecision": "undated",
+            "labelId": "tamango-records",
+            "note": "Perfil oficial atribuye fundación de Tamango Records a Yaya.",
+            "publishedAt": null,
+            "publisher": "Amsterdam Dance Event",
+            "role": "founder",
+            "source": "https://www.amsterdam-dance-event.nl/en/artists-speakers/yaya/22239/",
+            "sourceKind": "direct_partner"
+          }
+        ],
+        "schemaVersion": 1
+      },
+      "music": {
+        "ids": [],
+        "status": "pending"
+      },
+      "name": "Tamango Records",
+      "operatorArtistIds": [],
+      "source": "https://tamangorecords.bandcamp.com/"
     }
   ],
   "lastResearchRun": {
@@ -61768,7 +62444,7 @@
         "https://ra.co/news/85795",
         "https://partyppl.be/en/locatie/hexagon-brussels"
       ],
-      "address": null,
+      "address": "Rue de la Banque 7, 1000 Brussels, Belgium",
       "addressConflict": {
         "newAddress": "Rue de la Banque 7",
         "newSource": "https://ra.co/events/2589582",
@@ -61778,6 +62454,11 @@
           "https://partyppl.be/en/locatie/hexagon-brussels"
         ],
         "resolution": "Unresolved; operational address withheld"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://ra.co/events/2589582"
       },
       "category": "club",
       "city": "Brussels",
@@ -62296,7 +62977,15 @@
     },
     {
       "activeStatus": "Anuncio localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.clubunion.co.uk/Union/Contact.html"
+      ],
+      "address": "66 Albert Embankment, London, United Kingdom",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.clubunion.co.uk/Union/Contact.html"
+      },
       "category": "recinto",
       "city": "London",
       "coordinates": null,
@@ -62406,7 +63095,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://mirablaubcn.cat/contacto_cast/"
+      ],
+      "address": "Plaça del Doctor Andreu s/n, 08035 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://mirablaubcn.cat/contacto_cast/"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,
@@ -62659,11 +63356,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.nighttales.co.uk/"
+      ],
+      "address": "14 Bohemia Place, London E8 1DU, United Kingdom",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "14 Bohemia PI, Mare St, London E8 1DU, UK"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.nighttales.co.uk/"
       },
       "category": "recinto",
       "city": "London",
@@ -62704,11 +63409,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://princeofpeckham.co.uk/contact/"
+      ],
+      "address": "1 Clayton Road, London SE15 5JA, United Kingdom",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "1 Clayton Rd, Peckham, London SE15 5JA, UK"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://princeofpeckham.co.uk/contact/"
       },
       "category": "recinto",
       "city": "London",
@@ -62746,7 +63459,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.atgtickets.com/venues/here-at-outernet/venue-info/"
+      ],
+      "address": "Charing Cross Road, London WC2H 8LH, United Kingdom",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.atgtickets.com/venues/here-at-outernet/venue-info/"
+      },
       "category": "recinto",
       "city": "London",
       "coordinates": null,
@@ -62781,11 +63502,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://sleepwalk.nyc/about-1"
+      ],
+      "address": "251 Bushwick Avenue, Brooklyn, NY 11206, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "251 Bushwick Avenue, Brooklyn, New York 11206, United States"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://sleepwalk.nyc/about-1"
       },
       "category": "recinto",
       "city": "New York City",
@@ -62802,11 +63531,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.silobrooklyn.com/location"
+      ],
+      "address": "90 Scott Avenue, Brooklyn, New York, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "90 Scott Ave, Brooklyn, NY 11237, USA"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.silobrooklyn.com/location"
       },
       "category": "recinto",
       "city": "New York City",
@@ -62847,11 +63584,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.nebulanewyork.com/"
+      ],
+      "address": "135 West 41st Street, New York, NY 10036, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "135 W 41st St, New York, NY 10036, USA"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.nebulanewyork.com/"
       },
       "category": "recinto",
       "city": "New York City",
@@ -62992,11 +63737,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://publicrecords.nyc/"
+      ],
+      "address": "233 Butler Street, Brooklyn, NY 11217, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "233 Butler St, Brooklyn, NY 11217, USA"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://publicrecords.nyc/"
       },
       "category": "recinto",
       "city": "New York City",
@@ -63927,11 +64680,20 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.urbanspree.com/de/contact.html",
+        "https://www.visitberlin.de/en/urban-spree-berlin"
+      ],
+      "address": "Revaler Straße 99, 10245 Berlin, Germany",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Revaler Str. 99, 10245 Berlin, Germany"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.urbanspree.com/de/contact.html"
       },
       "category": "recinto",
       "city": "Berlin",
@@ -64168,11 +64930,20 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://larkberlin.com/contact/",
+        "https://www.berlin.de/en/tickets/search/venues/hangar-49-lark-0325d476-c5ca-48e4-929d-d6b5e27d55ec/"
+      ],
+      "address": "Holzmarktstraße 15–18, 10179 Berlin, Germany",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "HolzmarktstraBe 15-18, 10179 Berlin, Germany"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://larkberlin.com/contact/"
       },
       "category": "recinto",
       "city": "Berlin",
@@ -64403,7 +65174,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://vulisboa.com/contacto"
+      ],
+      "address": "Avenida da Índia 52, 1300-299 Lisboa, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://vulisboa.com/contacto"
+      },
       "category": "recinto",
       "city": "Lisbon",
       "coordinates": null,
@@ -64528,7 +65307,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://rumu.club/contact"
+      ],
+      "address": "Rua da Nova Trindade 5G, 1200-443 Lisboa, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://rumu.club/contact"
+      },
       "category": "recinto",
       "city": "Lisbon",
       "coordinates": null,
@@ -64614,9 +65401,16 @@
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
       "additionalSources": [
-        "https://mapcarta.com/N2232562405"
+        "https://mapcarta.com/N2232562405",
+        "https://visitporto.travel/pt-PT/poi/5cd04b57f979e000010a3403",
+        "https://www.maushabitos.com/"
       ],
-      "address": null,
+      "address": "Rua Passos Manuel 178, 4º, 4000-382 Porto, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://visitporto.travel/pt-PT/poi/5cd04b57f979e000010a3403"
+      },
       "category": "recinto",
       "city": "Porto",
       "coordinates": {
@@ -64870,11 +65664,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://visitporto.travel/pt-PT/poi/5cd04b45f979e000018e5aa8"
+      ],
+      "address": "Rua de Gonçalo Cristóvão 288, 4000-266 Porto, Portugal",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Rua De Gongalo Crist6vao 284, 4000-265 Porto, Porto, Portugal"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://visitporto.travel/pt-PT/poi/5cd04b45f979e000018e5aa8"
       },
       "category": "recinto",
       "city": "Porto",
@@ -65471,7 +66273,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.toekomstmuziek.com/"
+      ],
+      "address": "Danzigerbocht 29, 1013 AM Amsterdam, Netherlands",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.toekomstmuziek.com/"
+      },
       "category": "recinto",
       "city": "Amsterdam",
       "coordinates": null,
@@ -65516,7 +66326,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.visit.brussels/en/visitors/venue-details.UMI.50000582"
+      ],
+      "address": "Rue du Marché aux Fromages 10, 1000 Brussels, Belgium",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.visit.brussels/en/visitors/venue-details.UMI.50000582"
+      },
       "category": "recinto",
       "city": "Brussels",
       "coordinates": null,
@@ -67111,7 +67929,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://believeatl.com/contact/"
+      ],
+      "address": "181 Ralph David Abernathy Boulevard SE, Atlanta, GA 30312, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://believeatl.com/contact/"
+      },
       "category": "recinto",
       "city": "Atlanta",
       "coordinates": null,
@@ -67127,7 +67953,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://midnighteast.zaiko.io/en/e/1229-year-end-party-2026"
+      ],
+      "address": "2-14-8 Dogenzaka, Shibuya-ku, Tokyo 150-0043, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://midnighteast.zaiko.io/en/e/1229-year-end-party-2026"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -67143,7 +67977,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://zerotokyo.jp/en/access/"
+      ],
+      "address": "B1–B4 Tokyu Kabukicho Tower, 1-29-1 Kabukicho, Shinjuku-ku, Tokyo 160-0021, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://zerotokyo.jp/en/access/"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -67204,9 +68046,15 @@
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
       "additionalSources": [
-        "https://topdj.net/venues/tokyo-vent"
+        "https://topdj.net/venues/tokyo-vent",
+        "https://ra.co/events/2597653"
       ],
-      "address": null,
+      "address": "Festae Omotesando Building B1F, 3-18-19 Minami Aoyama, Minato-ku, Tokyo 107-0062, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://ra.co/events/2597653"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": {
@@ -67228,7 +68076,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.unit-tokyo.com/access/"
+      ],
+      "address": "The House Building, 1-34-17 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.unit-tokyo.com/access/"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -67260,7 +68116,16 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://rlounge.jp/access.html",
+        "https://t.pia.jp/pia/venue/venue.do?venueCd=RCWT"
+      ],
+      "address": "6–7F Tousen Udagawa Building, 4-7 Udagawa-cho, Shibuya-ku, Tokyo 150-0042, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://rlounge.jp/access.html"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -67851,20 +68716,34 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://agenda.cultura.gencat.cat/ca/espai.html/1013582/heliogabal"
+      ],
+      "address": "Carrer de Ramón y Cajal 80, 08012 Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Carrer de Ramon y Cajal, 80, 08012 Barcelona, Spain"
       },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://agenda.cultura.gencat.cat/ca/espai.html/1013582/heliogabal"
+      },
       "category": "recinto",
       "city": "Barcelona",
-      "coordinates": null,
+      "coordinates": {
+        "checkedAt": "2026-12-31",
+        "lat": 41.403539,
+        "lon": 2.160304,
+        "precision": "destino explícito de enlace regional Com arribar-hi",
+        "source": "https://agenda.cultura.gencat.cat/ca/espai.html/1013582/heliogabal"
+      },
       "country": "ES",
       "id": "es-barcelona-heliogabal",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 41.403539,
+      "locationAccuracy": "aproximada · destino explícito de enlace regional Com arribar-hi",
+      "lon": 2.160304,
       "name": "Heliogàbal",
       "regionId": "ES-B",
       "source": "https://www.bcnradar.com/week",
@@ -67872,15 +68751,30 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://jamboreejazz.com/en/where-to-find-us/",
+        "https://agenda.cultura.gencat.cat/ca/espai.html/1013639/jamboree"
+      ],
+      "address": "Plaça Reial 17, 08002 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://jamboreejazz.com/en/where-to-find-us/"
+      },
       "category": "recinto",
       "city": "Barcelona",
-      "coordinates": null,
+      "coordinates": {
+        "checkedAt": "2026-12-31",
+        "lat": 41.3796814,
+        "lon": 2.1752178,
+        "precision": "destino explícito de enlace municipal/regional Com arribar-hi",
+        "source": "https://agenda.cultura.gencat.cat/ca/espai.html/1013639/jamboree"
+      },
       "country": "ES",
       "id": "es-barcelona-jamboree",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 41.3796814,
+      "locationAccuracy": "aproximada · destino explícito de enlace municipal/regional Com arribar-hi",
+      "lon": 2.1752178,
       "music": {
         "basis": "Estilos indicados por fuente local; no aplica a toda sesión.",
         "confidence": "medium",
@@ -67966,15 +68860,31 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.palaumusica.cat/en/getting-here_1180820",
+        "https://agenda.cultura.gencat.cat/ca/espai.html/1014671/palau-de-la-musica-catalana",
+        "https://whc.unesco.org/en/list/804/maps/"
+      ],
+      "address": "Carrer del Palau de la Música 4–6, 08003 Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.palaumusica.cat/en/getting-here_1180820"
+      },
       "category": "recinto",
       "city": "Barcelona",
-      "coordinates": null,
+      "coordinates": {
+        "checkedAt": "2026-12-31",
+        "lat": 41.38777777777778,
+        "lon": 2.175,
+        "precision": "bien 804bis-001 Palau de la Música Catalana; punto UNESCO, no entrada",
+        "source": "https://whc.unesco.org/en/list/804/maps/"
+      },
       "country": "ES",
       "id": "es-barcelona-palau-de-la-musica",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 41.38777777777778,
+      "locationAccuracy": "aproximada · bien 804bis-001 Palau de la Música Catalana; punto UNESCO, no entrada",
+      "lon": 2.175,
       "name": "Palau de la Música",
       "regionId": "ES-B",
       "source": "https://www.bcnradar.com/week",
@@ -67982,11 +68892,20 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.sala-apolo.com/en/contact",
+        "https://agenda.cultura.gencat.cat/ca/espai.html/1010180/sala-apolo"
+      ],
+      "address": "Carrer Nou de la Rambla 107, 08004 Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Carrer Nou de la Rambla, 113, 08004 Barcelona, Spain"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.sala-apolo.com/en/contact"
       },
       "category": "recinto",
       "city": "Barcelona",
@@ -68052,9 +68971,15 @@
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
       "additionalSources": [
-        "https://mapcarta.com/N14206898659"
+        "https://mapcarta.com/N14206898659",
+        "https://thejazzcafe.com/"
       ],
-      "address": null,
+      "address": "5 Parkway, London NW1 7PG, United Kingdom",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://thejazzcafe.com/"
+      },
       "category": "recinto",
       "city": "London",
       "coordinates": {
@@ -68146,13 +69071,19 @@
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
       "additionalSources": [
-        "https://mapcarta.com/W205296759"
+        "https://mapcarta.com/W205296759",
+        "https://villageunderground.co.uk/contact/"
       ],
-      "address": null,
+      "address": "54 Holywell Lane, London EC2A 3PQ, United Kingdom",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "54 Holywell Lane, London EC2A 3PQ, UK"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://villageunderground.co.uk/contact/"
       },
       "category": "recinto",
       "city": "London",
@@ -68175,11 +69106,19 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://earthackney.co.uk/wp-content/uploads/2025/09/EartH-EVENTS-BROCHURE-2025.pdf"
+      ],
+      "address": "11–17 Stoke Newington Road, London N16 8BH, United Kingdom",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "11 Stoke Newington Rd, London N16 8BH, UK"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://earthackney.co.uk/wp-content/uploads/2025/09/EartH-EVENTS-BROCHURE-2025.pdf"
       },
       "category": "recinto",
       "city": "London",
@@ -68370,11 +69309,19 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.somewherenowherenyc.com/about-us"
+      ],
+      "address": "112 West 25th Street, New York, NY 10001, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "112 W 25th St, New York, NY 10001, USA"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.somewherenowherenyc.com/about-us"
       },
       "category": "recinto",
       "city": "New York City",
@@ -68391,15 +69338,30 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://visitporto.travel/pt-PT/poi/5cd04b4ff979e00001f6f763",
+        "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74815"
+      ],
+      "address": "Mercado Ferreira Borges, 4050-252 Porto, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://visitporto.travel/pt-PT/poi/5cd04b4ff979e00001f6f763"
+      },
       "category": "recinto",
       "city": "Porto",
-      "coordinates": null,
+      "coordinates": {
+        "checkedAt": "2026-12-31",
+        "lat": 41.141946,
+        "lon": -8.614884,
+        "precision": "edificio histórico Mercado Ferreira Borges; no entrada de Hard Club",
+        "source": "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74815"
+      },
       "country": "PT",
       "id": "pt-porto-hard-club",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 41.141946,
+      "locationAccuracy": "aproximada · edificio histórico Mercado Ferreira Borges; no entrada de Hard Club",
+      "lon": -8.614884,
       "name": "Hard Club",
       "regionId": "PT-13",
       "source": "https://shotgun.live/en/cities/porto",
@@ -69325,7 +70287,15 @@
     },
     {
       "activeStatus": "Fuente pública localizada; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.liquidroom.net/access"
+      ],
+      "address": "3-16-6 Higashi, Shibuya-ku, Tokyo, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.liquidroom.net/access"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -69341,7 +70311,15 @@
     },
     {
       "activeStatus": "Fuente pública localizada; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://warp-shinjuku.jp/media/"
+      ],
+      "address": "1-21-1 B1, Kabukicho, Shinjuku-ku, Tokyo, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://warp-shinjuku.jp/media/"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -69357,7 +70335,15 @@
     },
     {
       "activeStatus": "Fuente pública localizada; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://entershibuya.com/access/"
+      ],
+      "address": "6F GEMS Jingumae Bldg, 6-19-17 Jingumae, Shibuya-ku, Tokyo 150-0001, Japan",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://entershibuya.com/access/"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -69490,7 +70476,16 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://www.fontainebleaulasvegas.com/uploads/2024/10/LIVHalloweenCostumeContestRules_10032024.pdf",
+        "https://www.fontainebleaulasvegas.com/nightlife/liv/"
+      ],
+      "address": "2777 South Las Vegas Boulevard, Las Vegas, NV 89109, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.fontainebleaulasvegas.com/uploads/2024/10/LIVHalloweenCostumeContestRules_10032024.pdf"
+      },
       "category": "Recinto musical",
       "city": "Las Vegas",
       "country": "US",
@@ -69504,7 +70499,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://themidwaysf.com/connect/contact/"
+      ],
+      "address": "900 Marin Street, San Francisco, CA 94124, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://themidwaysf.com/connect/contact/"
+      },
       "category": "Recinto musical",
       "city": "San Francisco",
       "country": "US",
@@ -69518,7 +70521,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://www.sdparks.org/Waterfront/"
+      ],
+      "address": "1600 Pacific Highway, San Diego, CA 92101, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.sdparks.org/Waterfront/"
+      },
       "category": "recinto",
       "city": "San Diego",
       "country": "US",
@@ -69532,7 +70543,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://www.missionballroom.com/directions/"
+      ],
+      "address": "4242 Wynkoop Street, Denver, CO 80216, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.missionballroom.com/directions/"
+      },
       "category": "Recinto musical",
       "city": "Denver",
       "country": "US",
@@ -69546,7 +70565,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://www.bignightlive.com/contact"
+      ],
+      "address": "110 Causeway Street, Boston, MA 02114, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.bignightlive.com/contact"
+      },
       "category": "Recinto musical",
       "city": "Boston",
       "country": "US",
@@ -69588,7 +70615,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://districtatlanta.com/"
+      ],
+      "address": "269 Armour Drive NE, Atlanta, Georgia, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://districtatlanta.com/"
+      },
       "category": "Recinto musical",
       "city": "Atlanta",
       "country": "US",
@@ -69602,7 +70637,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://cabanatoronto.com/getting-here/"
+      ],
+      "address": "11 Polson Street, Polson Pier, Toronto, Ontario, Canada",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://cabanatoronto.com/getting-here/"
+      },
       "category": "Recinto musical",
       "city": "Toronto",
       "country": "CA",
@@ -69616,7 +70659,16 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://itsinqueens.com/attractions/knockdown-center/",
+        "https://merch.knockdown.center/pages/privacy-policy"
+      ],
+      "address": "52-19 Flushing Avenue, Maspeth, NY 11378, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://itsinqueens.com/attractions/knockdown-center/"
+      },
       "category": "Recinto musical",
       "city": "New York City",
       "country": "US",
@@ -69630,7 +70682,15 @@
     },
     {
       "activeStatus": "Recinto documentado en cartel; actividad actual pendiente de revisión",
-      "address": null,
+      "additionalSources": [
+        "https://concourseproject.com/faqs/"
+      ],
+      "address": "8509 Burleson Road, Building 1, Austin, TX 78719, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://concourseproject.com/faqs/"
+      },
       "category": "Recinto musical",
       "city": "Austin",
       "country": "US",
@@ -69709,7 +70769,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.sydneyshowground.com.au/"
+      ],
+      "address": "1 Showground Road, Sydney Olympic Park, NSW 2127, Australia",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.sydneyshowground.com.au/"
+      },
       "category": "recinto",
       "city": "Sydney",
       "country": "AU",
@@ -69723,7 +70791,16 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Bayfront-Park",
+        "https://www.miami.gov/Transportation-Roadways/Trolley-Information/Trolley-Detours-Holidays/Ultra-Fest-2026"
+      ],
+      "address": "301 Biscayne Boulevard, Miami, Florida, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.miami.gov/Parks-Public-Places/Parks-Directory/Bayfront-Park"
+      },
       "category": "recinto",
       "city": "Miami",
       "country": "US",
@@ -69751,7 +70828,16 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.awakenings.com/en/how-to-travel-festival2027/406403/",
+        "https://www.beeksebergen.nl/impressum"
+      ],
+      "address": "Beekse Bergen 1, Hilvarenbeek, Netherlands",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.awakenings.com/en/how-to-travel-festival2027/406403/"
+      },
       "category": "recinto",
       "city": "Hilvarenbeek",
       "country": "NL",
@@ -69821,7 +70907,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.floydmiami.com/"
+      ],
+      "address": "34 NE 11th Street, Miami, FL 33132, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.floydmiami.com/"
+      },
       "category": "Recinto musical",
       "city": "Miami",
       "country": "US",
@@ -69835,7 +70929,16 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://cityparksfoundation.org/plan-summerstage-visit/",
+        "https://www.centralparknyc.org/locations/rumsey-playfield"
+      ],
+      "address": "Rumsey Playfield, E 71st Street and East Drive, Central Park, New York, NY 10021, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://cityparksfoundation.org/plan-summerstage-visit/"
+      },
       "category": "Recinto musical",
       "city": "New York City",
       "country": "US",
@@ -69863,7 +70966,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.radius-chicago.com/info"
+      ],
+      "address": "640 West Cermak Road, Chicago, Illinois, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.radius-chicago.com/info"
+      },
       "category": "Recinto musical",
       "city": "Chicago",
       "country": "US",
@@ -69877,7 +70988,15 @@
     },
     {
       "activeStatus": "Recinto documentado en anuncio",
-      "address": null,
+      "additionalSources": [
+        "https://www.anitadee.com/contact/map-directions/"
+      ],
+      "address": "200 N Breakwater Access, Chicago, IL 60601, USA",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto, fuente pública autorizada o autoridad turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.anitadee.com/contact/map-directions/"
+      },
       "category": "Recinto musical",
       "city": "Chicago",
       "country": "US",

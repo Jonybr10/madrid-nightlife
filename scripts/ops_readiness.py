@@ -160,8 +160,17 @@ def bridge_evidence(bridge,reports):
   if first!=end:return {"state":"concurrent_manifest_change","matching_unique_reports":None,"scope":"retry next existing slot; no lock/write"}
   return {"state":"verified" if relevant and not mismatch and all(index_checks.values()) else "mismatch","manifest_sha256":sha(first),"index_checks":index_checks,"matching_unique_reports":len(relevant)-len(set(mismatch)),"mismatch_references":sorted(set(mismatch)),"latest_bound_references":sorted(ref for ref in relevant if ref not in mismatch)[-3:],"scope":"only operational refs; inconsistency can be concurrent writer; no other private scope read"}
  except (OSError,ValueError,TypeError,KeyError):return {"state":"unverified","matching_unique_reports":None}
+def label_queue_summary(d):
+ need(isinstance(d,dict) and d.get("schemaVersion")==1 and d.get("mode")=="independent_label_review_queue","invalid independent label queue")
+ rows=d.get("rows");queue=d.get("queue");unresolved=d.get("unresolvedLabelLinks")
+ need(isinstance(rows,list) and isinstance(queue,list) and isinstance(unresolved,list),"label queue shape")
+ need(len({x["taskId"] for x in queue})==len(queue),"duplicate label task")
+ ready=sum(x.get("status")=="evidence_ready" for x in queue);pending=sum(x.get("status")=="pending" for x in queue)
+ partial=sum(x.get("state")=="partial_evidence_recorded" for x in rows)
+ need(ready+pending==len(queue) and len(rows)==d.get("knownLabels") and partial==d.get("partialEvidenceLabels") and pending==d.get("pendingKnownTasks") and ready==d.get("evidenceReadyTasks") and d.get("globalCoverage") is None and d.get("completeLabels") is None,"label queue count or unsupported completeness")
+ return {"known_labels":len(rows),"partial_labels":partial,"evidence_ready_tasks":ready,"pending_known_tasks":pending,"unresolved_label_links":len(unresolved),"global_coverage":None}
 def fixture_metrics():
- return {"events":0,"madrid":0,"world":0,"venues":0,"countries":0,"cities":0,"gaps":{},"reason_counts":{},"graph":{},"hype":{},"impact":{},"artist":{},"radar":{},"music":{},"source":{},"recovery":{}}
+ return {"events":0,"madrid":0,"world":0,"venues":0,"countries":0,"cities":0,"gaps":{},"reason_counts":{},"graph":{},"hype":{},"impact":{},"artist":{},"radar":{},"music":{},"label":None,"source":{},"recovery":{}}
 def load_metrics(root,expected_sha):
  d={};inputs={}
  for file in ARTIFACT_FILES:
@@ -176,7 +185,8 @@ def load_metrics(root,expected_sha):
  impact=d["catalog/impact-schedule.json"];ar=d["catalog/artist-research-queue.json"];rad=d["catalog/radar-queue.json"]
  music=d["catalog/music-intelligence.json"];mq=d["catalog/music-research-queue.json"]
  src=d["catalog/source-candidates.json"];rec=d["catalog/recovery-ledger.json"]
- return {"build":build,"inputs_sha256":inputs,"events":len(es),"madrid":len(m["events"]),"world":len(w["events"]),"venues":len(m["venues"])+len(w["venues"]),"countries":len(graph["byCountry"]),"cities":len(graph["byCity"]),"gaps":g["counts"],"reason_counts":dict(collections.Counter(x["reason"].split(":")[0] for x in g["gaps"])),"graph":graph["stats"],"hype":h["combined"],"impact":{"review_records":len(impact["queue"]),"unknown_events":len(impact["unknown"]),"excluded_events":len(impact["excluded"]),"review_states":dict(collections.Counter(x["status"] for x in impact["queue"])),"celebration_states":dict(collections.Counter(x["celebration"] for x in impact["queue"])),"measured_events":sum(isinstance(e.get("impact"),dict) and type(e["impact"].get("score")) in (int,float) and 0<=e["impact"]["score"]<=100 for e in es)},"artist":{"profiles":ar["totalArtists"],"reviewed":ar["reviewedArtists"],"active_workers":ar.get("activeWorkers"),"eta":ar.get("eta")},"radar":{"leads":len(rad["rows"]),"rejected":len(rad["rejected"])},"music":{"labels":len(music["labels"]),"tracks":len(music["tracks"]),"sets":len(music["sets"]),"source_records":len(music["sources"]),"evidence_records":len(music["evidence"]),"linked_profiles":mq["linkedProfiles"]},"source":{"madrid_registry":len(m["sourceRegistry"]),"world_registry":len(w["sources"]),"candidate_entries":len(src["entries"]),"new_source_requests":0},"recovery":{"published_ledger_issues":len(rec["issues"]),"published_states":dict(collections.Counter(x["state"] for x in rec["issues"]))}}
+ labels=g.get("labelResearch");label=label_queue_summary(labels) if isinstance(labels,dict) and labels.get("mode")=="independent_label_review_queue" else None
+ return {"build":build,"inputs_sha256":inputs,"events":len(es),"madrid":len(m["events"]),"world":len(w["events"]),"venues":len(m["venues"])+len(w["venues"]),"countries":len(graph["byCountry"]),"cities":len(graph["byCity"]),"gaps":g["counts"],"reason_counts":dict(collections.Counter(x["reason"].split(":")[0] for x in g["gaps"])),"graph":graph["stats"],"hype":h["combined"],"impact":{"review_records":len(impact["queue"]),"unknown_events":len(impact["unknown"]),"excluded_events":len(impact["excluded"]),"review_states":dict(collections.Counter(x["status"] for x in impact["queue"])),"celebration_states":dict(collections.Counter(x["celebration"] for x in impact["queue"])),"measured_events":sum(isinstance(e.get("impact"),dict) and type(e["impact"].get("score")) in (int,float) and 0<=e["impact"]["score"]<=100 for e in es)},"artist":{"profiles":ar["totalArtists"],"reviewed":ar["reviewedArtists"],"active_workers":ar.get("activeWorkers"),"eta":ar.get("eta")},"radar":{"leads":len(rad["rows"]),"rejected":len(rad["rejected"])},"label":label,"music":{"labels":len(music["labels"]),"tracks":len(music["tracks"]),"sets":len(music["sets"]),"source_records":len(music["sources"]),"evidence_records":len(music["evidence"]),"linked_profiles":mq["linkedProfiles"]},"source":{"madrid_registry":len(m["sourceRegistry"]),"world_registry":len(w["sources"]),"candidate_entries":len(src["entries"]),"new_source_requests":0},"recovery":{"published_ledger_issues":len(rec["issues"]),"published_states":dict(collections.Counter(x["state"] for x in rec["issues"]))}}
 def finance_summary(p,end):
  if p is None:return None
  raw=safe_bytes(p);d=strict_load(raw);stamp=timeparse(d["utc"])
@@ -198,7 +208,7 @@ def engine_matrix(m,r,ops,finance):
  row(6,"queue_executed" if passed("artist_queue") else "inventory_only",m["artist"]|{"credit_gaps":gaps.get("Global Artist Intelligence",0)},["artist_queue","artist_tests"],"Research/identity source truth and real operations not proved."),
  row(7,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0)},["gaps"],"Coordinate/address truth requires direct sources."),
  row(8,"inventory_only",{"event_promoter_unknown":reasons.get("promoter_unknown",0),"combined_promoter_label_gap_records":gaps.get("Promoter & Label Intelligence",0),"graph_promoter_keys":graph.get("promotersWithEvents")},["gaps"],"No newly verified organizer or independent operational promoter run."),
- row(9,"music_validator_executed" if passed("music_validate") else "inventory_only",{"label_profiles":m["music"].get("labels"),"label_artist_links":graph.get("labelArtistLinks"),"independent_label_queue":None},["music_validate","music_queue"],"Combined queue cannot be reclassified as independent label engine; source rights and label identities open."),
+ row(9,"independent_label_queue_executed" if passed("label_queue") else "music_validator_executed" if passed("music_validate") else "inventory_only",{"label_profiles":m["music"].get("labels"),"label_artist_links":graph.get("labelArtistLinks"),"published_label_queue":m.get("label"),"independent_label_queue":r.get("label_queue",{}).get("metrics") if passed("label_queue") else None},["label_queue","label_tests","music_validate","music_queue"],"Independent direct-role evidence queue executed locally; source content, label identities, global coverage and continuous operation remain open."),
  row(10,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"price_unknown":reasons.get("price_unknown",0),"events":m["events"]},["gaps"],"No live availability or price query in this check."),
  row(11,"editorial_calculation_executed" if passed("hype") else "inventory_only",m["hype"],["hype","hype_tests"],"Editorial scores are not measured demand."),
  row(12,"schedule_executed" if passed("impact") else "inventory_only",m["impact"],["impact","impact_tests"],"Scheduled review is not confirmed celebration or measured impact."),
@@ -257,6 +267,8 @@ def run_checks(source,artifact,out,expected_sha):
  ("gaps",[py,"-B",S/"audit_intelligence_gaps.py","--output",out/"gaps.json"],artifact,"gaps.json"),
  ("artist_queue",[node,S/"artist_research_queue.cjs",m,w,cat/"artist-research-progress.json",out/"artist-queue.json"],source,"artist-queue.json"),
  ("artist_tests",[node,S/"test-p2-artist-queue.cjs"],source,None),
+ ("label_queue",[py,"-B",S/"label_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"label-queue.json"],source,"label-queue.json"),
+ ("label_tests",[py,"-B",S/"test-label-research-queue.py"],source,None),
  ("music_validate",[node,S/"validate-music-intelligence.cjs"],artifact,None),
  ("music_queue",[node,S/"music_research_queue.cjs",m,w,cat/"music-intelligence.json",out/"music-queue.json"],source,"music-queue.json"),
  ("impact",[node,S/"impact_schedule.js",m,w,out/"impact.json"],source,"impact.json"),
@@ -294,6 +306,7 @@ def run_checks(source,artifact,out,expected_sha):
     elif name=="radar":one["metrics"]={"leads":len(d["rows"]),"rejected":len(d["rejected"])}
     elif name in ("artist_graph","artist_identity"):one["metrics"]=d["stats"]
     elif name=="music_queue":one["metrics"]={"profiles":d["totalProfiles"],"linked":d["linkedProfiles"]}
+    elif name=="label_queue":one["metrics"]=label_queue_summary(d)
    # Exact bounded local diagnostics: commands receive only the public catalog/source,
    # not the private ledger or financial receipt. Never include these in Pages output.
    for kind,data in (("stdout",p.stdout),("stderr",p.stderr)):

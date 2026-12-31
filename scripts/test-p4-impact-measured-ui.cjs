@@ -23,4 +23,6 @@ const report={metric:"sales_ratio_reported",value:5,denominator:9,scope:"event_t
 assert.equal(ctx.historicalDemandReports({...e,status:"aplazado",demandObservations:[report]}).length,1);
 for(const patch of [{denominator:0},{source:"https://localhost/"},{scoringEligible:true},{publishedAt:"2026-12-12"}])assert.equal(ctx.historicalDemandReports({...e,demandObservations:[{...report,...patch}]}).length,0);
 assert.match(ctx.impactObservationLabel({metric:"attendance_reported",value:60000,qualifier:"strict_lower_bound"}),/^Más de /);
-console.log("PASS 19 UI measurement/qualifier/announced-demand parity checks");
+assert.match(ctx.impactObservationLabel({metric:"attendance_reported",value:20000,qualifier:"approximate_total"}),/^Aprox\. /);
+assert.match(ctx.impactObservationLabel({metric:"platform_interest_count_observed",value:709}),/interesados publicados · no ventas/);
+console.log("PASS 21 UI measurement/qualifier/announced-demand parity checks");

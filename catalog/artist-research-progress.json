@@ -1,10 +1,10 @@
 {
   "status": "Inventario de perfiles recuperado; investigación parcial",
   "updatedAt": "2026-12-31",
-  "totalArtists": 127,
+  "totalArtists": 131,
   "reviewedArtists": 0,
   "activeWorkers": null,
-  "newRelations": 4,
+  "newRelations": 16,
   "eta": null,
   "note": "Perfiles canónicos del catálogo, no filas OCR. Tres perfiles anteriores parcialmente revisados; equivalencia Matroda acreditada. No se acredita revisión completa ni workers activos.",
   "rows": [
@@ -282,9 +282,14 @@
     {
       "id": "dubfire",
       "name": "Dubfire",
-      "status": "Pendiente",
-      "checkedAt": null,
-      "newRelations": 0
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "newRelations": 1,
+      "evidence": [
+        "https://dubfire.com/about/",
+        "https://dubfire.com/sci-tec/",
+        "https://electronicgroove.com/label-insight-sci-tec/"
+      ]
     },
     {
       "id": "dvaid",
@@ -422,9 +427,14 @@
     {
       "id": "hot-since-82",
       "name": "Hot Since 82",
-      "status": "Pendiente",
-      "checkedAt": null,
-      "newRelations": 0
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "newRelations": 1,
+      "evidence": [
+        "https://www.hotsince82.com/",
+        "https://music.apple.com/gb/curator/knee-deep-in-sound/1607172295",
+        "https://primeentertainmentventures.com/artist/hot-since-82/"
+      ]
     },
     {
       "id": "ian-ludvig",
@@ -492,9 +502,12 @@
     {
       "id": "joris-voorn",
       "name": "Joris Voorn",
-      "status": "Pendiente",
-      "checkedAt": null,
-      "newRelations": 0
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "newRelations": 3,
+      "evidence": [
+        "https://news.armadamusic.com/252205-armada-music-publishing-and-spectrum-music-launch-spectrum-music-publishing-joris-voorn-exclusively-signed-as-first-composer/"
+      ]
     },
     {
       "id": "juanjo-martin",
@@ -674,9 +687,14 @@
     {
       "id": "nicole-moudaber",
       "name": "Nicole Moudaber",
-      "status": "Pendiente",
-      "checkedAt": null,
-      "newRelations": 0
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "newRelations": 2,
+      "evidence": [
+        "https://nicolemoudaber.com/",
+        "https://www.amsterdam-dance-event.nl/en/artists-speakers/nicole-moudaber/16489/",
+        "https://hotcreations.com/artist/nicole-moudaber/"
+      ]
     },
     {
       "id": "nto",
@@ -910,6 +928,54 @@
       "checkedAt": "2026-12-31",
       "evidence": [
         "https://hotcreations.com/artist/jamie-jones/"
+      ]
+    },
+    {
+      "id": "matroda",
+      "name": "Matroda",
+      "newRelations": 1,
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "evidence": [
+        "https://matrodamusic.com/about/"
+      ]
+    },
+    {
+      "id": "artist-lee-foss",
+      "name": "Lee Foss",
+      "newRelations": 2,
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "evidence": [
+        "https://hotcreations.com/artist/lee-foss/",
+        "https://hotcreations.com/newsitem/",
+        "https://www.liaisonartists.com/artists/lee-foss/"
+      ]
+    },
+    {
+      "id": "artist-richy-ahmed",
+      "name": "Richy Ahmed",
+      "newRelations": 1,
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "evidence": [
+        "https://hotcreations.com/artist/richy-ahmed/",
+        "https://fourthirtytwo.bandcamp.com/",
+        "https://fourthirtytwo.bandcamp.com/album/put-me-in-a-trance",
+        "https://ra.co/dj/richyahmed/biography",
+        "https://xceed.me/es/artist/richy-ahmed"
+      ]
+    },
+    {
+      "id": "artist-yaya",
+      "name": "Yaya",
+      "newRelations": 1,
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "evidence": [
+        "https://yayatamango.bandcamp.com/",
+        "https://tamangorecords.bandcamp.com/",
+        "https://www.amsterdam-dance-event.nl/en/artists-speakers/yaya/22239/"
       ]
     }
   ],

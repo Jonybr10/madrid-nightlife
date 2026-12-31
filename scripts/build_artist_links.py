@@ -4,6 +4,7 @@ Identity is never inferred from spelling alone. Explicit IDs are catalog
 relationships; name-only credits remain unresolved until independently verified.
 """
 import argparse, collections, json, pathlib, unicodedata
+from label_research_queue import source_ok
 
 def normalize(value):
     return ''.join(c for c in unicodedata.normalize('NFKD', str(value or '')) if not unicodedata.combining(c)).lower().strip()
@@ -38,9 +39,15 @@ def build(root=pathlib.Path('.')):
             explicit=set(strings(e.get('artistIds')))
             # Only explicitly covered credits inherit the newer event-specific evidence.
             ae=e.get('artistEvidence') if isinstance(e.get('artistEvidence'),dict) else {}
-            evidence_source=ae.get('source') if isinstance(ae.get('source'),str) and ae['source'].startswith('https://') else None
+            evidence_source=ae.get('source') if source_ok(ae.get('source')) else None
             evidence_ids=set(strings(ae.get('artistIds')))
             evidence_names={normalize(n) for n in strings(ae.get('names'))}
+            per_name={}
+            for claim in ae.get('claims',[]) if isinstance(ae.get('claims'),list) else []:
+                if isinstance(claim,dict) and isinstance(claim.get('name'),str) and source_ok(claim.get('source')) and isinstance(claim.get('basis'),str) and claim['basis'].strip():
+                    key=normalize(claim['name'])
+                    if key in per_name and per_name[key]!=claim['source']:raise ValueError('conflicting artist evidence '+eid+' '+key)
+                    per_name[key]=claim['source']
             for aid in sorted(explicit):
                 if aid not in profiles:
                     unresolved.append({'eventId':eid,'artistId':aid,'reason':'profile_missing'})
@@ -55,7 +62,7 @@ def build(root=pathlib.Path('.')):
                 n=normalize(name)
                 by_name[n].append(eid)
                 if n in linked_names: continue
-                row={'eventId':eid,'artistId':None,'name':name,'status':'name_only','source':evidence_source if evidence_source and n in evidence_names else events[eid]['source']}
+                row={'eventId':eid,'artistId':None,'name':name,'status':'name_only','source':per_name.get(n) or (evidence_source if evidence_source and n in evidence_names else events[eid]['source'])}
                 credits.append(row);by_event[eid].append(row)
     # Reverse series references are explicit catalog links, not title guesses.
     series_edges=set()

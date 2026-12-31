@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only, offline regression of generated public Pages artifact.
 No browser, backend access, uploads, credentials, or deployment."""
-import argparse, collections, datetime, functools, hashlib, http.server, json, pathlib, re, threading
+import argparse, base64, collections, datetime, functools, hashlib, http.server, json, pathlib, re, threading
 import urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
@@ -31,6 +31,26 @@ def audit(root, expected_sha=None):
     checks={}
     def test(name, ok):checks[name]=bool(ok)
     test('revision',expected_sha is None or build['sha']==expected_sha)
+    index=(root/'index.html').read_text(encoding='utf-8')
+    marker='<script>window.AGENDA='
+    try:
+        start=index.index(marker)+len(marker); stop=index.index(';</script>',start)
+        embedded_exact=index.count(marker)==1 and index.count('window.AGENDA=')==1 and json.loads(index[start:stop])==m
+    except (ValueError,TypeError):embedded_exact=False
+    test('embedded_agenda_exact',embedded_exact)
+    # Independent byte-based hash verification, not the hash writer's output.
+    scripts=list(re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script\s*>',index,re.I))
+    inline=[];external_ok=True
+    for part in scripts:
+        attrs=part[1]
+        if re.search(r'\bsrc\s*=',attrs,re.I):
+            src=re.search(r'\bsrc\s*=\s*["\']([^"\']+)["\']',attrs,re.I)
+            if not src or re.match(r'^(?:[a-z][a-z0-9+.-]*:|//)',src[1],re.I):external_ok=False
+        else:inline.append("'sha256-"+base64.b64encode(hashlib.sha256(part[2].encode()).digest()).decode()+"'")
+    policy="script-src 'self' "+" ".join(inline)+"; script-src-attr 'none'; frame-src https://open.spotify.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'"
+    metas=re.findall(r'<meta\b[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*content="([^"]*)"[^>]*>',index,re.I)
+    test('index_inline_csp_exact',bool(inline) and external_ok and metas==[policy])
+
     test('dates_parse',all(datetime.date.fromisoformat(x['date']) for x in e))
     test('unique_global_event_ids',len(ids)==len(evset))
     test('unique_madrid_venues',len(vm)==len(m['venues']))

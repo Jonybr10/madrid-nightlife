@@ -81,6 +81,16 @@ class OpsReadinessTests(unittest.TestCase):
   self.assertNotEqual(rows[7]["name"],rows[8]["name"])
   self.assertEqual(rows[8]["metrics"]["independent_label_queue"],None)
   self.assertFalse(any(r["continuous_external_execution_certified"] for r in rows))
+ def test_independent_label_queue_reports_actual_execution_only(self):
+  evidence={"known_labels":15,"partial_labels":15,"evidence_ready_tasks":33,"pending_known_tasks":0,"unresolved_label_links":0,"global_coverage":None}
+  r={"label_queue":{"exit_code":0,"metrics":evidence},"label_tests":{"exit_code":0}}
+  row=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[8]
+  self.assertEqual(row["state"],"independent_label_queue_executed")
+  self.assertEqual(row["metrics"]["independent_label_queue"],evidence)
+  self.assertFalse(row["continuous_external_execution_certified"])
+  r["label_queue"]["exit_code"]=1
+  row=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[8]
+  self.assertIsNone(row["metrics"]["independent_label_queue"])
  def test_fresh_finance_unknown_not_zero(self):
   r=o.engine_matrix(o.fixture_metrics(),{},{"latest_pair_verified":False},None)
   self.assertIsNone(r[0]["metrics"]["providers_reviewed"])

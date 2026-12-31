@@ -25,4 +25,6 @@ test('open robots policy','local_artifact_robots_deny_indexing',lambda r:(r/'rob
 test('missing relative anchor','literal_relative_html_refs_exist',lambda r:(r/'index.html').write_text((r/'index.html').read_text()+'<a href="missing-synthetic-route.html">bad</a>'))
 test('unsafe ticket URL','literal_ticket_link_syntax',lambda r:mutate_json(r,'agenda.json',lambda d:d['events'][0].update(ticket='http://synthetic.invalid/')))
 test('out-of-range score','top_level_numeric_scores_in_bounds',lambda r:mutate_json(r,'agenda.json',lambda d:d['events'][0].update(hype=101)))
-print('10/10 independent negative-fixture assertions passed')
+test('stale embedded fallback','embedded_agenda_exact',lambda r:mutate_json(r,'agenda.json',lambda d:d.update(synthetic_parity_marker=True)))
+test('stale inline CSP hash','index_inline_csp_exact',lambda r:(r/'index.html').write_text((r/'index.html').read_text().replace(';</script>',' ;</script>',1)))
+print('12/12 independent negative-fixture assertions passed')

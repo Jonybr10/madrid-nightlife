@@ -15,6 +15,14 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(price_state({"price":-1,"tiers":[{"price":0}]}))
         self.assertEqual(price_state({"priceBasis":"pack price advertised, individual ticket unknown"}),"price_unknown")
         self.assertEqual(price_state({"tiers":[{"price":"20"}]}),"price_invalid")
+    def test_per_credit_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=pathlib.Path(tmp);(root/"catalog").mkdir()
+            e={"id":"e","venue":"v","date":"2026-03-01","artists":["A","B","C"],"source":"https://example.test/listing","artistEvidence":{"source":"https://example.test/recap","names":["A"],"claims":[{"name":"B","source":"https://example.test/official-b","basis":"Synthetic source"},{"name":"C","source":"https://localhost/","basis":"Rejected local URL"}]}}
+            (root/"agenda.json").write_text(json.dumps({"events":[e],"venues":[{"id":"v"}]}))
+            (root/"catalog/world-events.json").write_text(json.dumps({"events":[],"venues":[]}))
+            rows=build(root)["artistEvents"]
+            self.assertEqual({r["name"]:r["source"] for r in rows},{"A":"https://example.test/recap","B":"https://example.test/official-b","C":"https://example.test/listing"})
     def test_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=pathlib.Path(tmp)

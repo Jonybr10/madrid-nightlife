@@ -89,6 +89,10 @@ jobs:
           node scripts/test-p2-radar-music.cjs
           node scripts/test-p0-recovery.cjs
           python3 scripts/test_p1_catalog.py
+          python3 -B scripts/test-label-research-queue.py
+          python3 -B scripts/test-historical-duplicate-review.py
+          python3 -B scripts/test-embedded-agenda.py
+          python3 -B scripts/update_embedded_agenda.py --check
           python3 -B scripts/test-p2-catalog-delta.py
           python3 -B scripts/test_public_ingestion.py
           python3 -B scripts/test-seo-preview.py
@@ -138,6 +142,11 @@ jobs:
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
             node scripts/artist_identity.js agenda.json catalog/world-events.json catalog/artist-identity-crosswalk.json catalog/artist-research-progress.json _site/catalog/artist-links.json
             node scripts/recover_hype.js _site/catalog/world-events.json
+            # HYPE is generated on staged catalogs; keep the staged offline fallback and exact CSP in parity.
+            python3 -B scripts/update_embedded_agenda.py --root _site
+            node scripts/update-index-script-csp.cjs --root _site
+            python3 -B scripts/update_embedded_agenda.py --root _site --check
+            node scripts/update-index-script-csp.cjs --root _site --check
             python3 scripts/audit_intelligence_gaps.py --output _site/catalog/intelligence-gaps.json
             node scripts/impact_schedule.js _site/agenda.json _site/catalog/world-events.json _site/catalog/impact-schedule.json
             node scripts/artist_research_queue.cjs _site/agenda.json _site/catalog/world-events.json _site/catalog/artist-research-progress.json _site/catalog/artist-research-queue.json

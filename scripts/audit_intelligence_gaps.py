@@ -1,6 +1,8 @@
 """Read-only AAA gap inventory. No external requests or paid dependencies."""
 import json, pathlib, datetime, collections, hashlib, os, math
 from build_artist_links import build, strings
+from label_research_queue import build_label_queue
+from historical_duplicate_review import build_duplicate_queue
 from urllib.parse import urlsplit
 import re
 
@@ -77,34 +79,6 @@ def measured_score(event, as_of):
     if coverage<60 or not direct or impact.get("coverage")!=coverage or impact["score"]!=math.floor(total/coverage+0.5): return None
     return impact["score"]
 
-def label_evidence_report(datasets, as_of):
-    profiles={a.get("id") for d in datasets for a in d.get("artists",[]) if a.get("id") and not a.get("isCandidate")}
-    labels={}
-    links=set()
-    for d in datasets:
-        for a in d.get("artists",[]):
-            if a.get("id") in profiles:
-                links.update((a["id"],lid) for lid in strings(a.get("labelIds")))
-        for label in d.get("labels",[]):
-            lid=label.get("id")
-            if not isinstance(lid,str) or not lid: continue
-            if lid in labels and labels[lid]!=label: raise ValueError("conflicting label identity "+lid)
-            labels[lid]=label
-    rows=[]
-    for lid,label in sorted(labels.items()):
-        role_links=[]
-        for field,role in [("founderArtistIds","founder"),("operatorArtistIds","operator")]:
-            for aid in sorted(set(strings(label.get(field)))):
-                role_links.append({"artistId":aid,"role":role,"profilePresent":aid in profiles,"artistBacklink":(aid,lid) in links})
-        checked=label.get("evidenceCheckedAt")
-        structural=source_ok(label.get("source")) and valid_date(checked) and valid_date(as_of) and checked<=as_of
-        rows.append({"id":lid,"name":label.get("name"),"source":label.get("source"),"checkedAt":checked,
-            "state":"partial_evidence_recorded" if structural and role_links and all(x["profilePresent"] and x["artistBacklink"] for x in role_links) else "review_pending",
-            "relationships":role_links})
-    return {"mode":"independent_label_evidence_inventory","knownLabels":len(rows),"partialEvidenceLabels":sum(r["state"]=="partial_evidence_recorded" for r in rows),
-        "reviewPendingKnownLabels":sum(r["state"]=="review_pending" for r in rows),"unresolvedLabelLinks":[{"artistId":aid,"labelId":lid} for aid,lid in sorted(links) if lid not in labels],
-        "globalCoverage":None,"rows":rows}
-
 def audit(root=pathlib.Path('.')):
     graph=build(root)
     gaps=[]
@@ -154,9 +128,10 @@ def audit(root=pathlib.Path('.')):
     modules=['Data Integrity','Self-Healing & Gap Recovery','Worldwide Intelligence','City Intelligence','Global Artist Intelligence','Venue Intelligence','Promoter & Label Intelligence','HYPE Engine','IMPACT Engine','Ticket Intelligence','Historical Recovery','Cultural Radar','Source Intelligence','Operations & Deployment','Financial Control','Interlink Engine']
     states={'Data Integrity':'validation_passed','Self-Healing & Gap Recovery':'queue_generated_only','Interlink Engine':'graph_generated','Operations & Deployment':'build_in_progress','Financial Control':'billing_unverified'}
     status=[dict(process=n,state=states.get(n,'gaps_detected_only' if n in counts else 'research_unverified'),pendingGaps=counts.get(n,0),researchCompleted=None) for n in modules]
-    labels=label_evidence_report(datasets,datetime.date.today().isoformat())
-    status.append(dict(process="Label Intelligence",state="partial_evidence_inventory",pendingGaps=None,researchCompleted=None))
-    return dict(labelResearch=labels,schemaVersion=2,mode='read_only_prioritized_queue',generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),commit=os.environ.get('GITHUB_SHA'),checks=checks,modules=status,graph=graph['stats'],counts=counts,gaps=gaps)
+    labels=build_label_queue(datasets,datetime.date.today().isoformat())
+    duplicates=build_duplicate_queue(datasets,datetime.date.today().isoformat())
+    status.append(dict(process="Label Intelligence",state="independent_evidence_review_queue",pendingGaps=None,researchCompleted=None))
+    return dict(labelResearch=labels,duplicateResearch=duplicates,schemaVersion=2,mode='read_only_prioritized_queue',generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),commit=os.environ.get('GITHUB_SHA'),checks=checks,modules=status,graph=graph['stats'],counts=counts,gaps=gaps)
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()

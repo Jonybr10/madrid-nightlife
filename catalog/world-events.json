@@ -53699,6 +53699,9 @@
       "venueId": "de-hanover-messegelande-hannover"
     },
     {
+      "additionalSources": [
+        "https://coliseomedplus.com/awakenings/"
+      ],
       "artistEvidence": {
         "additionalSources": [
           "https://pulepapp.mincultura.gov.co/InformesPublicos/EventoFichap/281221"
@@ -53838,6 +53841,18 @@
         "checkedAt": "2026-12-31",
         "source": "https://coliseomedplus.com/awakenings/"
       },
+      "promoterRoleEvidence": [
+        {
+          "checkedAt": "2026-12-31",
+          "eventId": "aaa-artist-co-cota-coliseo-medplus-2026-12-04-awakenings-exo-colombia",
+          "note": "Atribución explícita por el recinto del rol de promotor colaborador de BAUM en esta edición; el productor registrado en PULEP es REBELS RECORDS S.A.S y no se confunden ambos roles.",
+          "promoterName": "BAUM",
+          "publisher": "Coliseo MedPlus",
+          "role": "promoter",
+          "source": "https://coliseomedplus.com/awakenings/",
+          "sourceKind": "explicit_event_listing"
+        }
+      ],
       "regionId": "CO-CUN",
       "source": "https://technobeatscloud.com/en/events/deejay/indira-paganotto",
       "sourceGranularity": "artist_calendar",

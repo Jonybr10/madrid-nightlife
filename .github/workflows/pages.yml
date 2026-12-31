@@ -68,6 +68,8 @@ jobs:
           node scripts/test-p4-map-a11y.cjs
           node scripts/test-p4-form-gates.cjs
           node scripts/test-p4-scoped-directory.cjs
+          node scripts/test-p4-artist-promoter-label.cjs
+          node scripts/test-p4-ticket-link-scope.cjs
           node scripts/test-p4-share-feedback.cjs
           node scripts/test-p4-impact-measured-ui.cjs
           python3 -B scripts/test-impact-measured-evidence.py
@@ -95,6 +97,7 @@ jobs:
           python3 -B scripts/test-ticket-readiness.py
           python3 -B scripts/test-worldwide-readiness.py
           python3 -B scripts/test-historical-readiness.py
+          python3 -B scripts/test-artist-credit-readiness.py
           python3 -B scripts/test-historical-duplicate-review.py
           python3 -B scripts/test-embedded-agenda.py
           python3 -B scripts/update_embedded_agenda.py --check

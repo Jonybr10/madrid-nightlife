@@ -167,6 +167,21 @@ def city_venue_summary(d):
  need(c["events"]==len(d["eventRows"]) and c["venues"]==len(d["venueRows"])==sum(a.values())==sum(v.values()) and c["exact_event_venue_links"]+c["unresolved_event_venue_links"]==c["events"],"inconsistent city venue counts")
  need(q.get("canonicalContribution")==0 and q.get("automaticMerges")==0 and q.get("state")=="quarantine_metadata_consistent" and q.get("checksPassed")==q.get("checksTotal"),"DICE quarantine not reconciled")
  return {"counts":c,"addressStates":a,"coordinateStates":v,"cityGroups":len(d["cityRows"]),"diceQuarantine":q,"verifiedCityCoverage":None,"verifiedVenueCoverage":None,"confirmedEntranceCoordinates":None}
+def artist_credit_summary(d,expected,inputs,gap_expected,as_of):
+ need(d.get("mode")=="offline_event_credit_evidence_classification" and d.get("asOf")==as_of and d.get("inputSha256")==inputs,"artist credit source/date binding mismatch")
+ q=d["summary"];rows=d["events"]
+ need(all(k in q and q[k] is None for k in ("sourceRightsVerified","performancesVerified","measuredArtistScore")),"unsupported artist rights/performance/score assertion")
+ need(len(rows)==len(expected)==q["totalEvents"] and {(r["scope"],r["eventId"]) for r in rows}==expected,"artist exact scoped event identity mismatch")
+ need(all(all(k in r and r[k] is None for k in ("sourceRightsVerified","performanceVerified","score")) and type(r["creditsUnknown"]) is bool for r in rows),"unsupported artist event measurement assertion")
+ for r in rows:
+  for field in ("listedNames","explicitProfileIds","coveredNames","evidenceArtistIds","uncoveredNames"):
+   v=r[field];need(isinstance(v,list) and all(isinstance(x,str) and x.strip()==x and x for x in v) and len(v)==len(set(v)),"invalid artist credit names/ids")
+  need(set(r["coveredNames"])<=set(r["listedNames"]) and set(r["evidenceArtistIds"])<=set(r["explicitProfileIds"]) and r["uncoveredNames"]==[x for x in r["listedNames"] if x not in r["coveredNames"]] and r["creditsUnknown"]==(not (r["listedNames"] or r["explicitProfileIds"])),"artist evidence scope mismatch")
+  need(r["classification"]=="linked_structural_claim" or not (r["coveredNames"] or r["evidenceArtistIds"]),"held artist evidence cannot become linked")
+ counts=collections.Counter(r["classification"] for r in rows)
+ need(q["classifications"]==dict(counts) and q["linkedStructuralClaims"]==counts["linked_structural_claim"] and q["explicitProfileLinks"]==sum(len(r["explicitProfileIds"]) for r in rows) and q["linkedEvidenceNames"]==sum(len(r["coveredNames"]) for r in rows) and q["linkedEvidenceIds"]==sum(len(r["evidenceArtistIds"]) for r in rows) and q["creditsUnknown"]==sum(r["creditsUnknown"] for r in rows),"artist aggregate mismatch")
+ need({(r["scope"],r["eventId"]) for r in rows if r["creditsUnknown"]}==gap_expected and len(gap_expected)==q["creditsUnknown"],"artist gap IDs differ from independently recomputed audit")
+ return q|{"inputSha256":inputs,"exactGapParity":True,"scope":"existing exact structured partial claims; nominal credits, rights holds and unknowns remain separate, no source content or performance verification"}
 def historical_readiness_summary(d,expected,inputs,gap_expected,as_of):
  need(d.get("mode")=="offline_existing_claims_only" and d.get("asOf")==as_of and d.get("inputSha256")==inputs,"historical report source/date binding mismatch")
  q=d["summary"];rows=d["events"]
@@ -246,6 +261,7 @@ def finance_summary(p,end):
 def engine_matrix(m,r,ops,finance):
  gaps=m["gaps"];reasons=m["reason_counts"];graph=m["graph"]
  passed=lambda n:r.get(n,{}).get("exit_code")==0
+ artist_pass=passed("artist_credit_readiness") and passed("artist_credit_tests") and r.get("artist_credit_readiness",{}).get("metrics",{}).get("exactGapParity") is True and r.get("artist_credit_readiness",{}).get("metrics",{}).get("linkedStructuralClaims",0)>0
  history_pass=passed("historical_readiness") and passed("historical_readiness_tests") and r.get("historical_readiness",{}).get("metrics",{}).get("exactGapParity") is True
  world_pass=passed("worldwide_readiness") and passed("worldwide_tests") and r.get("worldwide_readiness",{}).get("metrics",{}).get("counts",{}).get("worldEvents",0)>0
  ticket_pass=passed("ticket_readiness") and passed("ticket_tests") and r.get("ticket_readiness",{}).get("metrics",{}).get("counts",{}).get("eventsWithDatedSourceBoundAdvertisedTariffs",0)>0
@@ -258,7 +274,7 @@ def engine_matrix(m,r,ops,finance):
  row(3,"dry_run_executed" if passed("recovery") else "unverified",m["recovery"]|{"run_result":r.get("recovery",{}).get("metrics")},["recovery","recovery_tests"],"Publish/rollback/real private recovery separate; no automatic action."),
  row(4,"independent_worldwide_inventory_readiness_executed" if world_pass else "published_inventory_only",{"madrid":m["madrid"],"world":m["world"],"countries":m["countries"],"cities":m["cities"],"independent_worldwide_readiness":r.get("worldwide_readiness",{}).get("metrics") if world_pass else None},["worldwide_readiness","worldwide_tests","artifact"],"Rolling calendar horizon and exact stored inventory only; no external ingest, global coverage or actual availability verified."),
  row(5,"independent_city_readiness_executed" if passed("city_venue") and passed("city_venue_tests") else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"city_keys":m["cities"],"published_gap_records":gaps.get("City Intelligence",0),"independent_city_venue_readiness":r.get("city_venue",{}).get("metrics") if passed("city_venue") and passed("city_venue_tests") else None},["city_venue","city_venue_tests","gaps"],"Exact market key audit is not municipal identity, source coverage or independent external operation."),
- row(6,"queue_executed" if passed("artist_queue") else "inventory_only",m["artist"]|{"credit_gaps":gaps.get("Global Artist Intelligence",0)},["artist_queue","artist_tests"],"Research/identity source truth and real operations not proved."),
+ row(6,"independent_artist_credit_readiness_executed" if artist_pass else "queue_executed" if passed("artist_queue") else "inventory_only",m["artist"]|{"credit_gaps":gaps.get("Global Artist Intelligence",0),"independent_artist_credit_readiness":r.get("artist_credit_readiness",{}).get("metrics") if artist_pass else None},["artist_credit_readiness","artist_credit_tests","artist_queue","artist_tests","gaps"],"Existing exact structural partial credit claims only; source rights, factual performance, full identity/lineup and global coverage remain unverified."),
  row(7,"independent_venue_readiness_executed" if passed("city_venue") and passed("city_venue_tests") else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0),"independent_city_venue_readiness":r.get("city_venue",{}).get("metrics") if passed("city_venue") and passed("city_venue_tests") else None},["city_venue","city_venue_tests","gaps"],"Recorded source-bound coordinate pairs are not freshly verified entrances; coordinate/address truth remains bounded."),
  row(8,"independent_promoter_queue_executed" if passed("promoter_queue") and passed("promoter_tests") else "inventory_only",{"event_promoter_unknown":reasons.get("promoter_unknown",0),"combined_promoter_label_gap_records":gaps.get("Promoter & Label Intelligence",0),"graph_promoter_keys":graph.get("promotersWithEvents"),"independent_promoter_queue":r.get("promoter_queue",{}).get("metrics") if passed("promoter_queue") and passed("promoter_tests") else None},["promoter_queue","promoter_tests","gaps"],"Independent role-review queue executed locally; no newly verified organizer, source content or global coverage asserted."),
  row(9,"independent_label_queue_executed" if passed("label_queue") else "music_validator_executed" if passed("music_validate") else "inventory_only",{"label_profiles":m["music"].get("labels"),"label_artist_links":graph.get("labelArtistLinks"),"published_label_queue":m.get("label"),"independent_label_queue":r.get("label_queue",{}).get("metrics") if passed("label_queue") else None},["label_queue","label_tests","music_validate","music_queue"],"Independent direct-role evidence queue executed locally; source content, label identities, global coverage and continuous operation remain open."),
@@ -276,7 +292,7 @@ def verify_source_tree(source,base_git,expected_sha):
  # Only the three explicitly reviewed candidate scripts and their documentation
  # may differ; no arbitrary extra importable file accepted.
  need(source.resolve()!=base_git.resolve() and not (source/".git").exists(),"require isolated source archive")
- allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py","scripts/city_venue_readiness.py","scripts/test-city-venue-readiness.py","scripts/ticket_readiness.py","scripts/test-ticket-readiness.py","docs/ticket-evidence-readiness.md","scripts/worldwide_readiness.py","scripts/test-worldwide-readiness.py","docs/worldwide-inventory-readiness.md","scripts/historical_readiness.py","scripts/test-historical-readiness.py","docs/HISTORICAL-READINESS.md"}
+ allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py","scripts/city_venue_readiness.py","scripts/test-city-venue-readiness.py","scripts/ticket_readiness.py","scripts/test-ticket-readiness.py","docs/ticket-evidence-readiness.md","scripts/worldwide_readiness.py","scripts/test-worldwide-readiness.py","docs/worldwide-inventory-readiness.md","scripts/historical_readiness.py","scripts/test-historical-readiness.py","docs/HISTORICAL-READINESS.md","scripts/artist_credit_readiness.py","scripts/test-artist-credit-readiness.py","docs/ARTIST-CREDIT-READINESS.md"}
  env={"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(source),"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_OPTIONAL_LOCKS":"0"}
  def git(*args):
   p=subprocess.run(["git","-C",str(base_git),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20,check=False)
@@ -320,6 +336,8 @@ def run_checks(source,artifact,out,expected_sha):
  ("gaps",[py,"-B",S/"audit_intelligence_gaps.py","--output",out/"gaps.json"],artifact,"gaps.json"),
  ("artist_queue",[node,S/"artist_research_queue.cjs",m,w,cat/"artist-research-progress.json",out/"artist-queue.json"],source,"artist-queue.json"),
  ("artist_tests",[node,S/"test-p2-artist-queue.cjs"],source,None),
+ ("artist_credit_readiness",[py,"-B",S/"artist_credit_readiness.py","--root",artifact,"--as-of",history_day,"--output",out/"artist-credit-readiness.json"],source,"artist-credit-readiness.json"),
+ ("artist_credit_tests",[py,"-B",S/"test-artist-credit-readiness.py"],source,None),
  ("city_venue",[py,"-B",S/"city_venue_readiness.py","--madrid",m,"--world",w,"--dice-dir",cat/"dice","--raw-source-root",source,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"city-venue.json"],source,"city-venue.json"),
  ("city_venue_tests",[py,"-B",S/"test-city-venue-readiness.py"],source,None),
  ("worldwide_readiness",[py,"-B",S/"worldwide_readiness.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"worldwide-readiness.json"],source,"worldwide-readiness.json"),
@@ -365,6 +383,13 @@ def run_checks(source,artifact,out,expected_sha):
     elif name=="artifact":one["metrics"]={"checks_passed":sum(d["checks"].values()),"checks_total":len(d["checks"]),"http_files":len(d["http"]["files"])}
     elif name=="hype":one["metrics"]=d["combined"]
     elif name=="impact":one["metrics"]={"queue_entries":len(d["queue"]),"unknown_events":len(d["unknown"])}
+    elif name=="artist_credit_readiness":
+     need(runs.get("gaps",{}).get("exit_code")==0,"artist model requires recomputed audit")
+     inputs={"agenda.json":sha(safe_bytes(m)),"catalog/world-events.json":sha(safe_bytes(w))}
+     expected={(scope,e["id"]) for scope,p in (("madrid",m),("world",w)) for e in strict_load(safe_bytes(p))["events"]}
+     gaprows=[x for x in strict_load(safe_bytes(out/"gaps.json"))["gaps"] if x["process"]=="Global Artist Intelligence" and x["reason"]=="credits_unknown"]
+     gaps={(x["scope"],x["entityId"]) for x in gaprows};need(len(gaps)==len(gaprows),"duplicate recomputed artist gap")
+     one["metrics"]=artist_credit_summary(d,expected,inputs,gaps,history_day)
     elif name=="artist_queue":one["metrics"]={"profiles":d["totalArtists"],"reviewed":d["reviewedArtists"],"workers":d.get("activeWorkers"),"eta":d.get("eta")}
     elif name=="radar":one["metrics"]={"leads":len(d["rows"]),"rejected":len(d["rejected"])}
     elif name in ("artist_graph","artist_identity"):one["metrics"]=d["stats"]

@@ -151,6 +151,23 @@ class OpsReadinessTests(unittest.TestCase):
   with self.assertRaises(o.InvalidEvidence):o.historical_readiness_summary(x,ids,inputs,ids,day)
   x=copy.deepcopy(d);x["events"][0]["impactScore"]=20
   with self.assertRaises(o.InvalidEvidence):o.historical_readiness_summary(x,ids,inputs,ids,day)
+ def test_artist_credit_independent_requires_runtime_tests_parity_and_evidence(self):
+  e={"exactGapParity":True,"linkedStructuralClaims":1,"performancesVerified":None};r={"artist_credit_readiness":{"exit_code":0,"metrics":e},"artist_credit_tests":{"exit_code":0}}
+  q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[5];self.assertEqual(q["state"],"independent_artist_credit_readiness_executed");self.assertIs(q["metrics"]["independent_artist_credit_readiness"],e);self.assertFalse(q["continuous_external_execution_certified"])
+  r["artist_credit_tests"]["exit_code"]=1;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[5];self.assertEqual(q["state"],"inventory_only");self.assertIsNone(q["metrics"]["independent_artist_credit_readiness"])
+  r["artist_credit_tests"]["exit_code"]=0;e["linkedStructuralClaims"]=0;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[5];self.assertEqual(q["state"],"inventory_only")
+ def test_artist_credit_summary_exact_gap_ids_and_unsupported_claims(self):
+  from artist_credit_readiness import build
+  import copy
+  day="2026-12-31";ids={("madrid","e")};inputs={"agenda.json":"a"*64,"catalog/world-events.json":"b"*64};d=build({"madrid":{"events":[{"id":"e","artists":[],"artistIds":[]}],"artists":[]},"world":{"events":[],"artists":[]}},day);d["inputSha256"]=inputs;self.assertTrue(o.artist_credit_summary(d,ids,inputs,ids,day)["exactGapParity"])
+  with self.assertRaises(o.InvalidEvidence):o.artist_credit_summary(d,ids,inputs,{("world","wrong")},day)
+  with self.assertRaises(o.InvalidEvidence):o.artist_credit_summary(d,ids,{},ids,day)
+  x=copy.deepcopy(d);x["summary"]["performancesVerified"]=1
+  with self.assertRaises(o.InvalidEvidence):o.artist_credit_summary(x,ids,inputs,ids,day)
+  x=copy.deepcopy(d);x["events"][0]["evidenceArtistIds"]= ["invented"]
+  with self.assertRaises(o.InvalidEvidence):o.artist_credit_summary(x,ids,inputs,ids,day)
+  x=copy.deepcopy(d);x["events"][0]["score"]=50
+  with self.assertRaises(o.InvalidEvidence):o.artist_credit_summary(x,ids,inputs,ids,day)
  def test_fresh_finance_unknown_not_zero(self):
   r=o.engine_matrix(o.fixture_metrics(),{},{"latest_pair_verified":False},None)
   self.assertIsNone(r[0]["metrics"]["providers_reviewed"])

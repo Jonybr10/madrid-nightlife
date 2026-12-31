@@ -9,7 +9,13 @@
   const fields=(x,keys,valid)=>record(x)&&keys.every(k=>valid(x[k]));
   const optionalFields=(x,keys,valid)=>keys.every(k=>optional(x[k],valid));
   const profile=x=>record(x)&&text(x.id)&&text(x.name)&&optionalFields(x,["aliases","labelIds"],texts);
-  const event=x=>record(x)&&text(x.id)&&text(x.date)&&
+  const calendarDate=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+  const uniqueIds=rows=>new Set(rows.map(r=>r.id)).size===rows.length;
+  const venueLinks=x=>{const venues=new Set(x.venues.map(v=>v.id));return x.events.every(e=>{
+    const a=e.venue,b=e.venueId;
+    return optional(a,text)&&optional(b,text)&&(!a||!b||a===b)&&venues.has(b||a);
+  });};
+  const event=x=>record(x)&&text(x.id)&&calendarDate(x.date)&&optional(x.endDate,v=>calendarDate(v)&&v>=x.date)&&
     optionalFields(x,["artists","artistIds","promoters","additionalSources"],texts)&&
     optionalFields(x,["tiers","priceHistory"],objects)&&
     optional(x.impact,v=>record(v)&&optional(v.observations,objects));
@@ -19,7 +25,8 @@
     optionalFields(x,["promoters","radar","creators","labels","discoveryQueue","sourceRegistry","sources"],objects)&&
     optional(x.series,v=>list(v,s=>record(s)&&optionalFields(s,["eventIds","venueIds","promoters"],texts)))&&
     optional(x.territory,v=>record(v)&&optional(v.subdivisions,s=>list(s,r=>record(r)&&text(r.id)&&text(r.country)&&text(r.name)&&optional(r.cities,texts))))&&
-    optional(x.coverageQueue,v=>record(v)&&optionalFields(v,["rows","countryRows"],objects));
+    optional(x.coverageQueue,v=>record(v)&&optionalFields(v,["rows","countryRows"],objects))&&
+    uniqueIds(x.venues)&&uniqueIds(x.events)&&uniqueIds(x.artists)&&venueLinks(x);
   const rows=(x,min)=>record(x)&&list(x.rows,r=>Array.isArray(r)&&r.length>=min&&r.slice(0,3).every(Number.isInteger)&&text(r[3]));
   const index=x=>record(x)&&Object.values(x).every(texts);
   const linkIndex=x=>fields(x,["artists","events"],objects)&&index(x.byArtist)&&optional(x.byName,index);

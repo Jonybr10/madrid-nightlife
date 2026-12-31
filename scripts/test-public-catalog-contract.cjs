@@ -17,6 +17,15 @@ function fixture(){
  return{reader,override,stored,calls:()=>calls};
 }
 const cases=[
+ ['agenda.json','duplicate event identity',x=>{x.events[1].id=x.events[0].id}],
+ ['agenda.json','duplicate venue identity',x=>{x.venues.push(structuredClone(x.venues[0]))}],
+ ['agenda.json','duplicate artist identity',x=>{x.artists.push(structuredClone(x.artists[0]))}],
+ ['agenda.json','impossible event date',x=>{x.events[0].date='2026-02-30'}],
+ ['catalog/world-events.json','nonsense event date',x=>{x.events[0].date='not-a-date'}],
+ ['catalog/world-events.json','reversed date range',x=>{x.events[0].endDate='2000-01-01'}],
+ ['catalog/world-events.json','dangling venue link',x=>{x.events[0].venueId='synthetically-missing-venue'}],
+ ['agenda.json','missing venue link',x=>{delete x.events[0].venue}],
+ ['catalog/world-events.json','conflicting venue links',x=>{x.events[0].venue=x.venues.find(v=>v.id!==x.events[0].venueId).id}],
  ['agenda.json','null artist profile',x=>{x.artists[0]=null}],
  ['agenda.json','non-array optional promoters collection',x=>{x.promoters={}}],
  ['catalog/world-events.json','non-iterable credits',x=>{x.events[0].artists={}}],
@@ -42,7 +51,7 @@ test('all seven genuine #188 public files pass contract and do not rewrite nulls
 });
 test('mixed malformed graph, agenda and OCR inputs preserve functioning worldwide consumer through cache',async()=>{
  const f=fixture();for(const p of assets.slice(0,5))await f.reader.read(p);
- for(const [p, ,mutate] of [cases[0],cases[2],cases[7],cases[8],cases[9]]){const data=real(p);mutate(data);f.override.set(p,data)}
+ for(const [p, ,mutate] of cases.filter(([,label])=>['null artist profile','non-iterable credits','short OCR venue row','short OCR artist row','non-iterable name index'].includes(label))){const data=real(p);mutate(data);f.override.set(p,data)}
  const win={AAAPublicCatalog:f.reader},els=new Map(),element=()=>({textContent:'',innerHTML:'',after(){},append(){},setAttribute(){}});
  const get=id=>{if(!els.has(id))els.set(id,element());return els.get(id)};
  vm.runInNewContext(fs.readFileSync(path.join(dir,'worldwide.js'),'utf8'),{window:win,document:{getElementById:get,querySelector:get,createElement:element,head:element()},localStorage:{getItem:()=>null},location:new URL('https://synthetic.invalid/madrid-nightlife/?country=&artists=global'),URL,URLSearchParams,Intl,Date,console,navigator:{},encodeURIComponent});

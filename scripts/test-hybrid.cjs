@@ -8,7 +8,7 @@ const privateCreate=(url,options)=>transport.create(url,{storage:storageFixture(
 const base="https://jonybr10.github.io/madrid-nightlife/index.html?country=ES";
 const endpoint="https://eqmxqgctdfzrbvsqenuo.supabase.co";
 const path="agenda.json";
-const data={events:[{id:"fixture",date:"2026-12-19"}],venues:[{id:"v"}],artists:[]};
+const data={events:[{id:"fixture",date:"2026-12-19",venue:"v"}],venues:[{id:"v"}],artists:[]};
 const json=x=>new Response(JSON.stringify(x),{headers:{"Content-Type":"application/json"}});
 function fixture(){
   const records=new Map();let now=Date.parse("2026-12-19T12:00:00Z"),calls=0,mode="ok";

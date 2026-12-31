@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {buildImpact}=require("./impact_schedule.js");
+const {buildImpact,measuredScore}=require("./impact_schedule.js");
 const now="2026-12-11T12:00:00Z";
 const base={id:"e",endDate:"2026-12-10",endTime:"05:00",timeZone:"Europe/Madrid"};
 const build=e=>buildImpact({events:[{...base,...e}]},{events:[]},now);
@@ -10,10 +10,24 @@ assert.equal(build({}).queue[1].status,"scheduled");
 assert.equal(build({status:" CANCELLED "}).excluded.length,1);
 assert.equal(build({timeZone:"Invalid/Zone"}).unknown.length,1);
 assert.equal(build({impact:{score:101}}).queue[0].score,null);
-assert.equal(build({impact:{score:0}}).queue[0].score,0);
+assert.equal(build({impact:{score:0}}).queue[0].score,null);
 const review=(completedAt,evidence)=>({impact:{reviews:[{day:1,completedAt,evidence}]}});
 assert.equal(build(review("2026-12-10T12:00:00Z",["https://example.com"])).queue[0].status,"due");
 assert.equal(build(review("2026-12-12T12:00:00Z",["https://example.com"])).queue[0].status,"due");
 assert.equal(build(review("2026-12-11T10:00:00Z",["unverified"])).queue[0].status,"due");
-assert.equal(build(review("2026-12-11T10:00:00Z",["https://example.com"])).queue[0].status,"reviewed");
-console.log("11 IMPACT regression assertions passed");
+assert.equal(build(review("2026-12-11T10:00:00Z",["https://example.com"])).queue[0].status,"due");
+const h={status:"held",source:"https://example.com/recap",checkedAt:"2026-12-11"};
+const v={eventId:"e",kind:"post_event_report",source:"https://example.com/recap",publishedAt:"2026-12-11",checkedAt:"2026-12-11",note:"Synthetic fixture"};
+const checked=e=>build({history:h,...review("2026-12-11T10:00:00Z",[e])}).queue[0].status;
+assert.equal(checked(v),"reviewed");
+for(const bad of [{eventId:"other"},{kind:"listing"},{publishedAt:"2026-12-10"},{checkedAt:"2026-12-12"},{note:""},{source:"https://127.0.0.1/"}]) assert.equal(checked({...v,...bad}),"due");
+assert.equal(build(review("2026-12-11T10:00:00Z",[v])).queue[0].status,"due");
+const comp=(dimension,numerator,denominator)=>({score:Math.round(numerator*100/denominator),basis:"measured_ratio",observation:{...v,kind:"post_event_measurement",dimension,numerator,denominator,scope:"event_total",comparable:true}});
+const e={...base,history:h,impact:{score:80,coverage:65,components:{sales:comp("sales",80,100),attendance:comp("attendance",80,100),reception:comp("reception",8,10)}}};
+assert.equal(measuredScore(e,"2026-12-11"),80);
+assert.equal(measuredScore({...e,impact:{...e.impact,score:81}},"2026-12-11"),null);
+for(const bad of [{denominator:0},{numerator:101},{scope:"unknown"},{comparable:false},{publishedAt:"2026-12-12"}]){
+ const sales={...e.impact.components.sales,observation:{...e.impact.components.sales.observation,...bad}};
+ assert.equal(measuredScore({...e,impact:{...e.impact,components:{...e.impact.components,sales}}},"2026-12-11"),null);
+}
+console.log("26 IMPACT regression assertions passed");

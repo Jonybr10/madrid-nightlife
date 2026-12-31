@@ -1,7 +1,7 @@
 "use strict";
 // AAA recovery batch: deterministic, offline, no paid dependencies.
 // A missing gap is NOT automatically closed; only served-catalog evidence can close it.
-const {documentedHistory,sourceOK}=require("./impact_schedule.js");
+const {documentedHistory,sourceOK,measuredScore}=require("./impact_schedule.js");
 const inactive=new Set(["cancelled","postponed","cancelado","aplazado"]);
 const validNum=x=>typeof x==="number"&&Number.isFinite(x);
 const isInactive=e=>inactive.has(String(e.status||"").trim().toLowerCase());
@@ -61,9 +61,9 @@ function run(madrid,world,previous,compute,now){
      if(!creditNames(e.artists).length&&!creditNames(e.artistIds).length){c.missingCredits++;gap("Global Artist Intelligence",scope,eid,"credits_unknown","P1","Verified lineup required");}
      if(!e.music?.ids?.length&&!populated(e.genre))gap("City Intelligence",scope,eid,"music_unclassified","P1","Classification evidence needed");
      if(!populated(e.poster))gap("City Intelligence",scope,eid,"poster_unknown","P2","Public artwork link needed");
-     if(validScore(e.impact?.score))c.impactMeasured++;
+     if(measuredScore(e,date)!==null)c.impactMeasured++;
      if(!isInactive(e)&&(e.endDate||e.date)<date){
-       if(!validScore(e.impact?.score))gap("IMPACT Engine",scope,eid,"completion_and_evidence_review",(e.endDate||e.date)>=new Date(Date.parse(date+"T00:00:00Z")-7*86400000).toISOString().slice(0,10)?"P0":"P2","Date alone cannot prove completion; local end time and observations required");
+       if(measuredScore(e,date)===null)gap("IMPACT Engine",scope,eid,"completion_and_evidence_review",(e.endDate||e.date)>=new Date(Date.parse(date+"T00:00:00Z")-7*86400000).toISOString().slice(0,10)?"P0":"P2","Date alone cannot prove completion; local end time and observations required");
        if(!documentedHistory(e,date))gap("Historical Recovery",scope,eid,"history_unverified","P2","Historical evidence required");
      }
    }

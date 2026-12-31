@@ -1,0 +1,26 @@
+"use strict";
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+const {measuredScore}=require("./impact_schedule.js");
+const html=fs.readFileSync(require("node:path").join(__dirname,"..","index.html"),"utf8");
+const ctx=vm.createContext({URL,today:"2026-12-11",active:e=>!["cancelled","postponed","cancelado","aplazado"].includes(e.status),validNum:v=>typeof v==="number"&&Number.isFinite(v)});
+const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i);vm.runInContext(html.slice(i,j),ctx)};
+slice("function ticketPriceSource(","function ticketCurrency(");
+slice("function documentedHistory(","function historicWeekends(");
+slice("function impactMeasuredRatio(","function impactNote(");
+slice("function impactComponentDisplay(","function dots(");
+slice("function historicalDemandReports(","function impactDetails(");
+const day="2026-12-11",e={id:"e",date:"2026-12-10",history:{status:"held",source:"https://example.test/recap",checkedAt:day}};
+const comp=(dimension,numerator,denominator)=>({score:80,basis:"measured_ratio",observation:{eventId:"e",kind:"post_event_measurement",dimension,numerator,denominator,source:"https://example.test/recap",publishedAt:day,checkedAt:day,note:"Synthetic fixture",scope:"event_total",comparable:true}});
+e.impact={score:80,coverage:65,components:{sales:comp("sales",80,100),attendance:comp("attendance",80,100),reception:comp("reception",8,10)}};
+const cases=[e];
+for(const patch of [{denominator:0},{numerator:101},{scope:"unknown"},{comparable:false},{publishedAt:"2026-12-12"},{eventId:"other"},{source:"https://localhost/"}]){const x=structuredClone(e);Object.assign(x.impact.components.sales.observation,patch);cases.push(x)}
+cases.push({...e,impact:{score:80,coverage:65,components:{sales:{score:80,basis:"measured_ratio",source:"https://example.test/"}}}});
+for(const x of cases)assert.equal(ctx.impactScore(x).score,measuredScore(x,day));
+assert.equal(ctx.impactScore(e).score,80);assert.equal(ctx.impactScore({...e,status:"aplazado"}).score,measuredScore({...e,status:"aplazado"},day));
+assert.equal(ctx.impactComponentDisplay(e.impact.components.sales,e,"sales"),"80/100");
+assert.equal(ctx.impactComponentDisplay({score:80,basis:"measured_ratio",source:"https://example.test/"}),"N/D");
+const report={metric:"sales_ratio_reported",value:5,denominator:9,scope:"event_total",stage:"pre-evento",publishedAt:"2026-12-01",checkedAt:day,source:"https://example.test/report",scoringEligible:false};
+assert.equal(ctx.historicalDemandReports({...e,status:"aplazado",demandObservations:[report]}).length,1);
+for(const patch of [{denominator:0},{source:"https://localhost/"},{scoringEligible:true},{publishedAt:"2026-12-12"}])assert.equal(ctx.historicalDemandReports({...e,demandObservations:[{...report,...patch}]}).length,0);
+assert.match(ctx.impactObservationLabel({metric:"attendance_reported",value:60000,qualifier:"strict_lower_bound"}),/^Más de /);
+console.log("PASS 19 UI measurement/qualifier/announced-demand parity checks");

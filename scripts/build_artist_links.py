@@ -21,7 +21,7 @@ def build(root=pathlib.Path('.')):
     for key,d in datasets:
         for a in d.get('artists',[]):
             if a.get('id') and not a.get('isCandidate'):
-                profiles.setdefault(a['id'], {'id':a['id'],'name':a.get('name'),'source':a.get('source'),'identityStatus':a.get('identityStatus'),'aliases':strings(a.get('aliases'))})
+                profiles.setdefault(a['id'], {'id':a['id'],'name':a.get('name'),'source':a.get('source'),'identityStatus':a.get('identityStatus'),'aliases':strings(a.get('aliases')),'profileEvidence':a.get('profileEvidence'),'labelIds':strings(a.get('labelIds'))})
     for key,d in datasets:
         venues = {v['id']:v for v in d.get('venues',[])}
         for e in d.get('events',[]):
@@ -36,11 +36,16 @@ def build(root=pathlib.Path('.')):
                 by_promoter[normalize(promoter)].append(eid)
             if e.get('seriesId'): by_series[e['seriesId']].append(eid)
             explicit=set(strings(e.get('artistIds')))
+            # Only explicitly covered credits inherit the newer event-specific evidence.
+            ae=e.get('artistEvidence') if isinstance(e.get('artistEvidence'),dict) else {}
+            evidence_source=ae.get('source') if isinstance(ae.get('source'),str) and ae['source'].startswith('https://') else None
+            evidence_ids=set(strings(ae.get('artistIds')))
+            evidence_names={normalize(n) for n in strings(ae.get('names'))}
             for aid in sorted(explicit):
                 if aid not in profiles:
                     unresolved.append({'eventId':eid,'artistId':aid,'reason':'profile_missing'})
                     continue
-                row={'eventId':eid,'artistId':aid,'name':profiles[aid]['name'],'status':'catalog_id','source':events[eid]['source']}
+                row={'eventId':eid,'artistId':aid,'name':profiles[aid]['name'],'status':'catalog_id','source':evidence_source if evidence_source and aid in evidence_ids else events[eid]['source']}
                 credits.append(row);by_artist[aid].append(eid);by_event[eid].append(row)
                 for alias in [profiles[aid]['name'],*profiles[aid]['aliases']]:
                     if isinstance(alias,str) and normalize(alias): by_name[normalize(alias)].append(eid)
@@ -50,7 +55,7 @@ def build(root=pathlib.Path('.')):
                 n=normalize(name)
                 by_name[n].append(eid)
                 if n in linked_names: continue
-                row={'eventId':eid,'artistId':None,'name':name,'status':'name_only','source':events[eid]['source']}
+                row={'eventId':eid,'artistId':None,'name':name,'status':'name_only','source':evidence_source if evidence_source and n in evidence_names else events[eid]['source']}
                 credits.append(row);by_event[eid].append(row)
     # Reverse series references are explicit catalog links, not title guesses.
     series_edges=set()

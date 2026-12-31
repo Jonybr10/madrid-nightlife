@@ -200,3 +200,6 @@
 #maphelp{font-size:11px;line-height:1.45;flex:1 1 175px;max-width:100%;overflow-wrap:anywhere}
 @media (max-width:480px){.mapinteraction{gap:5px}.mapinteraction #maptouch{width:100%;text-align:center}.mapinteraction #maphelp{flex-basis:100%}}
 #map .tile[hidden]{display:none!important}
+
+/* Share feedback uses visible text and a stable status region. */
+#share-status{flex:1 0 100%;text-align:right;font-size:12px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}#share-status:empty{display:none}@media(max-width:650px){#share-status{text-align:center}}

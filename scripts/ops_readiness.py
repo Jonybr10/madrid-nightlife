@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Private offline operational evidence. No scheduler, claim, retry, CI or external request."""
+import argparse, collections, datetime as dt, hashlib, json, math, os, pathlib, re, shutil, sqlite3, stat, subprocess, sys, time
+from zoneinfo import ZoneInfo
+TZ=ZoneInfo("Europe/Madrid")
+UTC=dt.timezone.utc
+MODULE_SUFFIX={"aaa_hourly":"AAA-HOURLY","local_integrity":"LOCAL-INTEGRITY"}
+ENGINE_NAMES=("Financial Engine","Integrity Engine","Self-Healing Engine","Worldwide Intelligence","City Intelligence","Artist Intelligence","Venue Intelligence","Promoter Intelligence","Label Intelligence","Ticket Intelligence","HYPE Engine 2.0.1","IMPACT Engine D+1/D+3/D+7","Historical Intelligence","Cultural Radar","Source Intelligence","Interlink Engine","Operations Intelligence")
+ARTIFACT_FILES=("operations-build.json","agenda.json","catalog/world-events.json","catalog/intelligence-gaps.json","catalog/artist-links.json","catalog/hype-recovery.json","catalog/impact-schedule.json","catalog/artist-research-queue.json","catalog/radar-queue.json","catalog/music-intelligence.json","catalog/music-research-queue.json","catalog/source-candidates.json","catalog/recovery-ledger.json")
+MAX_BYTES=20_000_000
+class InvalidEvidence(ValueError):pass
+def need(test,msg):
+ if not test:raise InvalidEvidence(msg)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def timeparse(s):
+ try:t=dt.datetime.fromisoformat(s)
+ except (TypeError,ValueError):raise InvalidEvidence("invalid timestamp")
+ need(t.tzinfo is not None,"naive timestamp")
+ return t
+def canonical_slot(t):
+ need(t.tzinfo is not None and not (t.minute or t.second or t.microsecond),"exact hourly slot required")
+ need(t.astimezone(TZ).isoformat()==t.isoformat(),"noncanonical Madrid slot")
+ return t
+def expected_slots(start,end):
+ start=canonical_slot(start).astimezone(UTC);need(end.tzinfo is not None,"naive end")
+ end=end.astimezone(UTC)
+ need(start<=end and end-start<=dt.timedelta(days=14),"window must be bounded to 14 days")
+ # Schedule due at hh:01, then a ten-minute observation grace. UTC stepping handles DST folds/gaps.
+ last=end-dt.timedelta(minutes=11)
+ return [(start+dt.timedelta(hours=i)).astimezone(TZ) for i in range(max(0,(last-start)//dt.timedelta(hours=1)+1))]
+def safe_bytes(p,max_bytes=MAX_BYTES):
+ p=pathlib.Path(p);fd=os.open(str(p),os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ with os.fdopen(fd,"rb") as f:
+  before=os.fstat(f.fileno());need(stat.S_ISREG(before.st_mode) and before.st_size<=max_bytes,"invalid or oversized file")
+  b=f.read(max_bytes+1);after=os.fstat(f.fileno())
+  need(len(b)==after.st_size and (before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_ino,after.st_size,after.st_mtime_ns),"file changed during read")
+ need(p.lstat().st_ino==after.st_ino,"file replaced")
+ return b
+def strict_load(b):
+ def pairs(x):
+  d={}
+  for k,v in x:
+   need(k not in d,"duplicate JSON key");d[k]=v
+  return d
+ return json.loads(b,object_pairs_hook=pairs,parse_constant=lambda x:(_ for _ in ()).throw(InvalidEvidence("nonfinite JSON")))
+def read_json(p):return strict_load(safe_bytes(p))
+def write_exclusive(p,v):
+ with os.fdopen(os.open(str(p),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600),"wb") as f:
+  b=(json.dumps(v,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n").encode();f.write(b);f.flush();os.fsync(f.fileno())
+ return sha(b)
+def read_ledger(p):
+ p=pathlib.Path(p).absolute();s=p.lstat()
+ need(stat.S_ISREG(s.st_mode) and stat.S_IMODE(s.st_mode)==0o600 and s.st_uid==os.getuid(),"ledger must be private owner regular file")
+ with sqlite3.connect(p.as_uri()+"?mode=ro",uri=True,timeout=5) as db:
+  db.row_factory=sqlite3.Row;db.execute("PRAGMA query_only=ON");db.execute("PRAGMA trusted_schema=OFF")
+  need(db.execute("PRAGMA journal_mode").fetchone()[0]=="delete","unsupported journal mode (do not create WAL/SHM)")
+  db.execute("BEGIN")
+  need(db.execute("PRAGMA quick_check").fetchone()[0]=="ok","execution ledger integrity")
+  # Explicit projection: no tokens, other modules, payloads, private protocols or user rows.
+  r=[dict(x) for x in db.execute("SELECT module,slot,state,start,deadline,finish FROM executions WHERE module IN (?,?) ORDER BY slot,module",tuple(MODULE_SUFFIX))]
+  db.rollback()
+ need(len(r)<=50000,"unbounded ledger")
+ return r
+def claim_state(row,slot,now):
+ if row is None:return "missing"
+ try:
+  s,d,f=(row[k] for k in ("start","deadline","finish"));state=row["state"]
+  need(type(s) in (float,int) and math.isfinite(s) and type(d) in (float,int) and math.isfinite(d),"invalid time")
+  need(abs(s-slot.timestamp())<=5400 and abs((d-s)-1800)<1,"invalid clock/lease")
+  need(s<=now.timestamp()+30,"future claim")
+  if state=="running":
+   need(f is None,"running has finish")
+   return "expired_needs_reconcile" if d<now.timestamp() else "running"
+  need(state in ("complete","blocked","failed") and type(f) in (float,int) and math.isfinite(f) and s<=f<=now.timestamp()+30,"invalid terminal record")
+  return state
+ except (KeyError,InvalidEvidence):return "invalid_ledger"
+def check_report(p,module,slot,row):
+ if not p.exists() and not p.is_symlink():return {"state":"missing"}
+ try:
+  raw=safe_bytes(p);d=strict_load(raw)
+  info={"sha256":sha(raw),"reference":p.name}
+  l=d.get("ledger");state="verified";stamp=d.get("utc")
+  if l is None:
+   # Earlier hourly reports predate the embedded ledger receipt. Bind exact key and
+   # observed UTC to the real claim, but never upgrade that weaker evidence to modern verified.
+   key=f"AAA/{slot.strftime('%Y-%m-%d')}/{slot.strftime('%H:01')}/{MODULE_SUFFIX[module]}"
+   if module!="aaa_hourly" or d.get("key")!=key or row["state"]!="complete" or stamp is None:return {"state":"legacy_unrecognized",**info}
+   state="legacy_key_time_bound"
+  else:
+   if not (l.get("module")==module and l.get("slot")==slot.isoformat() and l.get("state")==row["state"] and l.get("result")=="recorded"):return {"state":"mismatch",**info}
+   if stamp is None and module=="local_integrity":
+    stamp=d.get("status",{}).get("utc");state="legacy_timestamp_bound"
+   if stamp is None:return {"state":"legacy_unrecognized",**info}
+  utc=timeparse(stamp)
+  return {"state":state if abs(utc.timestamp()-row["finish"])<=300 else "mismatch",**info}
+ except (OSError,ValueError,TypeError,KeyError):return {"state":"invalid"}
+def check_monitor(p,slot,refs):
+ if not p.exists() and not p.is_symlink():return "missing"
+ try:
+  d=read_json(p);items=d["source_reports"]
+  need(isinstance(items,list) and len(items)==2,"source pair")
+  mapped={r["reference"]:r["sha256"] for r in items}
+  return "verified" if d["slot"]==slot.isoformat() and mapped==refs else "mismatch"
+ except (OSError,ValueError,TypeError,KeyError):return "invalid"
+def audit_slots(rows,reports,start,end):
+ slots=expected_slots(start,end);need(slots,"no due slots")
+ index={}
+ for r in rows:
+  k=(r["module"],r["slot"])
+  need(k not in index,"duplicate claim")
+  index[k]=r
+ names=collections.Counter(t.strftime("%Y%m%d-%H01") for t in slots)
+ states=collections.Counter();evidence=collections.Counter();monitors=collections.Counter();misses=[];windows=[];active=None;issues=[];latest=None
+ for t in slots:
+  iso=t.isoformat();stem=t.strftime("%Y%m%d-%H01");pair={};refs={}
+  for mod,suffix in MODULE_SUFFIX.items():
+   r=index.get((mod,iso));s=claim_state(r,t,end);states[s]+=1
+   ev={"state":"not_terminal"}
+   if s in ("complete","blocked","failed"):
+    # Legacy report filenames cannot distinguish repeated DST local hours; do not certify either.
+    ev={"state":"ambiguous_local_filename"} if names[stem]>1 else check_report(reports/(stem+"-"+suffix+".json"),mod,t,r)
+    if ev["state"] in ("verified","legacy_key_time_bound","legacy_timestamp_bound"):refs[ev["reference"]]=ev["sha256"]
+   evidence[ev["state"]]+=1
+   pair[mod]={"claim":s,"evidence":ev["state"]}
+   if s!="complete" or ev["state"]!="verified":issues.append({"slot":iso,"module":mod,"claim":s,"evidence":ev["state"]})
+  mon=check_monitor(reports/(stem+"-MONITOR.json"),t,refs) if len(refs)==2 else "pair_not_verified"
+  monitors[mon]+=1
+  miss=[mod for mod,x in pair.items() if x["claim"]=="missing"]
+  if miss:
+   misses.append({"slot":iso,"modules":miss})
+   if active is None:
+    active={"start":iso,"end":iso,"hours":1};windows.append(active)
+   else:active["end"]=iso;active["hours"]+=1
+  else:active=None
+  latest={"slot":iso,"claims":pair,"monitor":mon}
+ return {"expected_slots":len(slots),"expected_claims":len(slots)*2,"claim_states":dict(states),"evidence_states":dict(evidence),"monitor_states":dict(monitors),"missing_claims":states["missing"],"missed_slots":misses,"missed_hour_windows":windows,"issues":issues,"latest":latest,"latest_pair_verified":all(x=={"claim":"complete","evidence":"verified"} for x in latest["claims"].values()) and latest["monitor"]=="verified","retry_or_backfill_performed":False,"cause_of_missed_claims":None,"scope":"observed ledger/evidence only; missing claims do not establish host outage cause; no schedule or reconciliation action"}
+def bridge_evidence(bridge,reports):
+ # Read-only optimistic snapshot, no lock file opened or changed. Select only AAA
+ # hourly/monitor refs from two authorized operational indices, never private content.
+ try:
+  mp=bridge/"manifest.json";first=safe_bytes(mp);m=strict_load(first)
+  relevant={};mismatch=[];index_checks={}
+  for folder in ("04_EXECUTION_RESULTS","05_AGENT_STATUS"):
+   raw=safe_bytes(bridge/folder/"index.json");files=strict_load(raw)["files"]
+   good=m["folders"][folder]=={"references":len(files),"sha256":sha(raw)}
+   index_checks[folder]=good
+   if not good:continue
+   for entry in files:
+    ref=entry.get("reference")
+    if not isinstance(ref,str) or not re.fullmatch(r"reports/\d{8}-\d{4}-(?:AAA-HOURLY|LOCAL-INTEGRITY|MONITOR)\.json",ref):continue
+    need(set(entry)=={"reference","sha256","bytes"} and re.fullmatch(r"[a-f0-9]{64}",entry["sha256"]) and type(entry["bytes"]) is int and 0<=entry["bytes"]<=MAX_BYTES,"invalid operational index entry")
+    if ref in relevant and relevant[ref]!=entry:mismatch.append(ref)
+    relevant[ref]=entry
+  for ref,e in relevant.items():
+   try:
+    raw=safe_bytes(reports/pathlib.Path(ref).name)
+    if len(raw)!=e["bytes"] or sha(raw)!=e["sha256"]:mismatch.append(ref)
+   except (OSError,InvalidEvidence):mismatch.append(ref)
+  end=safe_bytes(mp)
+  if first!=end:return {"state":"concurrent_manifest_change","matching_unique_reports":None,"scope":"retry next existing slot; no lock/write"}
+  return {"state":"verified" if relevant and not mismatch and all(index_checks.values()) else "mismatch","manifest_sha256":sha(first),"index_checks":index_checks,"matching_unique_reports":len(relevant)-len(set(mismatch)),"mismatch_references":sorted(set(mismatch)),"latest_bound_references":sorted(ref for ref in relevant if ref not in mismatch)[-3:],"scope":"only operational refs; inconsistency can be concurrent writer; no other private scope read"}
+ except (OSError,ValueError,TypeError,KeyError):return {"state":"unverified","matching_unique_reports":None}
+def fixture_metrics():
+ return {"events":0,"madrid":0,"world":0,"venues":0,"countries":0,"cities":0,"gaps":{},"reason_counts":{},"graph":{},"hype":{},"impact":{},"artist":{},"radar":{},"music":{},"source":{},"recovery":{}}
+def load_metrics(root,expected_sha):
+ d={};inputs={}
+ for file in ARTIFACT_FILES:
+  raw=safe_bytes(root/file);d[file]=strict_load(raw);inputs[file]=sha(raw)
+ build=d["operations-build.json"];need(build["sha"]==expected_sha,"public build SHA mismatch")
+ m,w=d["agenda.json"],d["catalog/world-events.json"];es=m["events"]+w["events"]
+ need(len({e["id"] for e in es})==len(es),"duplicate event IDs")
+ g=d["catalog/intelligence-gaps.json"];actual=dict(collections.Counter(x["process"] for x in g["gaps"]))
+ need(actual==g["counts"] and g["commit"]==expected_sha and len({x["id"] for x in g["gaps"]})==len(g["gaps"]),"gap revision or count mismatch")
+ graph=d["catalog/artist-links.json"];need(len(graph["events"])==len(es) and graph["stats"]["events"]==len(es),"relationship scope mismatch")
+ h=d["catalog/hype-recovery.json"];need(h["combined"]["total"]==len(es),"HYPE coverage mismatch")
+ impact=d["catalog/impact-schedule.json"];ar=d["catalog/artist-research-queue.json"];rad=d["catalog/radar-queue.json"]
+ music=d["catalog/music-intelligence.json"];mq=d["catalog/music-research-queue.json"]
+ src=d["catalog/source-candidates.json"];rec=d["catalog/recovery-ledger.json"]
+ return {"build":build,"inputs_sha256":inputs,"events":len(es),"madrid":len(m["events"]),"world":len(w["events"]),"venues":len(m["venues"])+len(w["venues"]),"countries":len(graph["byCountry"]),"cities":len(graph["byCity"]),"gaps":g["counts"],"reason_counts":dict(collections.Counter(x["reason"].split(":")[0] for x in g["gaps"])),"graph":graph["stats"],"hype":h["combined"],"impact":{"review_records":len(impact["queue"]),"unknown_events":len(impact["unknown"]),"excluded_events":len(impact["excluded"]),"review_states":dict(collections.Counter(x["status"] for x in impact["queue"])),"celebration_states":dict(collections.Counter(x["celebration"] for x in impact["queue"])),"measured_events":sum(isinstance(e.get("impact"),dict) and type(e["impact"].get("score")) in (int,float) and 0<=e["impact"]["score"]<=100 for e in es)},"artist":{"profiles":ar["totalArtists"],"reviewed":ar["reviewedArtists"],"active_workers":ar.get("activeWorkers"),"eta":ar.get("eta")},"radar":{"leads":len(rad["rows"]),"rejected":len(rad["rejected"])},"music":{"labels":len(music["labels"]),"tracks":len(music["tracks"]),"sets":len(music["sets"]),"source_records":len(music["sources"]),"evidence_records":len(music["evidence"]),"linked_profiles":mq["linkedProfiles"]},"source":{"madrid_registry":len(m["sourceRegistry"]),"world_registry":len(w["sources"]),"candidate_entries":len(src["entries"]),"new_source_requests":0},"recovery":{"published_ledger_issues":len(rec["issues"]),"published_states":dict(collections.Counter(x["state"] for x in rec["issues"]))}}
+def finance_summary(p,end):
+ if p is None:return None
+ raw=safe_bytes(p);d=strict_load(raw);stamp=timeparse(d["utc"])
+ age=(end.astimezone(UTC)-stamp.astimezone(UTC)).total_seconds()
+ need(age>=0,"future finance report")
+ return {"report_sha256":sha(raw),"age_hours":round(age/3600,3),"fresh_within_24h":age<=86400,"providers_reviewed":d["providerChecksToday"],"providers_total":len(d["providers"]),"all_providers_certified":bool(d["allProviderCertified"]),"historic_certified":bool(d["totalHistoricCertified"]),"reported_incremental_eur":d["verifiedIncrementalOperationsEUR"]}
+def engine_matrix(m,r,ops,finance):
+ gaps=m["gaps"];reasons=m["reason_counts"];graph=m["graph"]
+ passed=lambda n:r.get(n,{}).get("exit_code")==0
+ def row(i,state,metrics,checks,remain):
+  return {"id":f"P3-{i:02}","name":ENGINE_NAMES[i-1],"state":state,"metrics":metrics,"local_checks":{n:r.get(n) for n in checks},"continuous_external_execution_certified":False,"next_validation":remain}
+ # A passing local check proves only its bounded operation, never ongoing external ingestion.
+ return [
+ row(1,"evidence_missing" if finance is None else "partial_finance_evidence" if finance["fresh_within_24h"] else "stale_evidence",finance or {"providers_reviewed":None,"historic_certified":False},["cost_guard"],"Historical provider reconciliation and live billing remain open."),
+ row(2,"offline_artifact_pass" if passed("artifact") else "unverified",{"events":m["events"],"venues":m["venues"]},["artifact","catalog_tests"],"Source factual correctness/continuous operation not implied."),
+ row(3,"dry_run_executed" if passed("recovery") else "unverified",m["recovery"]|{"run_result":r.get("recovery",{}).get("metrics")},["recovery","recovery_tests"],"Publish/rollback/real private recovery separate; no automatic action."),
+ row(4,"published_inventory_only",{"madrid":m["madrid"],"world":m["world"],"countries":m["countries"],"cities":m["cities"]},["artifact"],"No external worldwide ingest execution demonstrated by this inventory."),
+ row(5,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"city_keys":m["cities"],"published_gap_records":gaps.get("City Intelligence",0)},["gaps"],"Source-backed classification/posters/coverage incomplete."),
+ row(6,"queue_executed" if passed("artist_queue") else "inventory_only",m["artist"]|{"credit_gaps":gaps.get("Global Artist Intelligence",0)},["artist_queue","artist_tests"],"Research/identity source truth and real operations not proved."),
+ row(7,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0)},["gaps"],"Coordinate/address truth requires direct sources."),
+ row(8,"inventory_only",{"event_promoter_unknown":reasons.get("promoter_unknown",0),"combined_promoter_label_gap_records":gaps.get("Promoter & Label Intelligence",0),"graph_promoter_keys":graph.get("promotersWithEvents")},["gaps"],"No newly verified organizer or independent operational promoter run."),
+ row(9,"music_validator_executed" if passed("music_validate") else "inventory_only",{"label_profiles":m["music"].get("labels"),"label_artist_links":graph.get("labelArtistLinks"),"independent_label_queue":None},["music_validate","music_queue"],"Combined queue cannot be reclassified as independent label engine; source rights and label identities open."),
+ row(10,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"price_unknown":reasons.get("price_unknown",0),"events":m["events"]},["gaps"],"No live availability or price query in this check."),
+ row(11,"editorial_calculation_executed" if passed("hype") else "inventory_only",m["hype"],["hype","hype_tests"],"Editorial scores are not measured demand."),
+ row(12,"schedule_executed" if passed("impact") else "inventory_only",m["impact"],["impact","impact_tests"],"Scheduled review is not confirmed celebration or measured impact."),
+ row(13,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"history_unverified":reasons.get("history_unverified",0)},["gaps","history_tests"],"Real recap/history source verification remains separate."),
+ row(14,"queue_executed" if passed("radar") else "inventory_only",m["radar"],["radar","radar_tests"],"Lead/date status not confirmed event."),
+ row(15,"policy_tested" if passed("source_policy") else "inventory_only",m["source"],["source_policy"],"Robots fixture PASS is not current source permissions or data rights."),
+ row(16,"graph_executed" if passed("artist_graph") and passed("artist_identity") else "inventory_only",graph,["artist_graph","artist_identity"],"Nominal links separated; ambiguous identities require evidence."),
+ row(17,"latest_monitor_verified" if ops["latest_pair_verified"] else "monitor_evidence_partial",{"latest_pair_verified":ops["latest_pair_verified"],"missing_claims":ops.get("missing_claims"),"expected_claims":ops.get("expected_claims")},["artifact","identity_readiness"],"No independent engine uptime/ETA certified; missed claims retained."),
+ ]
+def verify_source_tree(source,base_git,expected_sha):
+ # Every executed dependency comes from the exact locally available release tree.
+ # Only the three explicitly reviewed candidate scripts and their documentation
+ # may differ; no arbitrary extra importable file accepted.
+ need(source.resolve()!=base_git.resolve() and not (source/".git").exists(),"require isolated source archive")
+ allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md"}
+ env={"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(source),"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_OPTIONAL_LOCKS":"0"}
+ def git(*args):
+  p=subprocess.run(["git","-C",str(base_git),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20,check=False)
+  need(p.returncode==0,"local git source lookup failed");return p.stdout
+ need(git("rev-parse",expected_sha+"^{commit}").decode().strip()==expected_sha,"source commit mismatch")
+ tree=git("rev-parse",expected_sha+"^{tree}").decode().strip()
+ raw=git("ls-tree","-r","-z","--full-tree",expected_sha)
+ entries={}
+ for record in raw.split(b"\0"):
+  if not record:continue
+  header,name=record.split(b"\t",1);mode,kind,oid=header.decode().split();rel=name.decode()
+  need(mode in ("100644","100755") and kind=="blob" and not pathlib.PurePosixPath(rel).is_absolute() and ".." not in pathlib.PurePosixPath(rel).parts,"unexpected source tree entry")
+  entries[rel]=oid
+ need(0<len(entries)<=5000,"invalid source tree size")
+ actual=set()
+ for p in source.rglob("*"):
+  need(not p.is_symlink(),"symlink in isolated source")
+  if p.is_file():actual.add(p.relative_to(source).as_posix())
+ need(set(entries)<=actual and not (actual-set(entries)-allowed),"isolated source has missing or unreviewed extra files")
+ unchanged=0;changed={};digest_inputs={}
+ for rel in sorted(actual):
+  raw=safe_bytes(source/rel);digest_inputs[rel]=sha(raw)
+  git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+  if entries.get(rel)==git_blob:unchanged+=1
+  else:
+   need(rel in allowed,"unreviewed source content changed: "+rel)
+   changed[rel]=sha(raw)
+ return {"commit":expected_sha,"tree":tree,"unchanged_blobs":unchanged,"reviewed_candidate_files":changed,"all_source_content_sha256":sha(json.dumps(digest_inputs,sort_keys=True,separators=(",",":")).encode())}
+def run_checks(source,artifact,out,expected_sha):
+ need(not out.exists(),"new proof directory required");out.mkdir(mode=0o700)
+ # All commands hardcoded, stdout/stderr only hashes; actual independent runtime measured.
+ py=sys.executable;node=shutil.which("node");need(node is not None,"node missing")
+ S=source/"scripts";cat=artifact/"catalog";m=artifact/"agenda.json";w=cat/"world-events.json"
+ env={"PATH":"/usr/local/bin:/usr/bin:/bin","LANG":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GITHUB_SHA":expected_sha,"HOME":str(out)}
+ commands=[
+ ("artifact",[py,"-B",S/"test-p6-release-artifact.py","--root",artifact,"--sha",expected_sha,"--output",out/"artifact.json"],source,"artifact.json"),
+ ("catalog_tests",[py,"-B",S/"test_p1_catalog.py"],source,None),
+ ("cost_guard",[node,S/"zero_cost_guard.js","--self-test"],source,None),
+ ("recovery",[node,S/"master_recovery.js",artifact,out/"recovery"],source,"recovery/master-recovery-report.json"),
+ ("recovery_tests",[node,S/"test-p0-recovery.cjs"],source,None),
+ ("gaps",[py,"-B",S/"audit_intelligence_gaps.py","--output",out/"gaps.json"],artifact,"gaps.json"),
+ ("artist_queue",[node,S/"artist_research_queue.cjs",m,w,cat/"artist-research-progress.json",out/"artist-queue.json"],source,"artist-queue.json"),
+ ("artist_tests",[node,S/"test-p2-artist-queue.cjs"],source,None),
+ ("music_validate",[node,S/"validate-music-intelligence.cjs"],artifact,None),
+ ("music_queue",[node,S/"music_research_queue.cjs",m,w,cat/"music-intelligence.json",out/"music-queue.json"],source,"music-queue.json"),
+ ("impact",[node,S/"impact_schedule.js",m,w,out/"impact.json"],source,"impact.json"),
+ ("impact_tests",[node,S/"test-p2-impact.cjs"],source,None),
+ ("history_tests",[py,"-B",S/"test_history_evidence.py"],source,None),
+ ("radar",[node,S/"radar_queue.cjs",m,w,out/"radar.json"],source,"radar.json"),
+ ("radar_tests",[node,S/"test-p2-radar-music.cjs"],source,None),
+ ("source_policy",[py,"-B",S/"test_source_robots_guard.py"],source,None),
+ ("artist_graph",[py,"-B",S/"build_artist_links.py","--output",out/"graph-raw.json"],artifact,"graph-raw.json"),
+ ("artist_identity",[node,S/"artist_identity.js",m,w,cat/"artist-identity-crosswalk.json",cat/"artist-research-progress.json",out/"graph-final.json"],source,"graph-final.json"),
+ ("identity_readiness",[node,S/"test-identity-readiness.cjs"],source,None),
+ ]
+ hp=out/"hype";(hp/"catalog").mkdir(parents=True,mode=0o700);shutil.copyfile(m,hp/"agenda.json");shutil.copyfile(w,hp/"catalog/world-events.json")
+ commands += [("hype",[node,S/"recover_hype.js",hp/"catalog/world-events.json"],source,"hype/catalog/hype-recovery.json"),("hype_tests",[node,"--test",S/"test-hype-evidence.cjs"],source,None)]
+ runs={}
+ logs=out/"logs";logs.mkdir(mode=0o700)
+ for name,cmd,cwd,result in commands:
+  t=time.monotonic()
+  try:
+   if name=="artist_identity":
+    need(runs.get("artist_graph",{}).get("exit_code")==0,"raw graph generation failed")
+    raw=safe_bytes(out/"graph-raw.json")
+    with os.fdopen(os.open(str(out/"graph-final.json"),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600),"wb") as f:f.write(raw)
+   p=subprocess.run(list(map(str,cmd)),cwd=cwd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60,check=False)
+   one={"exit_code":p.returncode,"duration_ms":round((time.monotonic()-t)*1000,3),"stdout_sha256":sha(p.stdout),"stderr_sha256":sha(p.stderr),"stdout_bytes":len(p.stdout),"stderr_bytes":len(p.stderr)}
+   if p.returncode==0 and result:
+    raw=safe_bytes(out/result);one["output_ref"]=result;one["output_sha256"]=sha(raw)
+    d=strict_load(raw)
+    if name=="recovery":one["metrics"]={"scope_counts":d["counts"],"candidate_changes":len(d["changes"])}
+    elif name=="gaps":one["metrics"]={"current_recomputed_counts":d["counts"],"same_day_public_equivalence_not_assumed":True}
+    elif name=="artifact":one["metrics"]={"checks_passed":sum(d["checks"].values()),"checks_total":len(d["checks"]),"http_files":len(d["http"]["files"])}
+    elif name=="hype":one["metrics"]=d["combined"]
+    elif name=="impact":one["metrics"]={"queue_entries":len(d["queue"]),"unknown_events":len(d["unknown"])}
+    elif name=="artist_queue":one["metrics"]={"profiles":d["totalArtists"],"reviewed":d["reviewedArtists"],"workers":d.get("activeWorkers"),"eta":d.get("eta")}
+    elif name=="radar":one["metrics"]={"leads":len(d["rows"]),"rejected":len(d["rejected"])}
+    elif name in ("artist_graph","artist_identity"):one["metrics"]=d["stats"]
+    elif name=="music_queue":one["metrics"]={"profiles":d["totalProfiles"],"linked":d["linkedProfiles"]}
+   # Exact bounded local diagnostics: commands receive only the public catalog/source,
+   # not the private ledger or financial receipt. Never include these in Pages output.
+   for kind,data in (("stdout",p.stdout),("stderr",p.stderr)):
+    if len(data)<=1_000_000:
+     fpath=logs/(name+"."+kind)
+     with os.fdopen(os.open(str(fpath),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600),"wb") as f:f.write(data)
+     one[kind+"_reference"]=fpath.relative_to(out).as_posix()
+   if p.returncode!=0:one["failure"]="bounded offline command failed"
+   runs[name]=one
+  except (subprocess.TimeoutExpired,OSError,InvalidEvidence,ValueError,KeyError) as e:
+   runs[name]={"exit_code":None,"duration_ms":round((time.monotonic()-t)*1000,3),"failure":type(e).__name__}
+ return runs
+def main(argv=None):
+ os.umask(0o077);p=argparse.ArgumentParser(description=__doc__);p.add_argument("--source",type=pathlib.Path,required=True);p.add_argument("--base-git",type=pathlib.Path,required=True);p.add_argument("--artifact",type=pathlib.Path,required=True);p.add_argument("--sha",required=True);p.add_argument("--ledger",type=pathlib.Path,required=True);p.add_argument("--reports",type=pathlib.Path,required=True);p.add_argument("--since",required=True);p.add_argument("--as-of",required=True);p.add_argument("--finance",type=pathlib.Path);p.add_argument("--bridge",type=pathlib.Path);p.add_argument("--output",type=pathlib.Path,required=True);p.add_argument("--proof-dir",type=pathlib.Path,required=True)
+ a=p.parse_args(argv);need(re.fullmatch(r"[0-9a-f]{40}",a.sha),"expected SHA invalid")
+ start,end=timeparse(a.since),timeparse(a.as_of)
+ source_proof=verify_source_tree(a.source,a.base_git,a.sha)
+ metrics=load_metrics(a.artifact,a.sha)
+ ops=audit_slots(read_ledger(a.ledger),a.reports,start,end)
+ finance=finance_summary(a.finance,end)
+ bridge=bridge_evidence(a.bridge,a.reports) if a.bridge else {"state":"not_supplied","matching_unique_reports":None}
+ runs=run_checks(a.source,a.artifact,a.proof_dir,a.sha)
+ # Verify source artifact inputs remained byte-for-byte unchanged after all local checks.
+ need(load_metrics(a.artifact,a.sha)["inputs_sha256"]==metrics["inputs_sha256"],"artifact input changed")
+ need(verify_source_tree(a.source,a.base_git,a.sha)==source_proof,"isolated source changed during local audit")
+ matrix=engine_matrix(metrics,runs,ops,finance);need(len(matrix)==17,"canonical engine count")
+ # Rehash all named output/diagnostic references after the complete sequence.
+ for one in runs.values():
+  for key in ("output","stdout","stderr"):
+   ref=one.get(key+"_ref") if key=="output" else one.get(key+"_reference")
+   if ref:need(sha(safe_bytes(a.proof_dir/ref))==one[key+"_sha256"],"command evidence changed after completion")
+ result={"schema_version":1,"checked_at":dt.datetime.now(UTC).isoformat(),"as_of":end.isoformat(),"expected_sha":a.sha,"source_provenance":source_proof,"build":metrics["build"],"scope":"private offline diagnostic, evidence matrix only; no external motor runtime or actual 17 independent continuous workers certified","costEUR":0,"CI":0,"deployments":0,"googleDocsCalls":0,"remoteRequestsByMatrix":0,"heartbeat":ops,"bridge_operational_evidence":bridge,"artifact_metrics":metrics,"runs":runs,"matrix":matrix,"local_checks_passed":sum(r.get("exit_code")==0 for r in runs.values()),"local_checks_total":len(runs)}
+ digest=write_exclusive(a.output,result);print(json.dumps({"sha256":digest,"checks_passed":result["local_checks_passed"],"checks_total":result["local_checks_total"],"engine_rows":17,"expected_claims":ops["expected_claims"],"missing_claims":ops["missing_claims"],"latest_pair_verified":ops["latest_pair_verified"]},sort_keys=True))
+if __name__=="__main__":main()

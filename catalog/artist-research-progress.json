@@ -1,10 +1,10 @@
 {
   "status": "Inventario de perfiles recuperado; investigación parcial",
-  "updatedAt": "2026-11-29T11:15:51.588Z",
-  "totalArtists": 126,
+  "updatedAt": "2026-12-31",
+  "totalArtists": 127,
   "reviewedArtists": 0,
   "activeWorkers": null,
-  "newRelations": 1,
+  "newRelations": 4,
   "eta": null,
   "note": "Perfiles canónicos del catálogo, no filas OCR. Tres perfiles anteriores parcialmente revisados; equivalencia Matroda acreditada. No se acredita revisión completa ni workers activos.",
   "rows": [
@@ -95,16 +95,24 @@
     {
       "id": "artist-aaron-sevilla",
       "name": "Aarón Sevilla",
-      "status": "Pendiente",
-      "checkedAt": null,
-      "newRelations": 0
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "newRelations": 0,
+      "evidence": [
+        "https://aaron-sevilla.com/es/artist"
+      ]
     },
     {
       "id": "artist-indira-paganotto",
       "name": "Indira Paganotto",
       "status": "Revisión parcial",
-      "checkedAt": "2026-11-29",
-      "newRelations": 0
+      "checkedAt": "2026-12-31",
+      "newRelations": 1,
+      "evidence": [
+        "https://indirapaganotto.com/indira/about/",
+        "https://indirapaganotto.com/artcore/",
+        "https://www.hiibiza.com/news/the-indira-paganotto-hi-ibiza-interview"
+      ]
     },
     {
       "id": "artist-matroda",
@@ -151,9 +159,13 @@
     {
       "id": "catz-n-dogz",
       "name": "Catz 'n Dogz",
-      "status": "Pendiente",
-      "checkedAt": null,
-      "newRelations": 0
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "newRelations": 2,
+      "evidence": [
+        "https://catzndogz.pl/about-us/",
+        "https://www.pets-recordings.com/about"
+      ]
     },
     {
       "id": "cesar-almena",
@@ -889,6 +901,16 @@
       "status": "Pendiente",
       "checkedAt": null,
       "newRelations": 0
+    },
+    {
+      "id": "artist-jamie-jones",
+      "name": "Jamie Jones",
+      "newRelations": 1,
+      "status": "Revisión parcial",
+      "checkedAt": "2026-12-31",
+      "evidence": [
+        "https://hotcreations.com/artist/jamie-jones/"
+      ]
     }
   ],
   "cursor": {

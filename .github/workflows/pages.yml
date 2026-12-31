@@ -66,6 +66,12 @@ jobs:
           node scripts/test-p4-madrid-followup.cjs
           node scripts/test-p4-evidence-ui.cjs
           node scripts/test-p4-map-a11y.cjs
+          node scripts/test-p4-form-gates.cjs
+          node scripts/test-p4-scoped-directory.cjs
+          node scripts/test-p4-share-feedback.cjs
+          node scripts/test-p4-impact-measured-ui.cjs
+          python3 -B scripts/test-impact-measured-evidence.py
+          python3 -B scripts/test_ops_readiness.py
           node --test scripts/test-p6-radio-isolation.cjs
           node scripts/test-identity-readiness.cjs
           node scripts/test-command-center.cjs

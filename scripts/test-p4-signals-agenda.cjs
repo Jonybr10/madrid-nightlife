@@ -3,6 +3,8 @@ const assert=require("node:assert/strict");
 const vm=require("node:vm");
 const html=readFileSync(require("node:path").join(__dirname,"..","index.html"),"utf8");
 const ctx=vm.createContext({
+ ticketPriceSource:s=>{try{return new URL(s).protocol==="https:"?s:null}catch{return null}},
+ URL,
  active:e=>!["cancelado","aplazado"].includes(e.status),
  url:s=>{try{return new URL(s).protocol==="https:"?s:""}catch{return""}},
  validNum:n=>typeof n==="number"&&Number.isFinite(n),
@@ -26,7 +28,7 @@ assert.equal(ctx.legacyDemandReport(withObs(obs("sold_out_reported","https://exa
 assert.equal(ctx.demand({...withObs(obs("sold_out_reported","https://example.test/")),status:"cancelado"}),null);
 assert.equal(ctx.documentedObservations(withObs(null,obs("sold_out_reported",""),obs("sold_out_reported","https://example.test/"))).length,1);
 assert.equal(ctx.impactComponentDisplay({score:100,basis:"proxy_sold_out",source:"https://example.test/"}),"100/100 (proxy cualitativo, no medición de ventas)");
-assert.equal(ctx.impactComponentDisplay({score:0,basis:"measured_ratio",source:"https://example.test/"}),"0/100");
+assert.equal(ctx.impactComponentDisplay({score:0,basis:"measured_ratio",source:"https://example.test/"}),"N/D");
 assert.equal(ctx.impactComponentDisplay({score:100,basis:"proxy_sold_out"}),"N/D");
 assert.equal(ctx.impactComponentDisplay({score:101,source:"https://example.test/"}),"N/D");
 assert.deepEqual(Array.from(ctx.resultEvents(),x=>x.id),["global","future","past"]);

@@ -47,15 +47,75 @@ def documented_history(event, as_of):
     checked=h.get("checkedAt")
     return h.get("status")=="held" and source_ok(h.get("source")) and valid_date(end) and valid_date(checked) and valid_date(as_of) and end<checked<=as_of
 
+def review_evidence_ok(event, evidence, as_of):
+    end=event.get("endDate") or event.get("date")
+    if not isinstance(evidence,dict) or not valid_date(as_of) or not valid_date(end): return False
+    pub=evidence.get("publishedAt"); checked=evidence.get("checkedAt"); note=evidence.get("note")
+    return (evidence.get("eventId")==event.get("id") and evidence.get("kind") in ("post_event_report","post_event_measurement")
+        and source_ok(evidence.get("source")) and valid_date(pub) and valid_date(checked)
+        and end<pub<=checked<=as_of and isinstance(note,str) and bool(note.strip()))
+
+def measured_score(event, as_of):
+    impact=event.get("impact")
+    if str(event.get("status") or "").strip().lower() in ("cancelled","postponed","cancelado","aplazado"): return None
+    if not isinstance(impact,dict) or not documented_history(event,as_of) or not valid_number(impact.get("score"),0,100): return None
+    components=impact.get("components")
+    if not isinstance(components,dict): return None
+    weights={"sales":30,"attendance":25,"reception":10}; coverage=total=0; direct=False
+    for name,c in components.items():
+        if not isinstance(c,dict): return None
+        if c.get("score") is None: continue
+        if name not in weights or c.get("basis")!="measured_ratio": return None
+        v=c.get("observation")
+        if not review_evidence_ok(event,v,as_of) or v.get("kind")!="post_event_measurement" or v.get("dimension")!=name: return None
+        n=v.get("numerator"); d=v.get("denominator")
+        if type(n) is not int or type(d) is not int or not 0<=n<=d<=9007199254740991 or not d: return None
+        if v.get("scope")!="event_total" or v.get("comparable") is not True or (name=="reception" and d<10): return None
+        score=math.floor(100*n/d+0.5)
+        if not valid_number(c.get("score"),0,100) or c["score"]!=score: return None
+        coverage+=weights[name]; total+=score*weights[name]; direct=direct or name in ("sales","attendance")
+    if coverage<60 or not direct or impact.get("coverage")!=coverage or impact["score"]!=math.floor(total/coverage+0.5): return None
+    return impact["score"]
+
+def label_evidence_report(datasets, as_of):
+    profiles={a.get("id") for d in datasets for a in d.get("artists",[]) if a.get("id") and not a.get("isCandidate")}
+    labels={}
+    links=set()
+    for d in datasets:
+        for a in d.get("artists",[]):
+            if a.get("id") in profiles:
+                links.update((a["id"],lid) for lid in strings(a.get("labelIds")))
+        for label in d.get("labels",[]):
+            lid=label.get("id")
+            if not isinstance(lid,str) or not lid: continue
+            if lid in labels and labels[lid]!=label: raise ValueError("conflicting label identity "+lid)
+            labels[lid]=label
+    rows=[]
+    for lid,label in sorted(labels.items()):
+        role_links=[]
+        for field,role in [("founderArtistIds","founder"),("operatorArtistIds","operator")]:
+            for aid in sorted(set(strings(label.get(field)))):
+                role_links.append({"artistId":aid,"role":role,"profilePresent":aid in profiles,"artistBacklink":(aid,lid) in links})
+        checked=label.get("evidenceCheckedAt")
+        structural=source_ok(label.get("source")) and valid_date(checked) and valid_date(as_of) and checked<=as_of
+        rows.append({"id":lid,"name":label.get("name"),"source":label.get("source"),"checkedAt":checked,
+            "state":"partial_evidence_recorded" if structural and role_links and all(x["profilePresent"] and x["artistBacklink"] for x in role_links) else "review_pending",
+            "relationships":role_links})
+    return {"mode":"independent_label_evidence_inventory","knownLabels":len(rows),"partialEvidenceLabels":sum(r["state"]=="partial_evidence_recorded" for r in rows),
+        "reviewPendingKnownLabels":sum(r["state"]=="review_pending" for r in rows),"unresolvedLabelLinks":[{"artistId":aid,"labelId":lid} for aid,lid in sorted(links) if lid not in labels],
+        "globalCoverage":None,"rows":rows}
+
 def audit(root=pathlib.Path('.')):
     graph=build(root)
     gaps=[]
     checks=[]
+    datasets=[]
     def add(process, scope, entity, reason):
         key=[process,scope,str(entity),reason]
         gaps.append(dict(id=hashlib.sha256(json.dumps(key).encode()).hexdigest()[:24],process=process,scope=scope,entityId=entity,reason=reason,state="pending",priority="P1",attempts=None))
     for scope,path in [('madrid','agenda.json'),('world','catalog/world-events.json')]:
         d=json.loads((root/path).read_text())
+        datasets.append(d)
         for collection in ('events','venues'):
             ids=[r['id'] for r in d[collection]]
             if len(ids)!=len(set(ids)): raise ValueError(scope+': duplicate '+collection+' IDs')
@@ -75,7 +135,7 @@ def audit(root=pathlib.Path('.')):
             if not e.get('poster'): add('City Intelligence',scope,eid,'poster_unknown')
             # Date alone cannot prove local completion; queue for investigation only.
             if str(e.get('status') or '').strip().lower() not in ('cancelado','aplazado','cancelled','postponed') and (e.get('endDate') or e['date']) < datetime.date.today().isoformat():
-                if not valid_number((e.get('impact') or {}).get('score'),0,100): add('IMPACT Engine',scope,eid,'completion_and_evidence_review')
+                if measured_score(e,datetime.date.today().isoformat()) is None: add('IMPACT Engine',scope,eid,'completion_and_evidence_review')
                 if not documented_history(e, datetime.date.today().isoformat()): add('Historical Recovery',scope,eid,'history_unverified')
         for v in d['venues']:
             if v.get('lat') is None or v.get('lon') is None: add('Venue Intelligence',scope,v['id'],'coordinates_unknown')
@@ -94,7 +154,9 @@ def audit(root=pathlib.Path('.')):
     modules=['Data Integrity','Self-Healing & Gap Recovery','Worldwide Intelligence','City Intelligence','Global Artist Intelligence','Venue Intelligence','Promoter & Label Intelligence','HYPE Engine','IMPACT Engine','Ticket Intelligence','Historical Recovery','Cultural Radar','Source Intelligence','Operations & Deployment','Financial Control','Interlink Engine']
     states={'Data Integrity':'validation_passed','Self-Healing & Gap Recovery':'queue_generated_only','Interlink Engine':'graph_generated','Operations & Deployment':'build_in_progress','Financial Control':'billing_unverified'}
     status=[dict(process=n,state=states.get(n,'gaps_detected_only' if n in counts else 'research_unverified'),pendingGaps=counts.get(n,0),researchCompleted=None) for n in modules]
-    return dict(schemaVersion=2,mode='read_only_prioritized_queue',generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),commit=os.environ.get('GITHUB_SHA'),checks=checks,modules=status,graph=graph['stats'],counts=counts,gaps=gaps)
+    labels=label_evidence_report(datasets,datetime.date.today().isoformat())
+    status.append(dict(process="Label Intelligence",state="partial_evidence_inventory",pendingGaps=None,researchCompleted=None))
+    return dict(labelResearch=labels,schemaVersion=2,mode='read_only_prioritized_queue',generatedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),commit=os.environ.get('GITHUB_SHA'),checks=checks,modules=status,graph=graph['stats'],counts=counts,gaps=gaps)
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()

@@ -1,0 +1,32 @@
+# AAA operational evidence audit (private operator use)
+This procedure does not activate, claim, retry, backfill, reschedule, deploy or publish any operation. It is an offline companion to the existing hourly monitor, not another scheduled job. The generated reports must stay in the operator's private evidence directory and must not enter the Pages artifact or a public commit.
+
+## Monitor reconciliation
+`scripts/ops_readiness.py` opens the existing execution journal in SQLite read-only mode with query-only enabled, verifies the journal's integrity, selects only AAA hourly and local-integrity execution metadata (never claim tokens or other modules), and uses one coherent read transaction. Use an explicit bounded Madrid start slot and current actual timestamp. Slots become due after hh:01 plus ten minutes of observation grace. Iteration is UTC-based so spring/fall DST transitions are not silently lost. Repeated local-hour filenames are marked ambiguous rather than certified.
+
+A claim and a report are separate facts: present/complete, missing, expired-needs-reconcile, blocked, failed, malformed, or report verified/mismatch/legacy. Missing claims are grouped into observed windows without attributing the cause or creating backfills. Legacy reports without embedded ledger receipts are linked conservatively by exact key/observed time, and early integrity reports by their nested timestamp. These remain different from modern exact ledger-bound evidence. The latest pair is only marked verified if both complete claims have modern slot-bound report evidence and the hourly monitor binds their SHA-256 hashes.
+
+Optional Bridge checking takes an optimistic read-only manifest snapshot and validates only operational report references in 04_EXECUTION_RESULTS and 05_AGENT_STATUS. It checks both index hashes/counts, relevant unique file hashes/sizes, and manifest stability. It does not open the Bridge lock, read protocol bodies or write any index. Concurrent mismatch is not proof of corruption; preserve evidence and rerun during the next existing authorized slot.
+
+## Private local 17-engine audit
+Use an isolated `git archive` of the exact authorized release commit and a separately verified downloaded public artifact. The source verifier compares every blob against the local Git commit; only the explicitly reviewed diagnostic files and this documentation may differ. The tool does not fetch or authenticate Git. It runs a bounded list of existing offline commands sequentially, including local HTTP artifact checking on loopback. It records real duration, exit code and SHA-256 of outputs. Generated outputs live under a new private proof directory; source and artifact hashes are checked after the audit.
+
+Example (paths are placeholders and must refer to the current verified release; both output paths must be new):
+
+```sh
+python3 -B scripts/ops_readiness.py \
+  --source "$ISOLATED_SOURCE" --base-git "$LOCAL_GIT_REPOSITORY" \
+  --artifact "$VERIFIED_PUBLIC_DOWNLOAD" --sha "$RELEASE_SHA" \
+  --ledger "$PRIVATE_JOURNAL" --reports "$PRIVATE_REPORTS" --bridge "$PRIVATE_BRIDGE" \
+  --since 'YYYY-MM-DDTHH:00:00+01:00' --as-of "$ACTUAL_MADRID_ISO" \
+  --finance "$LATEST_AUTHORIZED_FINANCE_RECEIPT" \
+  --output "$NEW_PRIVATE_REPORT" --proof-dir "$NEW_PRIVATE_PROOF_DIR"
+```
+
+For a lightweight reconnection audit, import only the pure `read_ledger`, `audit_slots` and `bridge_evidence` functions in the existing authorized monitor. Do not start a parallel automation; no claim or repair is performed by these read-only functions.
+
+The 17 rows use the canonical P3-01…P3-17 identifiers. Financial proof remains partial unless every provider and historical balance is certified. Integrity tests prove structural consistency, not factual source accuracy. Worldwide/city/artist/venue/promoter/label/ticket/history/radar/source metrics distinguish inventory, reviewed records and actual source work. Promoter and label are separate rows; the combined queue does not prove a separate label worker. HYPE is editorial unless documented measured evidence exists; IMPACT review records are not celebration or measured scores. Interlink keeps explicit/nominal/candidate identities separate. Local durations are not ETA or continuous remote uptime.
+
+`test-command-center-policy.sql` is a psql-only fixture for a new Unix-socket database named `aaa_policy_fixture`, with synthetic auth helpers and fictitious owner/nonowner identities. It refuses other databases and TCP listeners. It includes the real policy source via relative include, rejects missing/anonymous JWT claims, detects null owner RPC, tests client privileges and verifies rollback. Never execute against hosted Supabase. Native local checks do not replace a real authorized nonowner account or physical-device/end-to-end provider validation.
+
+No production data, authorization tokens, credentials or private snapshots are written or exported by this audit.

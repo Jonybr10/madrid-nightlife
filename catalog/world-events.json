@@ -22,16 +22,29 @@
       "aliases": [],
       "id": "artist-indira-paganotto",
       "identityStatus": "Perfil artístico identificado por Resident Advisor y programación oficial de Hï Ibiza.",
+      "labelIds": [
+        "artcore-records"
+      ],
       "music": {
-        "basis": "Estilo del perfil artístico, no clasificación del cartel completo.",
+        "basis": "Estilo descrito en fuente directa del artista; no género de todas sus actuaciones.",
         "ids": [
           "techno",
           "psytrance"
         ],
         "primary": "techno",
+        "source": "https://indirapaganotto.com/indira/about/",
         "status": "editorial"
       },
       "name": "Indira Paganotto",
+      "profileEvidence": {
+        "additionalSources": [
+          "https://indirapaganotto.com/artcore/",
+          "https://www.hiibiza.com/news/the-indira-paganotto-hi-ibiza-interview"
+        ],
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "source": "https://indirapaganotto.com/indira/about/"
+      },
       "source": "https://ra.co/dj/indirapaganotto",
       "web": "https://indirapaganotto.com/"
     },
@@ -19243,6 +19256,9 @@
       "venueId": "es-barcelona-esferic"
     },
     {
+      "additionalSources": [
+        "https://inputbcn.com/evento/prism-hard-pres-nye-with-dexphase-barbara-lago-daniella-da-silva/"
+      ],
       "artists": [
         "Dexphase",
         "Bárbara Lago",
@@ -19250,7 +19266,7 @@
         "Giusseppi"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "Barcelona",
       "country": "ES",
       "currency": "EUR",
@@ -19258,7 +19274,7 @@
       "demandSignal": null,
       "endDate": "2027-01-01",
       "endTime": "06:00",
-      "genre": null,
+      "genre": "Techno / Hardcore",
       "historyStatus": null,
       "hype": 54,
       "hypeCoverage": 25,
@@ -19357,10 +19373,14 @@
         "source": "https://ra.co/events/2582464"
       },
       "price": 30,
-      "priceBasis": "listed cost 30; EUR inferred from Barcelona; fees and availability unverified",
+      "priceBasis": "30 EUR de registro anterior; RA vuelve a mostrar 30 sin moneda explícita. Importe y disponibilidad no reconfirmados.",
       "promoter": "PRISM HARD",
+      "promoters": [
+        "INPUT High Fidelity Dance Club"
+      ],
       "regionId": "ES-B",
       "source": "https://ra.co/events/2582464",
+      "sourceEvidenceNote": "RA identifica INPUT como promotor y PRISM HARD como marca del anuncio, géneros Techno/Hardcore y cartel concordante con el programa oficial. El importe anterior no se reconfirma en moneda ni disponibilidad.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2582464",
@@ -20684,6 +20704,7 @@
       "venueId": "us-nyc-nowadays"
     },
     {
+      "additionalSources": [],
       "artists": [
         "Solid-Funk",
         "Ze Salvador",
@@ -20698,7 +20719,7 @@
         "Francisca Urbano"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "Lisbon",
       "country": "PT",
       "currency": "EUR",
@@ -20706,7 +20727,7 @@
       "demandSignal": null,
       "endDate": "2027-01-01",
       "endTime": "05:00",
-      "genre": null,
+      "genre": "Electronica",
       "historyStatus": null,
       "hype": 50,
       "hypeCoverage": 0,
@@ -20805,10 +20826,15 @@
         "source": "https://ra.co/events/2591964"
       },
       "price": 20,
-      "priceBasis": "listed cost 20; EUR inferred from Lisbon; fees and availability unverified",
+      "priceBasis": "20 EUR de registro anterior; RA vuelve a mostrar 20 sin moneda explícita. Importe y disponibilidad no reconfirmados.",
       "promoter": "Bloop / Collect",
+      "promoters": [
+        "bloop",
+        "Collect LX Factory"
+      ],
       "regionId": "PT-11",
       "source": "https://ra.co/events/2591964",
+      "sourceEvidenceNote": "RA identifica bloop y Collect LX Factory como promotores y Electronica como género. Importe anterior no reconfirmado en moneda o disponibilidad.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2591964",
@@ -20948,7 +20974,7 @@
         "Yeti Mind Tricks"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "Amsterdam",
       "country": "NL",
       "currency": "EUR",
@@ -20956,7 +20982,7 @@
       "demandSignal": null,
       "endDate": "2027-01-01",
       "endTime": "08:00",
-      "genre": null,
+      "genre": "Techno / House",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -21056,11 +21082,16 @@
         "source": "https://ra.co/events/2573279"
       },
       "price": 19.5,
-      "priceBasis": "listed range €19.50–49.50; fees and availability unverified",
+      "priceBasis": "RA anuncia 19,50–49,50 EUR; disponibilidad y gastos no comprobados.",
       "priceMax": 49.5,
       "promoter": "RADION / SubjectDetroit",
+      "promoters": [
+        "RADION",
+        "SubjectDetroit"
+      ],
       "regionId": "NL-NH",
       "source": "https://ra.co/events/2573279",
+      "sourceEvidenceNote": "Revisión 2026-12-31: RA identifica géneros y los dos promotores; anuncia 19,50–49,50 EUR sin confirmar disponibilidad ni tramo. Enlace externo no revalidado.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "time": "22:00",
@@ -21418,13 +21449,18 @@
       "venueId": "us-la-moroccan"
     },
     {
+      "additionalSources": [
+        "https://calendar.zeyzeymiami.com/shows/new-years-eve-with-dabuell-dj-set-31-dec",
+        "https://app.opendate.io/e/new-years-eve-with-dabeull-dj-set-december-31-2026-757937"
+      ],
       "artists": [
         "Dabeull"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "city": "Miami",
       "country": "US",
+      "currency": "USD",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": "2027-01-01",
@@ -21524,13 +21560,20 @@
         "sha256": "d8aca9a6a539b3b769728b2a8bafdead952c01e12caf59d653225d448125c3bf",
         "source": "https://ra.co/events/2577208"
       },
+      "price": 43.37,
+      "priceBasis": "Rango 43,37–86,75 USD anunciado en web oficial de ZeyZey; gastos finales y disponibilidad no comprobados.",
+      "priceMax": 86.75,
       "promoter": "Zey Zey",
+      "promoters": [
+        "ZeyZey",
+        "Riviera Social Club"
+      ],
       "regionId": "US-FL",
       "source": "https://ra.co/events/2577208",
-      "sourceEvidenceNote": "RA identified genre Funk/Soul. Existing date, schedule, credited artist and ticket unchanged. No price claim.",
+      "sourceEvidenceNote": "RA identified genre Funk/Soul. Existing date, schedule, credited artist and ticket unchanged. No price claim. Revisión 2026-12-31: Calendario del recinto anuncia 43,37–86,75 USD y coproductor Riviera Social Club. Vendedor Opendate coincide con fecha, sede y promotores. Rango publicado, no precio final de compra.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
-      "ticket": "https://ra.co/events/2577208",
+      "ticket": "https://app.opendate.io/e/new-years-eve-with-dabeull-dj-set-december-31-2026-757937",
       "time": "20:00",
       "timeZone": "America/New_York",
       "title": "New Years Eve with Dabeull",
@@ -22534,10 +22577,10 @@
         "BLACKJESUS"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "city": "Prague",
       "country": "CZ",
-      "currency": null,
+      "currency": "CZK",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": "2027-01-01",
@@ -22623,11 +22666,12 @@
         "source": "https://ra.co/events/2510342",
         "status": "event_secondary"
       },
-      "price": null,
+      "price": 3000,
+      "priceBasis": "Tarifa final/puerta de 3.000 Kč anunciada en texto público de RA; no se verifica tarifa vigente de preventa, gastos ni disponibilidad.",
       "promoter": "New Bohemian Tours s.r.o.",
       "regionId": "CZ-10",
       "source": "https://ra.co/events/2510342",
-      "sourceEvidenceNote": "RA explicit schedule and ticket link. New RA lineup differs from original credits: no credit or price replacement without corroboration.",
+      "sourceEvidenceNote": "RA explicit schedule and ticket link. New RA lineup differs from original credits: no credit or price replacement without corroboration. Revisión 2026-12-31: RA publica expresamente 3.000 Kč como tarifa final/puerta, no se confunde con otro importe sin moneda mostrado en ficha. Se conserva discrepancia nominal anterior.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2510342",
@@ -23872,7 +23916,7 @@
         "Soja"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-31",
       "city": "Brussels",
       "country": "BE",
       "currency": "EUR",
@@ -23881,7 +23925,7 @@
       "doorsCocktailTime": "22:00",
       "endDate": "2027-01-01",
       "endTime": "06:00",
-      "genre": null,
+      "genre": "House / Tech House",
       "historyStatus": null,
       "hype": 50,
       "hypeCoverage": 0,
@@ -23968,7 +24012,8 @@
         "status": "pending"
       },
       "price": 15,
-      "priceBasis": "Precio anunciado: preventa EUR 15; puerta EUR 20. No acredita disponibilidad, comisiones ni precio final.",
+      "priceBasis": "15 EUR preventa anunciada; 20 EUR puerta sujeto a cupo; gastos y disponibilidad no comprobados.",
+      "priceMax": 20,
       "priceSource": "https://ra.co/events/2594757",
       "promoter": "Jalousy",
       "recoveryEvidence": [
@@ -23994,8 +24039,10 @@
       ],
       "regionId": "BE-BRU",
       "source": "https://ra.co/events/2594757",
+      "sourceEvidenceNote": "Revisión 2026-12-31: RA indica House/Tech House, 15 EUR preventa y 20 EUR puerta hasta agotar. La apertura de bar a las 22:00 no sustituye hora de club 23:59.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
+      "ticket": "https://ra.co/events/2594757",
       "time": "23:59",
       "timeZone": "Europe/Brussels",
       "title": "Jalousy - NYE",
@@ -24013,7 +24060,7 @@
         "Gunni"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "city": "Brussels",
       "country": "BE",
       "currency": null,
@@ -24021,7 +24068,7 @@
       "demandSignal": null,
       "endDate": "2027-01-01",
       "endTime": "08:00",
-      "genre": null,
+      "genre": "House / Bass",
       "historyStatus": null,
       "hype": 50,
       "hypeCoverage": 0,
@@ -24134,7 +24181,7 @@
       ],
       "regionId": "BE-BRU",
       "source": "https://ra.co/events/2589582",
-      "sourceEvidenceNote": "RA Tickets channel displays sold out and active resale; link is retained for listing/resale, not a promise of availability.",
+      "sourceEvidenceNote": "RA Tickets channel displays sold out and active resale; link is retained for listing/resale, not a promise of availability. Revisión 2026-12-31: RA indica House/Bass, PLATINE.BXL y Hexagon como coorganizadores y preventa RA agotada; no se atribuye agotamiento a otros canales. Se conserva la observación previa y el enlace operativo sin cambiar; revalidación documental de coincidencia.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticket": "https://ra.co/events/2589582",
@@ -24154,7 +24201,8 @@
     },
     {
       "additionalSources": [
-        "https://www.fuse.be/events/fuse-presents-nye-w-len-faki-steffi"
+        "https://www.fuse.be/events/fuse-presents-nye-w-len-faki-steffi",
+        "https://ra.co/events/2560022?partnerId=residentadvisor&sharedId=&subId1=&subId3=1kX2xu9mdbOf9aBANOe9a5"
       ],
       "advertisedTicketPrices": [
         {
@@ -24180,14 +24228,14 @@
         "Innershades"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-31",
       "city": "Brussels",
       "country": "BE",
       "currency": "EUR",
       "date": "2026-12-31",
       "demandSignal": null,
       "endDate": null,
-      "genre": null,
+      "genre": "Techno / House",
       "historyStatus": null,
       "hype": 53,
       "hypeCoverage": 25,
@@ -24263,13 +24311,14 @@
         "status": "pending"
       },
       "price": 25,
-      "priceBasis": "Precio anunciado: preventa EUR 25; puerta EUR 30. No acredita disponibilidad, comisiones ni precio final.",
+      "priceBasis": "Página oficial Fuse anuncia 25 EUR preventa y 30 EUR puerta. RA Tickets figura agotado; puerta no comprobada.",
       "priceConflict": {
         "currency": null,
         "listedCost": 20,
         "resolution": "Not comparable without currency; source-qualified organizer advertised prices only",
         "source": "https://ra.co/events/2560022"
       },
+      "priceMax": 30,
       "priceSource": "https://www.fuse.be/events/fuse-presents-nye-w-len-faki-steffi",
       "promoter": "Fuse",
       "recoveryEvidence": [
@@ -24307,6 +24356,7 @@
         ]
       },
       "source": "https://ra.co/events/2560022",
+      "sourceEvidenceNote": "Revisión 2026-12-31: RA marca preventa RA agotada, géneros Techno/House y cierre 08:00; recinto anuncia 07:00, así que no fijamos cierre. Recinto anuncia 25 EUR preventa y 30 EUR puerta; no se garantiza stock. Se conserva la observación previa y el enlace operativo sin cambiar; revalidación documental de coincidencia.",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
       "ticketAvailability": {
@@ -54812,7 +54862,7 @@
         "Holly Lester"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-31",
       "city": "London",
       "country": "GB",
       "currency": null,
@@ -54820,7 +54870,7 @@
       "demandSignal": null,
       "endDate": "2027-01-10",
       "endTime": "06:00",
-      "genre": null,
+      "genre": "Techno / House",
       "historyStatus": "announced",
       "hype": null,
       "hypeCoverage": 0,
@@ -54854,6 +54904,7 @@
       ],
       "regionId": "GB-ENG",
       "source": "https://ra.co/events/2592384",
+      "sourceEvidenceNote": "RA identifica los tres promotores y Techno/House como géneros. Precio y disponibilidad no comprobados.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -56252,7 +56303,7 @@
         "FATBOY SENSATION 2k"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-31",
       "city": "Buenos Aires",
       "country": "AR",
       "currency": "ARS",
@@ -56287,14 +56338,16 @@
       },
       "poster": null,
       "price": 20000,
-      "priceBasis": "QR gratuito anunciado 22:00–00:00; 20.000 ARS de 00:01–04:00. Cierre entrada 04:00. Tarifa anunciada de pago, no precio mínimo universal ni disponibilidad actual; sin verificación de comisiones o checkout.",
+      "priceBasis": "Importe de puerta anunciado tras franja de QR sin cargo; condiciones específicas según la ficha. Moneda explícita ISO no mostrada en RA.",
       "priceHistory": [],
+      "promoter": "Joe Silva",
       "promoters": [
         "Joe Silva",
         "Guille"
       ],
       "regionId": "AR-C",
       "source": "https://es.ra.co/events/2613019",
+      "sourceEvidenceNote": "Revisión 2026-12-31: Campo Promoters de RA nombra Joe Silva y Guille para este evento. No identifica personalidad jurídica. Entrada gratuita condicionada por QR en franja horaria; 20.000 pesos preexistentes no se reinterpretan como precio universal. Disponibilidad no comprobada.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -56315,7 +56368,7 @@
         "FIREWITCH"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-29",
+      "checkedAt": "2026-12-31",
       "city": "Buenos Aires",
       "country": "AR",
       "currency": "ARS",
@@ -56350,14 +56403,16 @@
       },
       "poster": null,
       "price": 20000,
-      "priceBasis": "QR gratuito anunciado 00:00–00:30; 20.000 ARS de 00:31–01:00 con consumición y 01:01–04:00 sin consumición. Cierre entrada 04:00. Tarifa anunciada de pago, no precio mínimo universal ni disponibilidad actual; sin verificación de comisiones o checkout.",
+      "priceBasis": "Importe de puerta anunciado tras franja de QR sin cargo; condiciones específicas según la ficha. Moneda explícita ISO no mostrada en RA.",
       "priceHistory": [],
+      "promoter": "Joe Silva",
       "promoters": [
         "Joe Silva",
         "Guille"
       ],
       "regionId": "AR-C",
       "source": "https://es.ra.co/events/2616358",
+      "sourceEvidenceNote": "Revisión 2026-12-31: Campo Promoters de RA nombra Joe Silva y Guille para este evento. No identifica personalidad jurídica. Entrada gratuita condicionada por QR en franja horaria; 20.000 pesos preexistentes no se reinterpretan como precio universal. Disponibilidad no comprobada.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -56552,6 +56607,501 @@
       "timeZone": "Europe/Rome",
       "title": "OUR FRIDAY",
       "venueId": "it-rome-neo-club-roma"
+    },
+    {
+      "additionalSources": [
+        "https://inputbcn.com/evento/prism-pres-symbolism-by-ben-sims-4/",
+        "https://inputbcn.com/events/"
+      ],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "Ben Sims",
+        "Insolate",
+        "Dynamic Forces"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "Barcelona",
+      "country": "ES",
+      "currency": null,
+      "date": "2027-02-06",
+      "demandSignal": null,
+      "endDate": "2027-02-07",
+      "endTime": "06:00",
+      "genre": "Techno",
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2611929",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-02-07",
+        "endTime": "06:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://es.ra.co/events/2611929",
+        "startDate": "2027-02-06",
+        "startTime": "23:59",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [
+          "techno"
+        ],
+        "source": "https://es.ra.co/events/2611929",
+        "status": "event_secondary"
+      },
+      "poster": null,
+      "price": null,
+      "priceBasis": null,
+      "promoter": "INPUT High Fidelity Dance Club",
+      "promoters": [
+        "INPUT High Fidelity Dance Club"
+      ],
+      "regionId": "ES-B",
+      "source": "https://es.ra.co/events/2611929",
+      "sourceEvidenceNote": "Programa oficial confirma fecha, cartel y horario; RA publica 40 sin moneda explícita, precio desconocido. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": "https://es.ra.co/events/2611929",
+      "time": "23:59",
+      "timeZone": "Europe/Madrid",
+      "title": "PRISM pres SYMBOLISM by Ben Sims",
+      "venueId": "es-barcelona-input"
+    },
+    {
+      "additionalSources": [
+        "https://inputbcn.com/evento/onirica-pres-kevin-de-vries/",
+        "https://inputbcn.com/events/",
+        "https://www.kevin-de-vries.com/shows"
+      ],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "Kevin de Vries",
+        "Marian Ariss",
+        "MARA BRAVO"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "Barcelona",
+      "country": "ES",
+      "currency": null,
+      "date": "2027-02-13",
+      "demandSignal": null,
+      "endDate": "2027-02-14",
+      "endTime": "06:00",
+      "genre": "Techno",
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2602704",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-02-14",
+        "endTime": "06:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://ra.co/events/2602704",
+        "startDate": "2027-02-13",
+        "startTime": "23:59",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [
+          "techno"
+        ],
+        "source": "https://ra.co/events/2602704",
+        "status": "event_secondary"
+      },
+      "poster": null,
+      "price": null,
+      "priceBasis": null,
+      "promoter": "INPUT High Fidelity Dance Club",
+      "promoters": [
+        "INPUT High Fidelity Dance Club"
+      ],
+      "regionId": "ES-B",
+      "source": "https://ra.co/events/2602704",
+      "sourceEvidenceNote": "Programa oficial y gira del artista corroboran fecha. RA publica 20 sin moneda explícita, precio desconocido. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": "https://ra.co/events/2602704",
+      "time": "23:59",
+      "timeZone": "Europe/Madrid",
+      "title": "Onirica pres. Kevin de Vries",
+      "venueId": "es-barcelona-input"
+    },
+    {
+      "additionalSources": [
+        "https://inputbcn.com/evento/input-pres-ryan-elliott-bashkka/",
+        "https://inputbcn.com/events/"
+      ],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "Ryan Elliott",
+        "BASHKKA",
+        "MALENA"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "Barcelona",
+      "country": "ES",
+      "currency": null,
+      "date": "2027-02-19",
+      "demandSignal": null,
+      "endDate": "2027-02-20",
+      "endTime": "06:00",
+      "genre": "Minimal / Deep House",
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2614699",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-02-20",
+        "endTime": "06:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://ra.co/events/2614699",
+        "startDate": "2027-02-19",
+        "startTime": "23:59",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [
+          "deep-house"
+        ],
+        "source": "https://ra.co/events/2614699",
+        "status": "event_secondary"
+      },
+      "poster": null,
+      "price": null,
+      "priceBasis": null,
+      "promoter": "INPUT High Fidelity Dance Club",
+      "promoters": [
+        "INPUT High Fidelity Dance Club"
+      ],
+      "regionId": "ES-B",
+      "source": "https://ra.co/events/2614699",
+      "sourceEvidenceNote": "Programa oficial confirma fecha, artistas y horario. RA publica 40 sin moneda explícita, precio desconocido. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": "https://ra.co/events/2614699",
+      "time": "23:59",
+      "timeZone": "Europe/Madrid",
+      "title": "INPUT pres Ryan Elliott & BASHKKA",
+      "venueId": "es-barcelona-input"
+    },
+    {
+      "additionalSources": [
+        "https://shotgun.live/en/venues/collect-lx-factory"
+      ],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "Swayzak",
+        "Nick Craddock"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "Lisbon",
+      "country": "PT",
+      "currency": "EUR",
+      "date": "2027-02-20",
+      "demandSignal": null,
+      "endDate": "2027-02-21",
+      "endTime": "03:00",
+      "genre": "Deep House / Electronica",
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2609034",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-02-21",
+        "endTime": "03:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://ra.co/events/2609034",
+        "startDate": "2027-02-20",
+        "startTime": "19:00",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [
+          "deep-house",
+          "electronic"
+        ],
+        "source": "https://ra.co/events/2609034",
+        "status": "event_secondary"
+      },
+      "poster": null,
+      "price": 10,
+      "priceBasis": "Precio anunciado de 10 EUR en página pública del organizador en Shotgun, no precio final de compra.",
+      "promoter": "Collect LX Factory",
+      "promoters": [
+        "Collect LX Factory"
+      ],
+      "regionId": "PT-11",
+      "source": "https://ra.co/events/2609034",
+      "sourceEvidenceNote": "RA y Shotgun del organizador coinciden en fecha y sede; listado Shotgun publica precio explícito. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": "https://shotgun.live/en/events/collect-lx-factory-presents-swayzak-live",
+      "time": "19:00",
+      "timeZone": "Europe/Lisbon",
+      "title": "Collect LX Factory presents Swayzak (live)",
+      "venueId": "pt-lisbon-collect"
+    },
+    {
+      "additionalSources": [],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "Kapote",
+        "Sam Ruffillo",
+        "Pontcho"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "Paris",
+      "country": "FR",
+      "currency": "EUR",
+      "date": "2027-02-26",
+      "demandSignal": null,
+      "endDate": "2027-02-27",
+      "endTime": "07:00",
+      "genre": "House",
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2610532",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-02-27",
+        "endTime": "07:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://de.ra.co/events/2610532",
+        "startDate": "2027-02-26",
+        "startTime": "23:59",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [
+          "house"
+        ],
+        "source": "https://de.ra.co/events/2610532",
+        "status": "event_secondary"
+      },
+      "poster": null,
+      "price": 16,
+      "priceBasis": "Tramos 16/21 EUR publicados en RA, sin garantía de disponibilidad, comisión ni total.",
+      "priceMax": 21,
+      "promoter": "Rex Club",
+      "promoters": [
+        "Rex Club",
+        "Toy Tonics"
+      ],
+      "regionId": "FR-IDF",
+      "source": "https://de.ra.co/events/2610532",
+      "sourceEvidenceNote": "RA acredita a ambos promotores, artistas, horario, género y moneda. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": "https://de.ra.co/events/2610532",
+      "time": "23:59",
+      "timeZone": "Europe/Paris",
+      "title": "Toy Tonics Jam Paris: Kapote, Sam Ruffillo, Pontcho",
+      "venueId": "fr-paris-rex"
+    },
+    {
+      "additionalSources": [
+        "https://www.aufildesvoix.com/programmation/guts-all-night-long/"
+      ],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "GUTS"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "Paris",
+      "country": "FR",
+      "currency": "EUR",
+      "date": "2027-03-13",
+      "demandSignal": null,
+      "endDate": "2027-03-14",
+      "endTime": "07:00",
+      "genre": "Funk / Soul / Afro House",
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2590199",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-03-14",
+        "endTime": "07:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://ra.co/events/2590199",
+        "startDate": "2027-03-13",
+        "startTime": "23:59",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [
+          "funk",
+          "soul",
+          "afro-house"
+        ],
+        "source": "https://ra.co/events/2590199",
+        "status": "event_secondary"
+      },
+      "poster": null,
+      "price": 16,
+      "priceBasis": "Tramos 16/21 EUR publicados en RA; disponibilidad y gastos no comprobados.",
+      "priceMax": 21,
+      "promoter": "Rex Club",
+      "promoters": [
+        "Rex Club"
+      ],
+      "regionId": "FR-IDF",
+      "source": "https://ra.co/events/2590199",
+      "sourceEvidenceNote": "Festival oficial y Shotgun corroboran actuación específica en Rex Club, separada del evento del Trianon. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": "https://shotgun.live/en/events/guts-all-night-long-festival-afdv-20th-b-day",
+      "time": "23:59",
+      "timeZone": "Europe/Paris",
+      "title": "GUTS - all night long - Festival AFDV - 20th b-day",
+      "venueId": "fr-paris-rex"
+    },
+    {
+      "additionalSources": [],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "Jeff Mills"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "Rome",
+      "country": "IT",
+      "currency": null,
+      "date": "2027-03-13",
+      "demandSignal": null,
+      "endDate": "2027-03-14",
+      "endTime": "06:00",
+      "genre": null,
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2605305",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-03-14",
+        "endTime": "06:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://ra.co/events/2605305",
+        "startDate": "2027-03-13",
+        "startTime": "23:00",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [],
+        "source": null,
+        "status": "pending"
+      },
+      "poster": null,
+      "price": null,
+      "priceBasis": null,
+      "promoter": "Minù - Circolo degli Illuminati",
+      "promoters": [
+        "Minù - Circolo degli Illuminati"
+      ],
+      "regionId": "IT-62",
+      "source": "https://ra.co/events/2605305",
+      "sourceEvidenceNote": "Ficha RA publicada por promotor con programa y horario; no presenta canal de venta, precio ni género explícito. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": null,
+      "time": "23:00",
+      "timeZone": "Europe/Rome",
+      "title": "Minù: Jeff Mills",
+      "venueId": "it-rome-circolo-degli-illuminati"
+    },
+    {
+      "additionalSources": [],
+      "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
+      "artists": [
+        "Rødhåd",
+        "Fadi Mohem",
+        "DJ Plant Texture",
+        "Nastia Reigel",
+        "Jacklyn"
+      ],
+      "artistsCoverage": "partial_listing_extract",
+      "checkedAt": "2026-12-31",
+      "city": "London",
+      "country": "GB",
+      "currency": null,
+      "date": "2027-03-20",
+      "demandSignal": null,
+      "endDate": "2027-03-21",
+      "endTime": "07:00",
+      "genre": "Techno",
+      "historyStatus": "announced",
+      "hype": null,
+      "hypeCoverage": 0,
+      "id": "ra-2572649",
+      "impact": null,
+      "impactScheduleEvidence": {
+        "endDate": "2027-03-21",
+        "endTime": "07:00",
+        "limitation": "not actual end",
+        "method": "explicit advertised interval; scheduled, not held",
+        "observedAt": "2026-12-31T00:22:19.713089+00:00",
+        "source": "https://ra.co/events/2572649",
+        "startDate": "2027-03-20",
+        "startTime": "23:00",
+        "timezoneBasis": "verified venue city"
+      },
+      "music": {
+        "ids": [
+          "techno"
+        ],
+        "source": "https://ra.co/events/2572649",
+        "status": "event_secondary"
+      },
+      "poster": null,
+      "price": null,
+      "priceBasis": null,
+      "promoter": "fabric",
+      "promoters": [
+        "fabric"
+      ],
+      "regionId": "GB-ENG",
+      "source": "https://ra.co/events/2572649",
+      "sourceEvidenceNote": "Ficha RA del promotor con cartel parcial TBA; no se añaden nombres sin confirmar ni precio. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Resident Advisor",
+      "status": "listed",
+      "ticket": "https://ra.co/events/2572649",
+      "time": "23:00",
+      "timeZone": "Europe/London",
+      "title": "fabric: Rødhåd, Fadi Mohem, DJ Plant Texture, Nastia Reigel + more",
+      "venueId": "gb-london-fabric"
     }
   ],
   "geocodingAudit": {
@@ -56568,7 +57118,27 @@
   },
   "hypeModelAsOf": "2026-11-29",
   "hypeModelVersion": "2.0.1",
-  "labels": [],
+  "labels": [
+    {
+      "additionalSources": [
+        "https://indirapaganotto.com/indira/about/",
+        "https://www.hiibiza.com/news/the-indira-paganotto-hi-ibiza-interview"
+      ],
+      "coverage": "partial",
+      "evidenceCheckedAt": "2026-12-31",
+      "founderArtistIds": [
+        "artist-indira-paganotto"
+      ],
+      "id": "artcore-records",
+      "music": {
+        "ids": [],
+        "status": "pending"
+      },
+      "name": "ARTCORE",
+      "operatorArtistIds": [],
+      "source": "https://indirapaganotto.com/artcore/"
+    }
+  ],
   "lastResearchRun": {
     "added": 220,
     "date": "2026-11-27",
@@ -61852,11 +62422,20 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://lapaloma.com/en/contacto/",
+        "https://guia.barcelona.cat/en/detall/sala-de-festes-la-paloma_99400504492.html"
+      ],
+      "address": "Carrer del Tigre 27, 08001 Barcelona, España",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "Carrer Del Tigre 27, 08001 Barcelona, Barcelona, Spain"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o fuente municipal/turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://lapaloma.com/en/contacto/"
       },
       "category": "recinto",
       "city": "Barcelona",
@@ -62486,11 +63065,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://labellevilloise.com/infos-pratiques/"
+      ],
+      "address": "19-21 rue Boyer, 75020 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "19 Rue Boyer, 75020 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o fuente municipal/turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://labellevilloise.com/infos-pratiques/"
       },
       "category": "recinto",
       "city": "Paris",
@@ -62507,11 +63094,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.lehasardludique.paris/infos-pratiques"
+      ],
+      "address": "128 avenue de Saint-Ouen, 75018 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "128 Avenue de Saint-Ouen, 75018 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o fuente municipal/turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.lehasardludique.paris/infos-pratiques"
       },
       "category": "recinto",
       "city": "Paris",
@@ -62658,7 +63253,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.casinodeparis.fr/fr/contact"
+      ],
+      "address": "16 rue de Clichy, 75009 Paris, France",
+      "addressEvidence": {
+        "basis": "Dirección oficial del recinto",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.casinodeparis.fr/fr/contact"
+      },
       "category": "recinto",
       "city": "Paris",
       "coordinates": null,
@@ -62693,11 +63296,20 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://petitbain.org/infos-pratiques/",
+        "https://parisjetaime.com/culture/le-petit-bain-p1071"
+      ],
+      "address": "7 Port de la Gare, 75013 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "7 Port de la Gare, 75013 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o fuente municipal/turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://petitbain.org/infos-pratiques/"
       },
       "category": "recinto",
       "city": "Paris",
@@ -62738,11 +63350,20 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://parisjetaime.com/culture/la-maroquinerie-p1279",
+        "https://annuaire-entreprises.data.gouv.fr/etablissement/41312949500011"
+      ],
+      "address": "23 rue Boyer, 75020 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "23 Rue Boyer, 75020 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o fuente municipal/turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://parisjetaime.com/culture/la-maroquinerie-p1279"
       },
       "category": "recinto",
       "city": "Paris",
@@ -62778,11 +63399,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://bizzartclub.com/contact/"
+      ],
+      "address": "167 quai de Valmy, 75010 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "167 Quai de Valmy, 75010 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección oficial del recinto",
+        "checkedAt": "2026-12-31",
+        "source": "https://bizzartclub.com/contact/"
       },
       "category": "recinto",
       "city": "Paris",
@@ -62908,11 +63537,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://lacigale.fr/infos-pratiques/"
+      ],
+      "address": "120 boulevard Marguerite de Rochechouart, 75018 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "120 Boulevard de Rochechouart, 75018 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección oficial del recinto",
+        "checkedAt": "2026-12-31",
+        "source": "https://lacigale.fr/infos-pratiques/"
       },
       "category": "recinto",
       "city": "Paris",
@@ -62948,11 +63585,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.olympiahall.com/acces/"
+      ],
+      "address": "28 boulevard des Capucines, 75009 Paris, France",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "28 Boulevard des Capucines, 75009 Paris, France"
+      },
+      "addressEvidence": {
+        "basis": "Dirección oficial del recinto",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.olympiahall.com/acces/"
       },
       "category": "recinto",
       "city": "Paris",
@@ -64778,7 +65423,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.melkweg.nl/en/info/?as_partial=1"
+      ],
+      "address": "Lijnbaansgracht 234a, Amsterdam, Netherlands",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o fuente municipal/turística",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.melkweg.nl/en/info/?as_partial=1"
+      },
       "category": "recinto",
       "city": "Amsterdam",
       "coordinates": null,

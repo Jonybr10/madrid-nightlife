@@ -63710,7 +63710,25 @@
       "name": "Union Club, Vauxhall",
       "regionId": "GB-ENG",
       "source": "https://ra.co/events/2554394",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/London",
+      "venueTimeZoneEvidence": {
+        "address": "66 Albert Embankment, London, United Kingdom",
+        "city": "London",
+        "country": "GB",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "edb0365b96c10de2777e8a33636ffc53928abc980a8a625a880b638853af7a8f",
+        "locationSource": "https://www.clubunion.co.uk/Union/Contact.html",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "gb-london-union-club-vauxhall",
+        "venueSource": "https://www.clubunion.co.uk/Union/Contact.html",
+        "zone": "Europe/London"
+      }
     },
     {
       "activeStatus": "Anuncio localizado; actividad independiente pendiente",
@@ -63830,7 +63848,25 @@
       "name": "MIRABLAU",
       "regionId": "ES-B",
       "source": "https://xceed.me/en/barcelona/events",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Madrid",
+      "venueTimeZoneEvidence": {
+        "address": "Plaça del Doctor Andreu s/n, 08035 Barcelona, España",
+        "city": "Barcelona",
+        "country": "ES",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "76ca754577bc6e9f6ccfe7e68fa8a78e36e707dddf2465ea2bb6416ef3aebd60",
+        "locationSource": "https://mirablaubcn.cat/contacto_cast/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "es-barcelona-mirablau",
+        "venueSource": "https://mirablaubcn.cat/contacto_cast/",
+        "zone": "Europe/Madrid"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -63884,7 +63920,25 @@
       "name": "La Paloma",
       "regionId": "ES-B",
       "source": "https://xceed.me/en/barcelona/events",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Madrid",
+      "venueTimeZoneEvidence": {
+        "address": "Carrer del Tigre 27, 08001 Barcelona, España",
+        "city": "Barcelona",
+        "country": "ES",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "3348f932632d5c53b270999a6aa3fb8faf51e4eb3f69aeef01532485be0a407a",
+        "locationSource": "https://lapaloma.com/en/contacto/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "es-barcelona-la-paloma",
+        "venueSource": "https://lapaloma.com/en/contacto/",
+        "zone": "Europe/Madrid"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -63957,7 +64011,25 @@
       "name": "ICE BAR Barcelona",
       "regionId": "ES-B",
       "source": "https://xceed.me/en/barcelona/events",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Madrid",
+      "venueTimeZoneEvidence": {
+        "address": "Carrer de Ramon Trias Fargas, 2, Barcelona, España",
+        "city": "Barcelona",
+        "country": "ES",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "eca93293c2835c32a721545599f12474da07c27ff88194903c16596c40b2b4bc",
+        "locationSource": "https://icebarcelona.com/como-llegar/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "es-barcelona-ice-bar-barcelona",
+        "venueSource": "https://icebarcelona.com/como-llegar/",
+        "zone": "Europe/Madrid"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64075,7 +64147,25 @@
       "name": "Slow Club",
       "regionId": "ES-B",
       "source": "https://xceed.me/en/barcelona/events",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Madrid",
+      "venueTimeZoneEvidence": {
+        "address": "Carrer de París 186, 08036 Barcelona, España",
+        "city": "Barcelona",
+        "country": "ES",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "e6bc123a9c8fb564d90d34f9eb4e03042e2c6d102e60c5c0cc2926b6843f8251",
+        "locationSource": "https://www.slowbarcelona.es/en/contact/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "es-barcelona-slow-club",
+        "venueSource": "https://www.slowbarcelona.es/en/contact/",
+        "zone": "Europe/Madrid"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64128,7 +64218,25 @@
       "name": "Night Tales",
       "regionId": "GB-ENG",
       "source": "https://postercity.net/london/e/ra-2528920/house-of-silk-over-25s-autumn-special-you-can-pay-on-the-doo",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/London",
+      "venueTimeZoneEvidence": {
+        "address": "14 Bohemia Place, London E8 1DU, United Kingdom",
+        "city": "London",
+        "country": "GB",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "48aac7370b01ea82769502ee1ed15c3fcfc0092ea8fbca6f6d81f6742a65a3b3",
+        "locationSource": "https://www.nighttales.co.uk/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "gb-london-night-tales",
+        "venueSource": "https://www.nighttales.co.uk/",
+        "zone": "Europe/London"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64157,7 +64265,25 @@
       "name": "Prince of Peckham",
       "regionId": "GB-ENG",
       "source": "https://postercity.net/london/e/ra-2528920/house-of-silk-over-25s-autumn-special-you-can-pay-on-the-doo",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/London",
+      "venueTimeZoneEvidence": {
+        "address": "1 Clayton Road, London SE15 5JA, United Kingdom",
+        "city": "London",
+        "country": "GB",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "76ab1f0b4da71bc73ccb5fcbdce20f334e3f9cf2f571268506356dd3ba5650a4",
+        "locationSource": "https://princeofpeckham.co.uk/contact/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "gb-london-prince-of-peckham",
+        "venueSource": "https://princeofpeckham.co.uk/contact/",
+        "zone": "Europe/London"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64186,7 +64312,25 @@
       "name": "Palais",
       "regionId": "GB-ENG",
       "source": "https://postercity.net/london/e/ra-2528920/house-of-silk-over-25s-autumn-special-you-can-pay-on-the-doo",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/London",
+      "venueTimeZoneEvidence": {
+        "address": "1A Rye Lane, London SE15 5EW, United Kingdom",
+        "city": "London",
+        "country": "GB",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "f0519720ac86651ad03e2b5e9520a20d81d3ba2df44438b9a8e428120030b863",
+        "locationSource": "https://palais.co.uk/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "gb-london-palais",
+        "venueSource": "https://palais.co.uk/",
+        "zone": "Europe/London"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64229,7 +64373,25 @@
       "name": "HERE at Outernet",
       "regionId": "GB-ENG",
       "source": "https://postercity.net/london/e/ra-2528920/house-of-silk-over-25s-autumn-special-you-can-pay-on-the-doo",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/London",
+      "venueTimeZoneEvidence": {
+        "address": "Charing Cross Road, London WC2H 8LH, United Kingdom",
+        "city": "London",
+        "country": "GB",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "490cc8bc100956b4d26a59d09ab460611d8cccf0e4cf936fe9a468d339863965",
+        "locationSource": "https://www.atgtickets.com/venues/here-at-outernet/venue-info/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "gb-london-here-at-outernet",
+        "venueSource": "https://www.atgtickets.com/venues/here-at-outernet/venue-info/",
+        "zone": "Europe/London"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64590,7 +64752,25 @@
       "name": "La Bellevilloise",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "19-21 rue Boyer, 75020 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "7da8af98d124dca0786326ec13b6c6ed40bbecb2310ae1e5e5b98b1850e64a47",
+        "locationSource": "https://labellevilloise.com/infos-pratiques/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-la-bellevilloise",
+        "venueSource": "https://labellevilloise.com/infos-pratiques/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64648,7 +64828,25 @@
       "name": "Le Hasard Ludique",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "128 avenue de Saint-Ouen, 75018 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "bef6369f883a420fea7e10c6d49fc6995234a6ab04d513e8ec5120dbfbdb7bb5",
+        "locationSource": "https://www.lehasardludique.paris/infos-pratiques",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-le-hasard-ludique",
+        "venueSource": "https://www.lehasardludique.paris/infos-pratiques",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64696,7 +64894,25 @@
       "name": "Péniche Anako",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "Face au 34 quai de la Loire, 75019 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "33d793c4d90ec0500a4689f4c78ca1372f024eb2abe54ed6d25bee3ec94e639b",
+        "locationSource": "https://penicheanako.org/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-peniche-anako",
+        "venueSource": "https://penicheanako.org/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64744,7 +64960,25 @@
       "name": "Les Disquaires",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "6 rue des Taillandiers, 75011 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "29318cd10321925fb25d8298fdb6d5ac07d52cd6c7d60d64f2e726ae41e9ad3d",
+        "locationSource": "https://lesdisquaires.com/le-lieu/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-les-disquaires",
+        "venueSource": "https://lesdisquaires.com/le-lieu/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64773,7 +65007,25 @@
       "name": "La Boule Noire",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "120 boulevard de Rochechouart, 75018 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "6644b75ad9d46090f1f2ad45bb24e7f6a5149928c4b817ebb718355740ceb466",
+        "locationSource": "https://laboule-noire.fr/infos-pratiques/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-la-boule-noire",
+        "venueSource": "https://laboule-noire.fr/infos-pratiques/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64816,7 +65068,25 @@
       "name": "Casino de Paris",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "16 rue de Clichy, 75009 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "f9c5f6d769639ba5ba2d58e16028ec00cf038c6df438a9e972ad79c0dad2948b",
+        "locationSource": "https://www.casinodeparis.fr/fr/contact",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-casino-de-paris",
+        "venueSource": "https://www.casinodeparis.fr/fr/contact",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64870,7 +65140,25 @@
       "name": "Petit Bain",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "7 Port de la Gare, 75013 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "73d310c05b884b7f14df50dedd2dd254ca25965c358dfb83e28dc34feff27186",
+        "locationSource": "https://petitbain.org/infos-pratiques/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-petit-bain",
+        "venueSource": "https://petitbain.org/infos-pratiques/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64919,7 +65207,25 @@
       "name": "La Maroquinerie",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "23 rue Boyer, 75020 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "69683fb3fa8c746c1c6b02c4f1e80f12daf8db218b39ee72c421c1da6613df8d",
+        "locationSource": "https://parisjetaime.com/culture/la-maroquinerie-p1279",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-la-maroquinerie",
+        "venueSource": "https://parisjetaime.com/culture/la-maroquinerie-p1279",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -64977,7 +65283,25 @@
       "name": "Bizz'art",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "167 quai de Valmy, 75010 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "57718e48e9219084534da0c1cadbc50ee2638837782bf8e0dd69020143755839",
+        "locationSource": "https://bizzartclub.com/contact/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-bizz-art",
+        "venueSource": "https://bizzartclub.com/contact/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -65030,7 +65354,25 @@
       "name": "La Dame de Canton",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "Port de la Gare, 75013 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "498573a52e2ba1b0a8437c993437aa48f6e4668ed77a3d5420759dba3d26d904",
+        "locationSource": "https://www.damedecanton.com/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-la-dame-de-canton",
+        "venueSource": "https://www.damedecanton.com/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -65113,7 +65455,25 @@
       "name": "La Cigale",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "120 boulevard Marguerite de Rochechouart, 75018 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "837369cad316f7304db8b8c4b14301600f26e3f0433132a3e7a549eea0aab8a0",
+        "locationSource": "https://lacigale.fr/infos-pratiques/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-la-cigale",
+        "venueSource": "https://lacigale.fr/infos-pratiques/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -65161,7 +65521,25 @@
       "name": "L'Olympia",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "28 boulevard des Capucines, 75009 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "a875050c9100bd05832ad480ee808fd8291d6930fb24f6d8c7660c2ceb5be597",
+        "locationSource": "https://www.olympiahall.com/acces/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-l-olympia",
+        "venueSource": "https://www.olympiahall.com/acces/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -65214,7 +65592,25 @@
       "name": "Café Oz Châtelet",
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "18 rue Saint-Denis, 75001 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "dfc4ffc0b5370bad5ca99a6347149b38bbf53e540f87c10db8ae7dce09f9e220",
+        "locationSource": "https://cafe-oz.com/etablissement/cafe-oz-chatelet/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-cafe-oz-chatelet",
+        "venueSource": "https://cafe-oz.com/etablissement/cafe-oz-chatelet/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -65297,7 +65693,25 @@
       "name": "Bridge Club",
       "regionId": "FR-IDF",
       "source": "https://r.shotgun.live/en/venues/soiree-a-paris",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Paris",
+      "venueTimeZoneEvidence": {
+        "address": "Pont Alexandre III, Port des Champs-Élysées, 75008 Paris, France",
+        "city": "Paris",
+        "country": "FR",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "636d61a692ad08ac18b67711602a13e5ece691c78e24212eac9c1ec4f2e3d5b2",
+        "locationSource": "https://bridge-paris.com/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "fr-paris-bridge-club",
+        "venueSource": "https://bridge-paris.com/",
+        "zone": "Europe/Paris"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -65893,7 +66307,25 @@
       "name": "Casa Palestina",
       "regionId": "PT-11",
       "source": "https://shotgun.live/en/cities/lisbon",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Lisbon",
+      "venueTimeZoneEvidence": {
+        "address": "Rua Gilberto Rola 24, 1350-155 Lisboa, Portugal",
+        "city": "Lisbon",
+        "country": "PT",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "3676c876b1e51b68b5edf17c8d3d03243c1e0b5d3441d59db3619a2fb1b63c4a",
+        "locationSource": "https://casapalestina.pt/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "pt-lisbon-casa-palestina",
+        "venueSource": "https://casapalestina.pt/",
+        "zone": "Europe/Lisbon"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -65976,7 +66408,25 @@
       "name": "República da Música",
       "regionId": "PT-11",
       "source": "https://shotgun.live/en/cities/lisbon",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Lisbon",
+      "venueTimeZoneEvidence": {
+        "address": "Rua do Centro Cultural 29, Alvalade, 1700-106 Lisboa, Portugal",
+        "city": "Lisbon",
+        "country": "PT",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "8a35fca7ccc22af300fa7b535f23066977bd0dda5c1624f29ed2997893de6d98",
+        "locationSource": "https://republicadamusica.pt/contactos/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "pt-lisbon-republica-da-musica",
+        "venueSource": "https://republicadamusica.pt/contactos/",
+        "zone": "Europe/Lisbon"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66029,7 +66479,25 @@
       "name": "Badassery",
       "regionId": "PT-11",
       "source": "https://shotgun.live/en/cities/lisbon",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Lisbon",
+      "venueTimeZoneEvidence": {
+        "address": "Rua Sol ao Rato 71A, Lisboa, Portugal",
+        "city": "Lisbon",
+        "country": "PT",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "1c3f9e66afd8cd77af1f7abb44d1a7e463dcb819331ec414319c44ea3853e23b",
+        "locationSource": "https://badassery.club/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "pt-lisbon-badassery",
+        "venueSource": "https://badassery.club/",
+        "zone": "Europe/Lisbon"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66072,7 +66540,25 @@
       "name": "Village Underground Lisboa",
       "regionId": "PT-11",
       "source": "https://shotgun.live/en/cities/lisbon",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Lisbon",
+      "venueTimeZoneEvidence": {
+        "address": "Avenida da Índia 52, 1300-299 Lisboa, Portugal",
+        "city": "Lisbon",
+        "country": "PT",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "bffa0415fde4bdf701c295a51e18400c0cf978ca52f5e8c59ca2a184c45c8bcd",
+        "locationSource": "https://vulisboa.com/contacto",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "pt-lisbon-village-underground-lisboa",
+        "venueSource": "https://vulisboa.com/contacto",
+        "zone": "Europe/Lisbon"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66125,7 +66611,25 @@
       "name": "TEJÁ HOUSE",
       "regionId": "PT-11",
       "source": "https://shotgun.live/en/cities/lisbon",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Lisbon",
+      "venueTimeZoneEvidence": {
+        "address": "Cais do Sodré 5, 1200-450 Lisboa, Portugal",
+        "city": "Lisbon",
+        "country": "PT",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "5a5ec9f05e25af0308b3b36b4d4e3bb492898e67c8343af1235c0a57300e5c68",
+        "locationSource": "https://tejahouse.com/contact",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "pt-lisbon-teja-house",
+        "venueSource": "https://tejahouse.com/contact",
+        "zone": "Europe/Lisbon"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66218,7 +66722,25 @@
       "name": "Rūmu",
       "regionId": "PT-11",
       "source": "https://shotgun.live/en/cities/lisbon",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Lisbon",
+      "venueTimeZoneEvidence": {
+        "address": "Rua da Nova Trindade 5G, 1200-443 Lisboa, Portugal",
+        "city": "Lisbon",
+        "country": "PT",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "78f12938118fd5ecb5bc43d0b4bc7b3199cbc0549a2c84ec7aaa7f50d7565d2d",
+        "locationSource": "https://rumu.club/contact",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "pt-lisbon-rumu",
+        "venueSource": "https://rumu.club/contact",
+        "zone": "Europe/Lisbon"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66784,7 +67306,25 @@
       "name": "Churchill's Pub",
       "regionId": "US-FL",
       "source": "https://shotgun.live/en/cities/miami",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "America/New_York",
+      "venueTimeZoneEvidence": {
+        "address": "5501 NE 2nd Avenue, Miami, FL 33137, USA",
+        "city": "Miami",
+        "country": "US",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "b0f8d2bed9f25baf0cc2e0d754c9ab2dc373e7fa0eaaf8030cac493fe00616ba",
+        "locationSource": "https://churchillspub.com/contact-us/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "us-miami-churchill-s-pub",
+        "venueSource": "https://churchillspub.com/contact-us/",
+        "zone": "America/New_York"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66837,7 +67377,25 @@
       "name": "EDGE Miami",
       "regionId": "US-FL",
       "source": "https://shotgun.live/en/cities/miami",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "America/New_York",
+      "venueTimeZoneEvidence": {
+        "address": "114 NE 20th Terrace, Miami, FL 33137, USA",
+        "city": "Miami",
+        "country": "US",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "edf58a43904beea062aef410e0ae90ab835bb090e7bbdfab23f53ada22b86809",
+        "locationSource": "https://edgemia.com/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "us-miami-edge-miami",
+        "venueSource": "https://edgemia.com/",
+        "zone": "America/New_York"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66861,7 +67419,25 @@
       "name": "Mad Radio Miami",
       "regionId": "US-FL",
       "source": "https://shotgun.live/en/cities/miami",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "America/New_York",
+      "venueTimeZoneEvidence": {
+        "address": "7700 Biscayne Blvd, Miami, FL 33138, USA",
+        "city": "Miami",
+        "country": "US",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "44bc407f17a4b5a26c7b9de8396e4ba3ec0d151aeb1dfcbddff2d8b1c1ce806b",
+        "locationSource": "https://madradio.co/spot/miami/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "us-miami-mad-radio-miami",
+        "venueSource": "https://madradio.co/spot/miami/",
+        "zone": "America/New_York"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66885,7 +67461,25 @@
       "name": "AIRE Miami",
       "regionId": "US-FL",
       "source": "https://shotgun.live/en/cities/miami",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "America/New_York",
+      "venueTimeZoneEvidence": {
+        "address": "111 NE 20th Street, Miami, FL 33137, USA",
+        "city": "Miami",
+        "country": "US",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "6555e8a39df382cc0dca64e3ba070067dca1c7d41891fd4dc3e5fd5214617d3c",
+        "locationSource": "https://airemia.com/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "us-miami-aire-miami",
+        "venueSource": "https://airemia.com/",
+        "zone": "America/New_York"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66943,7 +67537,25 @@
       "name": "Upside",
       "regionId": "US-FL",
       "source": "https://shotgun.live/en/cities/miami",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "America/New_York",
+      "venueTimeZoneEvidence": {
+        "address": "59 NW 28th Street, Miami, FL 33127, USA",
+        "city": "Miami",
+        "country": "US",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "2172de3123e1a77a68a85548b0dca165df0b81bc0e518c97497fd17e3b97b0b5",
+        "locationSource": "https://wynwoodmiami.com/businesses/upside/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "us-miami-upside",
+        "venueSource": "https://wynwoodmiami.com/businesses/upside/",
+        "zone": "America/New_York"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -66996,7 +67608,25 @@
       "name": "Sable",
       "regionId": "US-FL",
       "source": "https://shotgun.live/en/cities/miami",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "America/New_York",
+      "venueTimeZoneEvidence": {
+        "address": "2219 NW 2nd Avenue, Miami, FL 33127, USA",
+        "city": "Miami",
+        "country": "US",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "e32978fa192c26967e1d51e11a38d0258248f1817a450d4d8738b28a6fe0b5c2",
+        "locationSource": "https://www.sablemiami.com/visit",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "us-miami-sable",
+        "venueSource": "https://www.sablemiami.com/visit",
+        "zone": "America/New_York"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -67217,7 +67847,25 @@
       "name": "Melkweg",
       "regionId": "NL-NH",
       "source": "https://r.shotgun.live/en/cities/amsterdam",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Amsterdam",
+      "venueTimeZoneEvidence": {
+        "address": "Lijnbaansgracht 234a, Amsterdam, Netherlands",
+        "city": "Amsterdam",
+        "country": "NL",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "b7cbf990b5b5bc0c9c39ec23e1465c4566426a14a5ef75d7256ef48b6444ad53",
+        "locationSource": "https://www.melkweg.nl/en/info/?as_partial=1",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "nl-amsterdam-melkweg",
+        "venueSource": "https://www.melkweg.nl/en/info/?as_partial=1",
+        "zone": "Europe/Amsterdam"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -67270,7 +67918,25 @@
       "name": "Toekomstmuziek",
       "regionId": "NL-NH",
       "source": "https://r.shotgun.live/en/cities/amsterdam",
-      "status": "venue_from_event_listing"
+      "status": "venue_from_event_listing",
+      "venueTimeZone": "Europe/Amsterdam",
+      "venueTimeZoneEvidence": {
+        "address": "Danzigerbocht 29, 1013 AM Amsterdam, Netherlands",
+        "city": "Amsterdam",
+        "country": "NL",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "175c9399199c1160528d88956502edb2c1bafaa3aff4d9fa9eee9acc985e9d5a",
+        "locationSource": "https://www.toekomstmuziek.com/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "nl-amsterdam-toekomstmuziek",
+        "venueSource": "https://www.toekomstmuziek.com/",
+        "zone": "Europe/Amsterdam"
+      }
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
@@ -72583,7 +73249,25 @@
       "lon": null,
       "name": "Floyd Miami",
       "regionId": "US-FL",
-      "source": "https://selectormap.com/dj/san-pacho"
+      "source": "https://selectormap.com/dj/san-pacho",
+      "venueTimeZone": "America/New_York",
+      "venueTimeZoneEvidence": {
+        "address": "34 NE 11th Street, Miami, FL 33132, USA",
+        "city": "Miami",
+        "country": "US",
+        "derivedAt": "2026-12-31",
+        "field": "addressEvidence",
+        "limitation": "Zona geográfica derivada del recinto; no verifica el horario, fecha civil ni celebración del evento.",
+        "locationEvidenceSHA256": "f7bbbfde43de92dfe7fe28fdb0a20b6499c1f2b592c42b67c362c55315d038df",
+        "locationSource": "https://www.floydmiami.com/",
+        "mappingSHA256": "3247f49cfb6cbf4114f170409ff1f94b2579ada5118e5826fdac08c1b372ad51",
+        "policy": "catalog_exact_city_pair_iana_v1",
+        "status": "derived_location_only",
+        "tzdataVersion": "2026f-rearguard",
+        "venueId": "us-miami-floyd-miami",
+        "venueSource": "https://www.floydmiami.com/",
+        "zone": "America/New_York"
+      }
     },
     {
       "activeStatus": "Recinto documentado en anuncio",

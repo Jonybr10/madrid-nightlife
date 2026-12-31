@@ -7,9 +7,10 @@ import argparse, datetime as dt, hashlib, json, math, pathlib, re
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 from audit_intelligence_gaps import source_ok
+from venue_timezones import validate_venue
 ALLOWED={
  "events":{"source","sourceProvider","sourceGranularity","additionalSources","checkedAt","historyStatus","ticket","price","priceBasis","currency","priceMax","time","endDate","endTime","timeZone","impactScheduleEvidence","artists","artistsCoverage","artistCreditEvidence","promoter","promoters","genre","listingInterestObservation","ticketAvailability","sourceEvidenceNote"},
- "venues":{"address","addressEvidence","additionalSources","source","activeStatus","locationAccuracy","lat","lon","coordinates"},
+ "venues":{"address","addressEvidence","additionalSources","source","activeStatus","locationAccuracy","lat","lon","coordinates","venueTimeZone","venueTimeZoneEvidence"},
 }
 def require(test,msg):
     if not test:raise ValueError(msg)
@@ -70,6 +71,10 @@ def validate(before,after,m):
                 if "ticketAvailability" in diff:
                     obs=b["ticketAvailability"];require(obs["metric"]=="ticket_status" and obs["source"] in r["sources"] and timestamp(obs["checkedAt"])==stamp and obs.get("channel") and obs.get("note"),"unqualified ticket status")
             else:
+                if {"venueTimeZone","venueTimeZoneEvidence"}&diff:
+                    require({"venueTimeZone","venueTimeZoneEvidence"}<=diff,"require complete venue timezone derivation")
+                    require(validate_venue(b,"world"),"invalid venue timezone derivation")
+                    require(b["venueTimeZoneEvidence"]["locationSource"] in r["sources"] and b["venueTimeZoneEvidence"]["venueSource"] in r["sources"],"unreviewed venue timezone location source")
                 if "address" in diff:
                     require(isinstance(b["address"],str) and b["address"].strip() and b["addressEvidence"]["source"] in r["sources"],"address without evidence")
                 if {"lat","lon","coordinates"}&diff:
@@ -83,6 +88,9 @@ def validate(before,after,m):
     venue_ids={v["id"]:v for v in new["venues"]}
     for e in new["events"]:
         v=venue_ids[e["venueId"]];require((v["city"],v["country"])==(e["city"],e["country"]),"event/venue city or country mismatch")
+    for e in new["events"]:
+        v=venue_ids[e["venueId"]]
+        if v.get("venueTimeZone") and e.get("timeZone"): require(v["venueTimeZone"]==e["timeZone"],"event timezone conflicts with venue derivation")
     return {"ok":True,"events":len(new["events"]),"venues":len(new["venues"]),"verifiedChangedRecords":len(used),"sourceTruth":"manual review required; no network"}
 def main():
     parser=argparse.ArgumentParser()

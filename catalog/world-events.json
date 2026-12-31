@@ -22494,6 +22494,9 @@
       "venueId": "nl-amsterdam-radion"
     },
     {
+      "additionalSources": [
+        "https://ra.co/events/2548051"
+      ],
       "artists": [
         "Barney in the Tunnel",
         "Reenie",
@@ -22502,7 +22505,7 @@
         "Precious Metal"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "city": "Sydney",
       "country": "AU",
       "currency": null,
@@ -22593,11 +22596,20 @@
       "price": null,
       "promoter": "Club 77 Promoter",
       "regionId": "AU-NSW",
-      "source": "https://ra.co/events/2548051",
-      "sourceEvidenceNote": "RA 22:00–05:00 and ticket channel stated; $15–35 lacks explicit AUD currency; conditional guest-list free entry not used as general price.",
-      "sourceProvider": "Resident Advisor",
+      "source": "https://club77.com.au/events/club-77-nye-2026-hq140",
+      "sourceEvidenceNote": "RA 22:00–05:00 and ticket channel stated; $15–35 lacks explicit AUD currency; conditional guest-list free entry not used as general price. El recinto confirma 31/12 de 22:00 a 05:00 y cartel; indica lista de invitados cerrada aunque anunciaba acceso gratis antes de medianoche condicionado a esa lista. No se convierte en precio general 0 ni en agotamiento de todos los canales.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Club 77",
       "status": "listed",
-      "ticket": "https://ra.co/events/2548051",
+      "ticket": "https://club77.com.au/events/club-77-nye-2026-hq140",
+      "ticketAvailability": {
+        "channel": "Lista de invitados Club 77",
+        "checkedAt": "2026-12-31T01:29:39.888363+00:00",
+        "metric": "ticket_status",
+        "note": "Lista de invitados cerrada; no acredita agotamiento de entradas generales ni venta total.",
+        "source": "https://club77.com.au/events/club-77-nye-2026-hq140",
+        "value": "guest_list_closed_reported"
+      },
       "time": "22:00",
       "timeZone": "Australia/Sydney",
       "title": "Club 77 NYE",
@@ -22842,7 +22854,8 @@
     {
       "additionalSources": [
         "https://www.cube-events.cz/",
-        "https://goout.net/cs/nye-church-rave/szxyvmy/"
+        "https://goout.net/cs/nye-church-rave/szxyvmy/",
+        "https://www.cube-events.cz/udalosti"
       ],
       "artists": [
         "Wanton (FR)",
@@ -22856,7 +22869,7 @@
         "Matt Walli"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-31",
       "city": "Prague",
       "country": "CZ",
       "currency": null,
@@ -22956,7 +22969,7 @@
       "promoter": "Cube Events",
       "regionId": "CZ-10",
       "source": "https://ra.co/events/2536912",
-      "sourceEvidenceNote": "Organizer CUBE lists event and links GoOut (promoter Cube Events). RA advertises 22:00–05:30; GoOut lists 21:45, so existing RA schedule retained with discrepancy explicit. RA cost 590–1990 vs GoOut 890–2190 without currency clear in observed page; no price added. No sold-capacity measurement recorded from promotional claim.",
+      "sourceEvidenceNote": "Organizer CUBE lists event and links GoOut (promoter Cube Events). RA advertises 22:00–05:30; GoOut lists 21:45, so existing RA schedule retained with discrepancy explicit. RA cost 590–1990 vs GoOut 890–2190 without currency clear in observed page; no price added. No sold-capacity measurement recorded from promotional claim. Calendario oficial del organizador confirma fecha/recinto y lista; Matthew y Davillo son nombres separados en ficha. Se conserva crédito combinado anterior para no reconstruir identidad; no se modifica horario ni precio. Enlace GoOut existente mantenido.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -23559,7 +23572,8 @@
     },
     {
       "additionalSources": [
-        "https://www.fuchs2.cz/events/nye-peak-time-noremorse-the-kitchen-spati"
+        "https://www.fuchs2.cz/events/nye-peak-time-noremorse-the-kitchen-spati",
+        "https://ra.co/events/2588104"
       ],
       "artists": [
         "3ever",
@@ -23580,7 +23594,7 @@
         "WHY/AMI"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-28",
+      "checkedAt": "2026-12-31",
       "city": "Prague",
       "country": "CZ",
       "currency": null,
@@ -23683,12 +23697,12 @@
         "The Kitchen"
       ],
       "regionId": "CZ-10",
-      "source": "https://ra.co/events/2588104",
-      "sourceEvidenceNote": "Venue website and organizer-admin RA confirm 31/12 22:00–01/01 09:00; RA names five promoters and Techno. No numeric ticket price verified; RA shows the single linked artist ishka machina, previously split credits retained pending canonical identity correction.",
+      "source": "https://www.fuchs2.cz/events/nye-peak-time-noremorse-the-kitchen-spati",
+      "sourceEvidenceNote": "Venue website and organizer-admin RA confirm 31/12 22:00–01/01 09:00; RA names five promoters and Techno. No numeric ticket price verified; RA shows the single linked artist ishka machina, previously split credits retained pending canonical identity correction. El recinto confirma 31/12 22:00 a 01/01 09:00 y producción conjunta Fuchs2 y Bike Jesus, con noRemorse, Kitchen y Späti en escenarios distintos. Enlace de venta y venta limitada anunciados, no disponibilidad ni precio comprobados.",
       "sourceGranularity": "event_detail",
-      "sourceProvider": "Resident Advisor",
+      "sourceProvider": "Fuchs2",
       "status": "listed",
-      "ticket": "https://ra.co/events/2588104",
+      "ticket": "https://www.fuchs2.cz/events/nye-peak-time-noremorse-the-kitchen-spati",
       "time": "22:00",
       "timeZone": "Europe/Prague",
       "title": "NYE PEAK TIME: noRemorse ☆ Kitchen ☆ Späti",
@@ -23697,7 +23711,8 @@
     {
       "additionalSources": [
         "https://www.wigwamdublin.com/nye",
-        "https://www.eventbrite.ie/e/wigwam-x-the-shed-residents-nye-general-levy-cromby-tickets-2003650961964?aff=ebdssbdestsearch"
+        "https://www.eventbrite.ie/e/wigwam-x-the-shed-residents-nye-general-levy-cromby-tickets-2003650961964?aff=ebdssbdestsearch",
+        "https://ra.co/events/2565373"
       ],
       "artistCreditEvidence": "Public event-specific named listing, https://ra.co/events/2565373",
       "artists": [
@@ -23709,7 +23724,7 @@
         "Wicked Dub"
       ],
       "artistsCoverage": "named listing credits; identities and performance not certified",
-      "checkedAt": "2026-12-30",
+      "checkedAt": "2026-12-31",
       "city": "Dublin",
       "country": "IE",
       "currency": null,
@@ -23798,11 +23813,12 @@
       "price": null,
       "promoter": "Bodytonic",
       "regionId": "IE-D",
-      "source": "https://ra.co/events/2565373",
-      "sourceEvidenceNote": "RA organizer and Wigwam page confirm named lineup; venue lists Wicked Dub as well. RA 22:00–03:00, Eventbrite organizer Bodytonic corroborates. Price 15 RA no currency, actual final price unknown.",
-      "sourceProvider": "Resident Advisor",
+      "source": "https://www.wigwamdublin.com/nye",
+      "sourceEvidenceNote": "RA organizer and Wigwam page confirm named lineup; venue lists Wicked Dub as well. RA 22:00–03:00, Eventbrite organizer Bodytonic corroborates. Price 15 RA no currency, actual final price unknown. El recinto confirma 31/12 y actuación de General Levy, Cromby y apoyos, 22:00–03:00. Enlace de venta sin importe ni stock verificado.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "Wigwam",
       "status": "listed",
-      "ticket": "https://ra.co/events/2565373",
+      "ticket": "https://www.wigwamdublin.com/nye",
       "time": "22:00",
       "timeZone": "Europe/Dublin",
       "title": "Wigwam x The Shed Residents NYE: General Levy & Cromby",
@@ -33910,7 +33926,12 @@
       "price": null,
       "priceBasis": null,
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "Nonstop Productions",
+      "promoterEvidence": {
+        "basis": "La ficha oficial acredita Nonstop Productions como producción del espectáculo; no se infiere que sea operador de taquilla.",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.casinodeparis.fr/fr/Nes-En-Concert-Du-1-Au-2-Decembre-2026-Billetterie-Paris"
+      },
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
       "sourceGranularity": "listing",
@@ -33923,11 +33944,23 @@
       "venueId": "fr-paris-casino-de-paris"
     },
     {
+      "artistEvidence": {
+        "artistIds": [],
+        "basis": "Crédito anunciado por la ficha del organizador, sin confirmación posterior de actuación.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "Denis Péan"
+        ],
+        "publishedAt": null,
+        "source": "https://petitbain.org/evenement/gren-seme/"
+      },
       "artists": [
         "Grèn Sémé",
-        "Voilaaa Sound System"
+        "Voilaaa Sound System",
+        "Denis Péan"
       ],
-      "artistsCoverage": "partial_listing_extract",
+      "artistsCoverage": "partial_documented",
       "checkedAt": "2026-11-27",
       "city": "Paris",
       "country": "FR",
@@ -34014,7 +34047,12 @@
       "price": 19,
       "priceBasis": "precio publicado en listado; no garantiza disponibilidad ni tarifa final",
       "priceHistory": [],
-      "promoter": null,
+      "promoter": "Petit Bain",
+      "promoterEvidence": {
+        "basis": "El recinto atribuye expresamente la organización a Petit Bain.",
+        "checkedAt": "2026-12-31",
+        "source": "https://petitbain.org/evenement/gren-seme/"
+      },
       "regionId": "FR-IDF",
       "source": "https://shotgun.live/en/cities/paris?page=59",
       "sourceGranularity": "listing",
@@ -46181,14 +46219,36 @@
       "venueId": "us-atlanta-echo-room"
     },
     {
-      "artists": [
-        "Moodymann"
+      "advertisedTicketPrices": [
+        {
+          "channel": "presale",
+          "currency": "JPY",
+          "price": 6000,
+          "source": "https://shibuya-o.com/east/schedule/moodymann-in-tokyo/"
+        }
       ],
-      "artistsCoverage": "partial_listing_extract",
+      "artistEvidence": {
+        "artistIds": [],
+        "basis": "Cartel anunciado del escenario O-EAST, no prueba de actuación.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "DJ KENSEI",
+          "Nariaki Obukuro"
+        ],
+        "publishedAt": null,
+        "source": "https://shibuya-o.com/east/schedule/moodymann-in-tokyo/"
+      },
+      "artists": [
+        "Moodymann",
+        "DJ KENSEI",
+        "Nariaki Obukuro"
+      ],
+      "artistsCoverage": "partial_documented",
       "checkedAt": "2026-11-27",
       "city": "Tokyo",
       "country": "JP",
-      "currency": null,
+      "currency": "JPY",
       "date": "2026-12-12",
       "endDate": null,
       "genre": null,
@@ -46265,9 +46325,27 @@
         "status": "pending"
       },
       "poster": null,
-      "price": null,
-      "priceBasis": null,
-      "priceHistory": [],
+      "price": 6000,
+      "priceBasis": "Tarifa histórica anunciada: entrada anticipada general con impuesto incluido, suplemento de bebida no incluido. No representa precio actual, disponibilidad ni venta efectiva.",
+      "priceEvidence": {
+        "amount": 6000,
+        "checkedAt": "2026-12-31",
+        "currency": "JPY",
+        "kind": "historical_advertised_tariff",
+        "publishedAt": null,
+        "qualifier": "entrada anticipada general con impuesto incluido, suplemento de bebida no incluido",
+        "source": "https://shibuya-o.com/east/schedule/moodymann-in-tokyo/"
+      },
+      "priceHistory": [
+        {
+          "currency": "JPY",
+          "date": "2026-12-31",
+          "note": "Tarifa histórica anunciada: entrada anticipada general con impuesto incluido, suplemento de bebida no incluido. No representa precio actual, disponibilidad ni venta efectiva.",
+          "price": 6000,
+          "source": "https://shibuya-o.com/east/schedule/moodymann-in-tokyo/"
+        }
+      ],
+      "priceSource": "https://shibuya-o.com/east/schedule/moodymann-in-tokyo/",
       "promoter": null,
       "regionId": "JP-13",
       "source": "https://ra.co/events/jp/tokyo?startDate=2026-12-12",
@@ -46281,14 +46359,38 @@
       "venueId": "jp-tokyo-midnight-east"
     },
     {
-      "artists": [
-        "Mau P"
+      "advertisedTicketPrices": [
+        {
+          "channel": "door",
+          "currency": "JPY",
+          "price": 10000,
+          "source": "https://zerotokyo.jp/event/mau-p-1212/"
+        }
       ],
-      "artistsCoverage": "partial_listing_extract",
+      "artistEvidence": {
+        "artistIds": [],
+        "basis": "Créditos anunciados del escenario Z HALL junto a Mau P, no prueba de actuación.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "ALEXANDER M",
+          "EIGHT",
+          "ANDY DEDE"
+        ],
+        "publishedAt": null,
+        "source": "https://zerotokyo.jp/event/mau-p-1212/"
+      },
+      "artists": [
+        "Mau P",
+        "ALEXANDER M",
+        "EIGHT",
+        "ANDY DEDE"
+      ],
+      "artistsCoverage": "partial_documented",
       "checkedAt": "2026-11-27",
       "city": "Tokyo",
       "country": "JP",
-      "currency": null,
+      "currency": "JPY",
       "date": "2026-12-12",
       "endDate": null,
       "genre": "house · tech-house",
@@ -46368,9 +46470,27 @@
         "status": "source_declared"
       },
       "poster": null,
-      "price": null,
-      "priceBasis": null,
-      "priceHistory": [],
+      "price": 10000,
+      "priceBasis": "Tarifa histórica anunciada: precio anunciado de puerta; Fastpass y Priority eran categorías diferentes. No representa precio actual, disponibilidad ni venta efectiva.",
+      "priceEvidence": {
+        "amount": 10000,
+        "checkedAt": "2026-12-31",
+        "currency": "JPY",
+        "kind": "historical_advertised_tariff",
+        "publishedAt": null,
+        "qualifier": "precio anunciado de puerta; Fastpass y Priority eran categorías diferentes",
+        "source": "https://zerotokyo.jp/event/mau-p-1212/"
+      },
+      "priceHistory": [
+        {
+          "currency": "JPY",
+          "date": "2026-12-31",
+          "note": "Tarifa histórica anunciada: precio anunciado de puerta; Fastpass y Priority eran categorías diferentes. No representa precio actual, disponibilidad ni venta efectiva.",
+          "price": 10000,
+          "source": "https://zerotokyo.jp/event/mau-p-1212/"
+        }
+      ],
+      "priceSource": "https://zerotokyo.jp/event/mau-p-1212/",
       "promoter": null,
       "regionId": "JP-13",
       "source": "https://ra.co/events/jp/tokyo?startDate=2026-12-12",
@@ -46586,14 +46706,38 @@
       "venueId": "jp-tokyo-vent"
     },
     {
-      "artists": [
-        "X CLUB"
+      "advertisedTicketPrices": [
+        {
+          "channel": "presale",
+          "currency": "JPY",
+          "price": 4500,
+          "source": "https://www.unit-tokyo.com/schedule/15321/"
+        }
       ],
-      "artistsCoverage": "partial_listing_extract",
+      "artistEvidence": {
+        "artistIds": [],
+        "basis": "Artistas adicionales anunciados por la ficha oficial; selección parcial, no certifica actuación.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "JOMMY",
+          "N2",
+          "Juicy Romance"
+        ],
+        "publishedAt": null,
+        "source": "https://www.unit-tokyo.com/schedule/15321/"
+      },
+      "artists": [
+        "X CLUB",
+        "JOMMY",
+        "N2",
+        "Juicy Romance"
+      ],
+      "artistsCoverage": "partial_documented",
       "checkedAt": "2026-11-27",
       "city": "Tokyo",
       "country": "JP",
-      "currency": null,
+      "currency": "JPY",
       "date": "2026-12-12",
       "endDate": null,
       "genre": null,
@@ -46670,10 +46814,33 @@
         "status": "pending"
       },
       "poster": null,
-      "price": null,
-      "priceBasis": null,
-      "priceHistory": [],
-      "promoter": null,
+      "price": 4500,
+      "priceBasis": "Tarifa histórica anunciada: entrada general anticipada, impuestos incluidos; el recinto anunció apertura a las 24h de la noche del día 12. No representa precio actual, disponibilidad ni venta efectiva.",
+      "priceEvidence": {
+        "amount": 4500,
+        "checkedAt": "2026-12-31",
+        "currency": "JPY",
+        "kind": "historical_advertised_tariff",
+        "publishedAt": null,
+        "qualifier": "entrada general anticipada, impuestos incluidos; el recinto anunció apertura a las 24h de la noche del día 12",
+        "source": "https://www.unit-tokyo.com/schedule/15321/"
+      },
+      "priceHistory": [
+        {
+          "currency": "JPY",
+          "date": "2026-12-31",
+          "note": "Tarifa histórica anunciada: entrada general anticipada, impuestos incluidos; el recinto anunció apertura a las 24h de la noche del día 12. No representa precio actual, disponibilidad ni venta efectiva.",
+          "price": 4500,
+          "source": "https://www.unit-tokyo.com/schedule/15321/"
+        }
+      ],
+      "priceSource": "https://www.unit-tokyo.com/schedule/15321/",
+      "promoter": "Coop",
+      "promoterEvidence": {
+        "basis": "El recinto identifica explícitamente Coop como organizador en colaboración con UNIT y SALOON.",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.unit-tokyo.com/schedule/15321/"
+      },
       "regionId": "JP-13",
       "source": "https://ra.co/events/jp/tokyo?startDate=2026-12-12",
       "sourceGranularity": "listing",
@@ -46786,12 +46953,29 @@
       "venueId": "jp-tokyo-yodo-groove"
     },
     {
-      "artists": [],
-      "artistsCoverage": "not_listed",
+      "artistEvidence": {
+        "artistIds": [],
+        "basis": "Ficha oficial distingue específicamente DUST RIOT vol.5 en planta 6, selección de los DJs anunciados; no prueba de actuación.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "EVE",
+          "PARSA",
+          "TSUNAMI SOUND SYSTEM"
+        ],
+        "publishedAt": null,
+        "source": "https://rlounge.jp/schedule.html?date=2026-12-12&type=0"
+      },
+      "artists": [
+        "EVE",
+        "PARSA",
+        "TSUNAMI SOUND SYSTEM"
+      ],
+      "artistsCoverage": "partial_documented",
       "checkedAt": "2026-11-27",
       "city": "Tokyo",
       "country": "JP",
-      "currency": null,
+      "currency": "JPY",
       "date": "2026-12-12",
       "endDate": null,
       "genre": null,
@@ -46868,9 +47052,27 @@
         "status": "pending"
       },
       "poster": null,
-      "price": null,
-      "priceBasis": null,
-      "priceHistory": [],
+      "price": 3000,
+      "priceBasis": "Tarifa histórica anunciada: entrada anunciada para DUST RIOT vol.5 de planta 6. No representa precio actual, disponibilidad ni venta efectiva.",
+      "priceEvidence": {
+        "amount": 3000,
+        "checkedAt": "2026-12-31",
+        "currency": "JPY",
+        "kind": "historical_advertised_tariff",
+        "publishedAt": null,
+        "qualifier": "entrada anunciada para DUST RIOT vol.5 de planta 6",
+        "source": "https://rlounge.jp/schedule.html?date=2026-12-12&type=0"
+      },
+      "priceHistory": [
+        {
+          "currency": "JPY",
+          "date": "2026-12-31",
+          "note": "Tarifa histórica anunciada: entrada anunciada para DUST RIOT vol.5 de planta 6. No representa precio actual, disponibilidad ni venta efectiva.",
+          "price": 3000,
+          "source": "https://rlounge.jp/schedule.html?date=2026-12-12&type=0"
+        }
+      ],
+      "priceSource": "https://rlounge.jp/schedule.html?date=2026-12-12&type=0",
       "promoter": null,
       "regionId": "JP-13",
       "source": "https://ra.co/events/jp/tokyo?startDate=2026-12-12",
@@ -51874,6 +52076,9 @@
       "venueId": "us-chicago-prysm-chicago"
     },
     {
+      "additionalSources": [
+        "https://www.axs.com/artists/1110880/matroda-tickets"
+      ],
       "artistIds": [
         "artist-matroda"
       ],
@@ -51881,7 +52086,7 @@
         "Matroda"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "Las Vegas",
       "country": "US",
       "currency": "USD",
@@ -51962,11 +52167,20 @@
       },
       "price": null,
       "regionId": "US-NV",
-      "source": "https://www.axs.com/artists/1110880/matroda-tickets",
-      "sourceGranularity": "artist_calendar",
-      "sourceProvider": "AXS",
+      "source": "https://www.livnightclub.com/las-vegas/event/EVE-92M7BR/matroda",
+      "sourceEvidenceNote": "El recinto confirma Matroda 08/01/2027 22:30 y señala disponibilidad de su canal en la ficha; sin comprobar inventario o precio final. Los mínimos de mesas no son tarifa general; promotor jurídico y fin no declarados.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "LIV Las Vegas",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://www.livnightclub.com/las-vegas/event/EVE-92M7BR/matroda",
+      "ticketAvailability": {
+        "channel": "Ficha oficial LIV Las Vegas",
+        "checkedAt": "2026-12-31T01:29:39.888363+00:00",
+        "metric": "ticket_status",
+        "note": "La ficha pública muestra Tickets available; no acredita inventario en tiempo real, venta, aforo ni precio final.",
+        "source": "https://www.livnightclub.com/las-vegas/event/EVE-92M7BR/matroda",
+        "value": "available_reported"
+      },
       "time": null,
       "title": "Matroda",
       "venueId": "us-las-vegas-liv-nightclub-las-vegas"
@@ -52098,6 +52312,9 @@
       "venueId": "us-san-francisco-the-midway"
     },
     {
+      "additionalSources": [
+        "https://www.axs.com/artists/1110880/matroda-tickets"
+      ],
       "artistIds": [
         "artist-matroda"
       ],
@@ -52105,7 +52322,7 @@
         "Matroda"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-31",
       "city": "Las Vegas",
       "country": "US",
       "currency": "USD",
@@ -52186,11 +52403,20 @@
       },
       "price": null,
       "regionId": "US-NV",
-      "source": "https://www.axs.com/artists/1110880/matroda-tickets",
-      "sourceGranularity": "artist_calendar",
-      "sourceProvider": "AXS",
+      "source": "https://www.livnightclub.com/las-vegas/event/EVE-PVBVUC/matroda/",
+      "sourceEvidenceNote": "El recinto confirma Matroda 26/02/2027 22:30 y señala disponibilidad de su canal en la ficha; sin comprobar inventario o precio final. Mínimos de mesas excluidos; promotor jurídico y fin no declarados.",
+      "sourceGranularity": "event_detail",
+      "sourceProvider": "LIV Las Vegas",
       "status": "listed",
-      "ticket": null,
+      "ticket": "https://www.livnightclub.com/las-vegas/event/EVE-PVBVUC/matroda/",
+      "ticketAvailability": {
+        "channel": "Ficha oficial LIV Las Vegas",
+        "checkedAt": "2026-12-31T01:29:39.888363+00:00",
+        "metric": "ticket_status",
+        "note": "La ficha pública muestra Tickets available; no acredita inventario en tiempo real, venta, aforo ni precio final.",
+        "source": "https://www.livnightclub.com/las-vegas/event/EVE-PVBVUC/matroda/",
+        "value": "available_reported"
+      },
       "time": null,
       "title": "Matroda",
       "venueId": "us-las-vegas-liv-nightclub-las-vegas"
@@ -52199,7 +52425,10 @@
       "additionalSources": [
         "https://ra.co/dj/matroda",
         "https://www.crssd.com/event/crssd-festival-spring-2027/",
-        "https://www.kpbs.org/events/ongoing/crssd-festival-spring-27"
+        "https://www.kpbs.org/events/ongoing/crssd-festival-spring-27",
+        "https://crssdfest.com/",
+        "https://www.crssdfest.com/sponsorships/",
+        "https://www.sandiego.org/events-festivals/crssd-festival-spring/8e7ec2f8e44e11f1a7f2"
       ],
       "artistCreditEvidence": "Nominal credits in official listing, no identity or performance inferred.",
       "artistIds": [
@@ -52238,7 +52467,7 @@
       "date": "2027-03-13",
       "endDate": "2027-03-14",
       "endTime": "22:00",
-      "genre": "",
+      "genre": "House / Techno / Electronic",
       "historyStatus": "announced",
       "hype": 65,
       "hypeCoverage": 45,
@@ -52323,7 +52552,7 @@
       "promoter": "FNGRS CRSSD",
       "regionId": "US-CA",
       "source": "https://events.leapevents.com/event/fngrs-crssd-presents-crssd-festival-spring-27",
-      "sourceEvidenceNote": "FNGRS CRSSD se identifica como promotor en su venta oficial Leap/ShowClix y en agenda KPBS. Rango publicado para dos días, no entrada diaria. Ventana de festival, no actividad ininterrumpida, ni disponibilidad confirmada.",
+      "sourceEvidenceNote": "FNGRS CRSSD se identifica como promotor en su venta oficial Leap/ShowClix y en agenda KPBS. Rango publicado para dos días, no entrada diaria. Ventana de festival, no actividad ininterrumpida, ni disponibilidad confirmada. La promoción turística oficial de San Diego confirma el festival 13–14 marzo en Waterfront Park con house, techno y electrónica; la propia edición y su ficha de patrocinio confirman el enfoque general. No se cambia precio ni disponibilidad previa.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Leap Events / ShowClix",
       "status": "listed",
@@ -52910,7 +53139,30 @@
         "primary": "tech-house",
         "status": "editorial"
       },
-      "price": null,
+      "price": 15,
+      "priceBasis": "Rango histórico anunciado de 15–50 USD en ficha del recinto; el canal, comisiones y cada tramo no están especificados. No representa precio actual, disponibilidad ni venta efectiva.",
+      "priceEvidence": {
+        "amount": 15,
+        "checkedAt": "2026-12-31",
+        "currency": "USD",
+        "kind": "historical_advertised_tariff",
+        "maxAmount": 50,
+        "publishedAt": null,
+        "qualifier": "rango anunciado, canal y comisiones sin confirmar",
+        "source": "https://districtatlanta.com/events/2026/matroda-in-atlanta-friday-september-11th-2026/"
+      },
+      "priceHistory": [
+        {
+          "currency": "USD",
+          "date": "2026-12-31",
+          "note": "Rango histórico anunciado de 15–50 USD en ficha del recinto; el canal, comisiones y cada tramo no están especificados. No representa precio actual, disponibilidad ni venta efectiva.",
+          "price": 15,
+          "source": "https://districtatlanta.com/events/2026/matroda-in-atlanta-friday-september-11th-2026/"
+        }
+      ],
+      "priceMax": 50,
+      "priceSource": "https://districtatlanta.com/events/2026/matroda-in-atlanta-friday-september-11th-2026/",
+      "priceType": "range",
       "regionId": "US-GA",
       "source": "https://tickets.songkick.com/artists/8851384-matroda/calendar",
       "sourceGranularity": "artist_calendar",
@@ -53009,6 +53261,12 @@
         "status": "editorial"
       },
       "price": null,
+      "promoter": "INK Entertainment",
+      "promoterEvidence": {
+        "basis": "La ficha editorial local de la cita identifica expresamente a INK Entertainment como presentador; no certifica celebración ni contrato comercial.",
+        "checkedAt": "2026-12-31",
+        "source": "https://talkoftoronto.ca/event/matroda-toronto-2026-cabana-pool-bar-tech-house-day-party/"
+      },
       "regionId": "CA-ON",
       "source": "https://tickets.songkick.com/artists/8851384-matroda/calendar",
       "sourceGranularity": "artist_calendar",
@@ -53168,7 +53426,16 @@
       "date": "2026-08-01",
       "endDate": null,
       "genre": "tech-house · bass-house",
-      "historyStatus": "past_listing_not_confirmed_held",
+      "history": {
+        "checkedAt": "2026-12-31",
+        "note": "El índice oficial del recinto identifica una actuación grabada el 1/8; no se consultó la grabación. Publicación no fechada en el índice; asistencia no acreditada.",
+        "previousListingStatus": "past_listing_not_confirmed_held",
+        "publishedAt": null,
+        "source": "https://concourseproject.com/recorded-sets/",
+        "sourceType": "archivo retrospectivo de sesiones grabadas del recinto",
+        "status": "held"
+      },
+      "historyStatus": "held",
       "hype": 59,
       "hypeCoverage": 25,
       "hypeDetails": {
@@ -53450,6 +53717,7 @@
       "checkedAt": "2026-11-27",
       "city": "Cota",
       "country": "CO",
+      "currency": "COP",
       "date": "2026-12-04",
       "endDate": null,
       "genre": "",
@@ -53529,7 +53797,27 @@
         "ids": [],
         "status": "pending"
       },
-      "price": null,
+      "price": 199000,
+      "priceBasis": "Tarifa histórica anunciada: tarifa general de primera etapa registrada en PULEP, código YGP198; sin comprobación de ventas. No representa precio actual, disponibilidad ni venta efectiva.",
+      "priceEvidence": {
+        "amount": 199000,
+        "checkedAt": "2026-12-31",
+        "currency": "COP",
+        "kind": "historical_registered_tariff",
+        "publishedAt": null,
+        "qualifier": "tarifa general de primera etapa registrada en PULEP, código YGP198; sin comprobación de ventas",
+        "source": "https://pulepapp.mincultura.gov.co/InformesPublicos/EventoFichap/281221"
+      },
+      "priceHistory": [
+        {
+          "currency": "COP",
+          "date": "2026-12-31",
+          "note": "Tarifa histórica anunciada: tarifa general de primera etapa registrada en PULEP, código YGP198; sin comprobación de ventas. No representa precio actual, disponibilidad ni venta efectiva.",
+          "price": 199000,
+          "source": "https://pulepapp.mincultura.gov.co/InformesPublicos/EventoFichap/281221"
+        }
+      ],
+      "priceSource": "https://pulepapp.mincultura.gov.co/InformesPublicos/EventoFichap/281221",
       "promoter": "BAUM",
       "promoterEvidence": {
         "additionalSources": [
@@ -54310,13 +54598,27 @@
       "venueId": "mx-mexico-city-expo-santa-fe"
     },
     {
+      "artistEvidence": {
+        "artistIds": [],
+        "basis": "El medio acredita cartel previsto específico de primera noche, sin confirmar actuaciones ni celebración.",
+        "checkedAt": "2026-12-31",
+        "coverage": "partial",
+        "names": [
+          "Richie Hawtin",
+          "999999999"
+        ],
+        "publishedAt": "2026-07-21",
+        "source": "https://edmmaniac.com/factory-93-bay-area-halloween-2026-lineup/"
+      },
       "artistIds": [
         "artist-indira-paganotto"
       ],
       "artists": [
-        "Indira Paganotto"
+        "Indira Paganotto",
+        "Richie Hawtin",
+        "999999999"
       ],
-      "artistsCoverage": "partial_listing_extract",
+      "artistsCoverage": "partial_documented",
       "checkedAt": "2026-11-27",
       "city": "Alameda",
       "country": "US",
@@ -54391,6 +54693,18 @@
         "status": "pending"
       },
       "price": null,
+      "promoter": "Factory 93",
+      "promoterEvidence": {
+        "basis": "Crónica de anuncio firmada acredita la colaboración de esas tres marcas para la edición del 30–31/10 en Gold Bar Hangar; este registro conserva únicamente primera noche.",
+        "checkedAt": "2026-12-31",
+        "publishedAt": "2026-07-21",
+        "source": "https://edmmaniac.com/factory-93-bay-area-halloween-2026-lineup/"
+      },
+      "promoters": [
+        "Factory 93",
+        "All Day All Night",
+        "DJ Dials Presents"
+      ],
       "regionId": "US-CA",
       "source": "https://www.concertarchives.org/bands/indira-paganotto?year=2026",
       "sourceGranularity": "artist_calendar",
@@ -54769,7 +55083,30 @@
         "primary": "tech-house",
         "status": "artist_inference"
       },
-      "price": null,
+      "price": 15,
+      "priceBasis": "Rango histórico anunciado de 15–50 USD en ficha del recinto; el canal, comisiones y cada tramo no están especificados. No representa precio actual, disponibilidad ni venta efectiva.",
+      "priceEvidence": {
+        "amount": 15,
+        "checkedAt": "2026-12-31",
+        "currency": "USD",
+        "kind": "historical_advertised_tariff",
+        "maxAmount": 50,
+        "publishedAt": null,
+        "qualifier": "rango anunciado, canal y comisiones sin confirmar",
+        "source": "https://districtatlanta.com/events/2026/san-pacho-therapy-sessions-friday-december-11th-2026/"
+      },
+      "priceHistory": [
+        {
+          "currency": "USD",
+          "date": "2026-12-31",
+          "note": "Rango histórico anunciado de 15–50 USD en ficha del recinto; el canal, comisiones y cada tramo no están especificados. No representa precio actual, disponibilidad ni venta efectiva.",
+          "price": 15,
+          "source": "https://districtatlanta.com/events/2026/san-pacho-therapy-sessions-friday-december-11th-2026/"
+        }
+      ],
+      "priceMax": 50,
+      "priceSource": "https://districtatlanta.com/events/2026/san-pacho-therapy-sessions-friday-december-11th-2026/",
+      "priceType": "range",
       "regionId": "US-GA",
       "source": "https://selectormap.com/dj/san-pacho",
       "sourceGranularity": "artist_calendar",
@@ -55510,7 +55847,8 @@
     {
       "additionalSources": [
         "https://www.fabriclondon.com/event/fabric-alignment-anxhela-cltx-marieeea",
-        "https://www.fabriclondon.com/events/fabric"
+        "https://www.fabriclondon.com/events/fabric",
+        "https://ra.co/events/2592693"
       ],
       "artists": [
         "Alignment",
@@ -55524,7 +55862,7 @@
         "Yashar (UK)"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-31",
       "city": "London",
       "country": "GB",
       "currency": null,
@@ -55563,11 +55901,12 @@
         "fabric"
       ],
       "regionId": "GB-ENG",
-      "source": "https://ra.co/events/2592693",
+      "source": "https://www.fabriclondon.com/event/fabric-alignment-anxhela-cltx-marieeea",
+      "sourceEvidenceNote": "Ficha oficial y calendario del recinto confirman sábado 02/01 y artistas por salas; enlace de venta publicado. No hay importe ni stock verificado; Palacïal es encabezado de sala, no se duplica como artista.",
       "sourceGranularity": "event_detail",
-      "sourceProvider": "Resident Advisor",
+      "sourceProvider": "fabric",
       "status": "listed",
-      "ticket": "https://ra.co/events/2592693",
+      "ticket": "https://www.fabriclondon.com/event/fabric-alignment-anxhela-cltx-marieeea",
       "tiers": [],
       "time": "23:00",
       "timeZone": "Europe/London",
@@ -55577,7 +55916,8 @@
     {
       "additionalSources": [
         "https://www.fabriclondon.com/event/fabric-demi-riquisimo-roi-perez-lulah-francs-ady-toledano-niks-holly-lester",
-        "https://www.fabriclondon.com/events/fabric"
+        "https://www.fabriclondon.com/events/fabric",
+        "https://ra.co/events/2592384"
       ],
       "artists": [
         "Demi Riquisimo",
@@ -55629,12 +55969,12 @@
         "Subterra"
       ],
       "regionId": "GB-ENG",
-      "source": "https://ra.co/events/2592384",
-      "sourceEvidenceNote": "RA identifica los tres promotores y Techno/House como géneros. Precio y disponibilidad no comprobados.",
+      "source": "https://www.fabriclondon.com/event/fabric-demi-riquisimo-roi-perez-lulah-francs-ady-toledano-niks-holly-lester",
+      "sourceEvidenceNote": "RA identifica los tres promotores y Techno/House como géneros. Precio y disponibilidad no comprobados. Ficha oficial confirma 09/01 y seis créditos nominales repartidos por salas. Enlace de venta publicado; precio y stock desconocidos.",
       "sourceGranularity": "event_detail",
-      "sourceProvider": "Resident Advisor",
+      "sourceProvider": "fabric",
       "status": "listed",
-      "ticket": "https://ra.co/events/2592384",
+      "ticket": "https://www.fabriclondon.com/event/fabric-demi-riquisimo-roi-perez-lulah-francs-ady-toledano-niks-holly-lester",
       "tiers": [],
       "time": "23:00",
       "timeZone": "Europe/London",
@@ -55644,7 +55984,8 @@
     {
       "additionalSources": [
         "https://www.fabriclondon.com/event/fabric-red-axes-paranoid-london-live-hipp-e-halo-ellie-stokes-rsquared",
-        "https://www.fabriclondon.com/events/fabric"
+        "https://www.fabriclondon.com/events/fabric",
+        "https://ra.co/events/2602910"
       ],
       "artists": [
         "Red Axes",
@@ -55655,7 +55996,7 @@
         "RSquared"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-31",
       "city": "London",
       "country": "GB",
       "currency": null,
@@ -55694,11 +56035,12 @@
         "fabric"
       ],
       "regionId": "GB-ENG",
-      "source": "https://ra.co/events/2602910",
+      "source": "https://www.fabriclondon.com/event/fabric-red-axes-paranoid-london-live-hipp-e-halo-ellie-stokes-rsquared",
+      "sourceEvidenceNote": "Ficha oficial confirma 23/01 y créditos nominales (incluido set live y H-Foundation como marca de sala). Enlace de venta publicado; precio, género total y stock no inferidos.",
       "sourceGranularity": "event_detail",
-      "sourceProvider": "Resident Advisor",
+      "sourceProvider": "fabric",
       "status": "listed",
-      "ticket": "https://ra.co/events/2602910",
+      "ticket": "https://www.fabriclondon.com/event/fabric-red-axes-paranoid-london-live-hipp-e-halo-ellie-stokes-rsquared",
       "tiers": [],
       "time": "23:00",
       "timeZone": "Europe/London",
@@ -56619,7 +56961,7 @@
         "HNTR"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-31",
       "city": "Toronto",
       "country": "CA",
       "currency": null,
@@ -56656,6 +56998,7 @@
       "promoter": "CODA",
       "regionId": "CA-ON",
       "source": "https://ra.co/events/2580765",
+      "sourceEvidenceNote": "Calendario propio CODA confirma 02/01/2027, HNTR, licencia de apertura hasta 04:00 y enlace de venta. No revalida precio, stock o todos los créditos previos; se conserva ficha detallada anterior y enlace existente.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -56677,7 +57020,7 @@
         "DJ Planet Express"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-31",
       "city": "Toronto",
       "country": "CA",
       "currency": null,
@@ -56714,6 +57057,7 @@
       "promoter": "CODA",
       "regionId": "CA-ON",
       "source": "https://ra.co/events/2605187",
+      "sourceEvidenceNote": "Calendario propio CODA confirma 15/01/2027, TDJ / SPF INFINI, licencia de apertura hasta 04:00 y enlace de venta. No revalida precio, stock o todos los créditos previos; se conserva ficha detallada anterior y enlace existente.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -56736,7 +57080,7 @@
         "Manzzy"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-31",
       "city": "Toronto",
       "country": "CA",
       "currency": null,
@@ -56773,6 +57117,7 @@
       "promoter": "CODA",
       "regionId": "CA-ON",
       "source": "https://ra.co/events/2604286",
+      "sourceEvidenceNote": "Calendario propio CODA confirma 23/01/2027, Nick Curly, licencia de apertura hasta 04:00 y enlace de venta. No revalida precio, stock o todos los créditos previos; se conserva ficha detallada anterior y enlace existente.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -56792,7 +57137,7 @@
         "Simon Doty"
       ],
       "artistsCoverage": "partial_listing_extract",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-31",
       "city": "Toronto",
       "country": "CA",
       "currency": null,
@@ -56829,6 +57174,7 @@
       "promoter": "CODA",
       "regionId": "CA-ON",
       "source": "https://ra.co/events/2613037",
+      "sourceEvidenceNote": "Calendario propio CODA confirma 30/01/2027, Simon Doty, open-to-close y enlace de venta. No revalida precio, stock o todos los créditos previos; se conserva ficha detallada anterior y enlace existente.",
       "sourceGranularity": "event_detail",
       "sourceProvider": "Resident Advisor",
       "status": "listed",
@@ -57345,7 +57691,8 @@
     {
       "additionalSources": [
         "https://inputbcn.com/evento/prism-pres-symbolism-by-ben-sims-4/",
-        "https://inputbcn.com/events/"
+        "https://inputbcn.com/events/",
+        "https://es.ra.co/events/2611929"
       ],
       "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
       "artists": [
@@ -57394,12 +57741,12 @@
         "INPUT High Fidelity Dance Club"
       ],
       "regionId": "ES-B",
-      "source": "https://es.ra.co/events/2611929",
-      "sourceEvidenceNote": "Programa oficial confirma fecha, cartel y horario; RA publica 40 sin moneda explícita, precio desconocido. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "source": "https://inputbcn.com/evento/prism-pres-symbolism-by-ben-sims-4/",
+      "sourceEvidenceNote": "Programa oficial confirma fecha, cartel y horario; RA publica 40 sin moneda explícita, precio desconocido. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido. Recinto oficial confirma sábado 06/02 23:59–06:00, PRISM y Ben Sims; publica enlaces de venta. Precio y stock no comprobados.",
       "sourceGranularity": "event_detail",
-      "sourceProvider": "Resident Advisor",
+      "sourceProvider": "INPUT",
       "status": "listed",
-      "ticket": "https://es.ra.co/events/2611929",
+      "ticket": "https://inputbcn.com/evento/prism-pres-symbolism-by-ben-sims-4/",
       "time": "23:59",
       "timeZone": "Europe/Madrid",
       "title": "PRISM pres SYMBOLISM by Ben Sims",
@@ -57472,7 +57819,8 @@
     {
       "additionalSources": [
         "https://inputbcn.com/evento/input-pres-ryan-elliott-bashkka/",
-        "https://inputbcn.com/events/"
+        "https://inputbcn.com/events/",
+        "https://ra.co/events/2614699"
       ],
       "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
       "artists": [
@@ -57521,12 +57869,12 @@
         "INPUT High Fidelity Dance Club"
       ],
       "regionId": "ES-B",
-      "source": "https://ra.co/events/2614699",
-      "sourceEvidenceNote": "Programa oficial confirma fecha, artistas y horario. RA publica 40 sin moneda explícita, precio desconocido. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "source": "https://inputbcn.com/evento/input-pres-ryan-elliott-bashkka/",
+      "sourceEvidenceNote": "Programa oficial confirma fecha, artistas y horario. RA publica 40 sin moneda explícita, precio desconocido. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido. Recinto oficial confirma viernes 19/02 23:59–06:00, Ryan Elliott y BASHKKA; publica enlaces de venta. Precio y stock no comprobados.",
       "sourceGranularity": "event_detail",
-      "sourceProvider": "Resident Advisor",
+      "sourceProvider": "INPUT",
       "status": "listed",
-      "ticket": "https://ra.co/events/2614699",
+      "ticket": "https://inputbcn.com/evento/input-pres-ryan-elliott-bashkka/",
       "time": "23:59",
       "timeZone": "Europe/Madrid",
       "title": "INPUT pres Ryan Elliott & BASHKKA",
@@ -57776,7 +58124,9 @@
       "venueId": "it-rome-circolo-degli-illuminati"
     },
     {
-      "additionalSources": [],
+      "additionalSources": [
+        "https://ra.co/events/2572649"
+      ],
       "artistCreditEvidence": "Nominal credits directly from event listing; no identity/performance inference.",
       "artists": [
         "Rødhåd",
@@ -57826,12 +58176,12 @@
         "fabric"
       ],
       "regionId": "GB-ENG",
-      "source": "https://ra.co/events/2572649",
-      "sourceEvidenceNote": "Ficha RA del promotor con cartel parcial TBA; no se añaden nombres sin confirmar ni precio. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido.",
+      "source": "https://www.fabriclondon.com/event/fabric-rodhad-fadi-mohem-dj-plant-texture-nastia-reigel-more",
+      "sourceEvidenceNote": "Ficha RA del promotor con cartel parcial TBA; no se añaden nombres sin confirmar ni precio. El anuncio no confirma celebración, asistencia, venta efectiva ni disponibilidad; no se copia cartel protegido. Ficha oficial confirma 20/03, cinco créditos nominales y otros TBA. Enlace de venta publicado; precio y stock no verificados.",
       "sourceGranularity": "event_detail",
-      "sourceProvider": "Resident Advisor",
+      "sourceProvider": "fabric",
       "status": "listed",
-      "ticket": "https://ra.co/events/2572649",
+      "ticket": "https://www.fabriclondon.com/event/fabric-rodhad-fadi-mohem-dj-plant-texture-nastia-reigel-more",
       "time": "23:00",
       "timeZone": "Europe/London",
       "title": "fabric: Rødhåd, Fadi Mohem, DJ Plant Texture, Nastia Reigel + more",
@@ -63959,11 +64309,19 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.nyc.gov/assets/brooklyncb1/downloads/pdf/2025/SLA-Review-DCA-Committee-Meeting-Notice-09-29-25.pdf#page=6"
+      ],
+      "address": "299 Vandervoort Avenue, Brooklyn, New York, USA",
       "addressCandidate": {
         "source": "https://dice.fm/venues?lng=es",
         "status": "OCR no contrastado",
         "value": "299 Vandervoort Avenue, Brooklyn, New York 11211, United States"
+      },
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por autoridad municipal",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.nyc.gov/assets/brooklyncb1/downloads/pdf/2025/SLA-Review-DCA-Committee-Meeting-Notice-09-29-25.pdf#page=6"
       },
       "category": "recinto",
       "city": "New York City",
@@ -66009,7 +66367,16 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.agenda-porto.pt/evento/basqueiro/",
+        "https://www.agoraporto.pt/noticias/ja-nasceu-a-agenda-porto-para-celebrar-e-cuidar-da-cidade"
+      ],
+      "address": "Praça de Mouzinho de Albuquerque 215, Porto, Portugal",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por autoridad municipal",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.agenda-porto.pt/evento/basqueiro/"
+      },
       "category": "recinto",
       "city": "Porto",
       "coordinates": null,
@@ -68863,7 +69230,15 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.yodogroove.com/"
+      ],
+      "address": "1-28-1 Minami-Ikebukuro, Toshima-ku, Tokyo 171-0022, Japan (Yodobashi Ikebukuro rooftop)",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o autoridad municipal; no certificación física",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.yodogroove.com/"
+      },
       "category": "recinto",
       "city": "Tokyo",
       "coordinates": null,
@@ -69100,7 +69475,16 @@
     },
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://www.thewarehousebkk.com/",
+        "https://www.thewarehousebkk.com/spaces/clutch"
+      ],
+      "address": "The Warehouse Bangkok, 867 Charoen Krung Road, Talat Noi, Samphanthawong, Bangkok 10100, Thailand (2nd floor)",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o autoridad municipal; no certificación física",
+        "checkedAt": "2026-12-31",
+        "source": "https://www.thewarehousebkk.com/"
+      },
       "category": "recinto",
       "city": "Bangkok",
       "coordinates": null,
@@ -69730,7 +70114,16 @@
     },
     {
       "activeStatus": "Presencia en directorio público; vigencia pendiente",
-      "address": null,
+      "additionalSources": [
+        "https://media-edg.barcelona.cat/wp-content/uploads/2021/11/30131608/Dia-Mundial-Sida-2021_Activitats-BCN-1.pdf#page=4",
+        "https://theculturalclub.app/o/la-federica"
+      ],
+      "address": "Carrer de Salvà 3, Barcelona, España",
+      "addressEvidence": {
+        "basis": "Dirección textual publicada por recinto o autoridad municipal; no certificación física",
+        "checkedAt": "2026-12-31",
+        "source": "https://media-edg.barcelona.cat/wp-content/uploads/2021/11/30131608/Dia-Mundial-Sida-2021_Activitats-BCN-1.pdf#page=4"
+      },
       "category": "recinto",
       "city": "Barcelona",
       "coordinates": null,

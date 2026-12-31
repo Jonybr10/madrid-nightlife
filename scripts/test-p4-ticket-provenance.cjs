@@ -11,14 +11,16 @@ const [fuse,hex,ja]=fixtures;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const url=s=>{try{let u=new URL(s);return u.protocol==="https:"?esc(u.href):""}catch{return""}};
 const eventsNode={classList:{toggle(){}},innerHTML:""};
+// The production card and detail both prefer the scoped event with this exact ID.
+const scopedData={events:fixtures};
 let dialog="";
 const ctx=vm.createContext({
  URL,esc,url,validNum:n=>typeof n==="number"&&Number.isFinite(n),active:e=>!["cancelado","aplazado"].includes(e.status),
- today:"2026-12-23",entityType:"events",compactMode:false,view:"explore",saved:new Set(),
+ today:"2026-12-23",entityType:"events",compactMode:false,view:"explore",saved:new Set(),data:scopedData,
  resultEvents:()=>fixtures,globalVenue:()=>({name:"Venue",city:"Brussels"}),$:(id)=>id==="events"?eventsNode:null,
  impactScore:()=>({score:null}),hypeOK:()=>true,artCover:()=>"",ico:()=>"",signatureSeal:()=>"",fmt:s=>s,
- musicText:()=>"Electrónica",eventSignals:()=>"","pastLabel":()=>"Pasado",status:()=>"Anunciado",
- eventById:id=>fixtures.find(e=>e.id===id),num:n=>typeof n==="number"?String(n):"N/D",
+ musicText:()=>"Electrónica",eventSignals:e=>'<span data-qa-hype="'+esc(e.hype??"N/D")+'" data-qa-coverage="'+esc(e.hypeCoverage??"N/D")+'"></span>',"pastLabel":()=>"Pasado",status:()=>"Anunciado",
+ eventById:id=>scopedData.events.find(e=>e.id===id)||fixtures.find(e=>e.id===id),num:n=>typeof n==="number"?String(n):"N/D",
  aaaDetailIcon:()=>"",aaaDetailMusic:()=>"",aaaDetailFact:()=>"",aaaDetailMetric:(label,value)=>'<div>'+esc(label)+': '+esc(value)+'</div>',
  aaaDetailSection:(id,title,sub,content)=>'<section>'+content+'</section>',
  eventArtistButtons:()=>"",musicDetail:()=>"",hypeBreakdown:()=>"",impactDetails:()=>"",
@@ -54,5 +56,14 @@ check(()=>{ctx.renderEventCards();assert.equal((eventsNode.innerHTML.match(/RA T
 check(()=>{ctx.openEvent(fuse.id);assert.match(dialog,/Precio anunciado/);assert.match(dialog,/RA Tickets: agotado según ficha/);assert.match(dialog,/Demanda publicada: N\/D/);assert.match(dialog,/Entradas · enlace N\/D/);assert.doesNotMatch(dialog,/evento agotado/i)});
 check(()=>{ctx.openEvent(hex.id);assert.match(dialog,/Precio registrado: N\/D/);assert.match(dialog,/RA Tickets: agotado según ficha/);assert.match(dialog,/Demanda publicada: N\/D/);assert.doesNotMatch(dialog,/Precios anunciados/)});
 check(()=>{ctx.openEvent(ja.id);assert.match(dialog,/Precio anunciado/);assert.doesNotMatch(dialog,/RA Tickets: agotado/);assert.match(dialog,/Demanda publicada: N\/D/)});
+check(()=>{
+ // A same-ID scoped presentation score wins, but an unrelated same-name record must never replace a global result.
+ const original=scopedData.events;try{
+  const scoped={...fuse,hype:73,hypeCoverage:45},unrelated={...hex,id:'fixture-unrelated-same-title',hype:99,hypeCoverage:99};scopedData.events=[scoped,unrelated];
+  ctx.renderEventCards();const card=id=>eventsNode.innerHTML.split('<article ').find(x=>x.includes('data-event="'+id+'"'))||'';
+  assert.match(card(fuse.id),/data-qa-hype="73" data-qa-coverage="45"/);ctx.openEvent(fuse.id);assert.match(dialog,/HYPE editorial: 73\/100/);
+  assert.ok(card(hex.id).includes('data-qa-hype="'+esc(hex.hype??'N/D')+'" data-qa-coverage="'+esc(hex.hypeCoverage??'N/D')+'"'));assert.doesNotMatch(card(hex.id),/data-qa-hype="99"/);ctx.openEvent(hex.id);assert.ok(dialog.includes('HYPE editorial: '+(typeof hex.hype==='number'?hex.hype+'/100':'N/D')));assert.doesNotMatch(dialog,/HYPE editorial: 99\/100/);
+ }finally{scopedData.events=original}
+});
 check(()=>assert.match(html,/\.tagline\{display:flex;[^}]*flex-wrap:wrap/));
 console.log("PASS "+cases+" ticket provenance assertions incl actual three records, card/detail render, unknown vs zero, unsafe source and channel");

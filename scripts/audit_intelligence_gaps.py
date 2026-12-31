@@ -42,12 +42,19 @@ def source_ok(value):
         return u.scheme=="https" and u.hostname==host and u.username is None and u.password is None
     except ValueError: return False
 
-def documented_history(event, as_of):
+def history_evidence_state(event, as_of):
+    """Distinguish legacy undated claims from dated post-event claims, not source authenticity."""
     h=event.get("history")
-    if not isinstance(h,dict): return False
+    if not isinstance(h,dict) or str(event.get("status") or "").strip().lower() in ("cancelled","postponed","cancelado","aplazado"): return "not_confirmed"
     end=event.get("endDate") or event.get("date")
     checked=h.get("checkedAt")
-    return h.get("status")=="held" and source_ok(h.get("source")) and valid_date(end) and valid_date(checked) and valid_date(as_of) and end<checked<=as_of
+    if not (h.get("status")=="held" and source_ok(h.get("source")) and valid_date(end) and valid_date(checked) and valid_date(as_of) and end<checked<=as_of): return "not_confirmed"
+    pub=h.get("publishedAt")
+    if pub is None: return "undated_documented_claim"
+    return "dated_post_event_claim" if valid_date(pub) and end<pub<=checked else "not_confirmed"
+
+def documented_history(event, as_of):
+    return history_evidence_state(event, as_of)!="not_confirmed"
 
 def review_evidence_ok(event, evidence, as_of):
     end=event.get("endDate") or event.get("date")

@@ -103,6 +103,23 @@ class OpsReadinessTests(unittest.TestCase):
    self.assertEqual(q[idx]["state"],state);self.assertIs(q[idx]["metrics"]["independent_city_venue_readiness"],e);self.assertFalse(q[idx]["continuous_external_execution_certified"])
   r["city_venue_tests"]["exit_code"]=1;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)
   for idx in (4,6):self.assertEqual(q[idx]["state"],"inventory_only");self.assertIsNone(q[idx]["metrics"]["independent_city_venue_readiness"])
+ def test_independent_ticket_requires_tests_and_meaningful_records(self):
+  e={"counts":{"eventsWithDatedSourceBoundAdvertisedTariffs":1},"currentStockCoverage":None};r={"ticket_readiness":{"exit_code":0,"metrics":e},"ticket_tests":{"exit_code":0}}
+  q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[9];self.assertEqual(q["state"],"independent_ticket_readiness_executed");self.assertIs(q["metrics"]["independent_ticket_readiness"],e);self.assertFalse(q["continuous_external_execution_certified"])
+  r["ticket_tests"]["exit_code"]=1;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[9];self.assertEqual(q["state"],"inventory_only");self.assertIsNone(q["metrics"]["independent_ticket_readiness"])
+  r["ticket_tests"]["exit_code"]=0;e["counts"]["eventsWithDatedSourceBoundAdvertisedTariffs"]=0;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[9];self.assertEqual(q["state"],"inventory_only")
+ def test_ticket_summary_identity_and_unsupported_claims(self):
+  from ticket_readiness import build_readiness
+  import copy
+  d=build_readiness({"events":[{"id":"e","date":"2027-01-01"}]},{"events":[]},"2026-12-31");expected={("madrid_market","e")};self.assertEqual(o.ticket_readiness_summary(d,expected)["counts"]["events"],1)
+  for field,value in (("salesCoverage",100),("currentStockCoverage",0)):
+   x=copy.deepcopy(d);x[field]=value
+   with self.assertRaises(o.InvalidEvidence):o.ticket_readiness_summary(x,expected)
+  x=copy.deepcopy(d);x["rows"][0]["actualCurrentInventory"]=10
+  with self.assertRaises(o.InvalidEvidence):o.ticket_readiness_summary(x,expected)
+  with self.assertRaises(o.InvalidEvidence):o.ticket_readiness_summary(d,{("world","wrong")})
+  x=copy.deepcopy(d);x["availabilityStates"]["unknown"]=2
+  with self.assertRaises(o.InvalidEvidence):o.ticket_readiness_summary(x,expected)
  def test_fresh_finance_unknown_not_zero(self):
   r=o.engine_matrix(o.fixture_metrics(),{},{"latest_pair_verified":False},None)
   self.assertIsNone(r[0]["metrics"]["providers_reviewed"])

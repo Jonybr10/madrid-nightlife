@@ -167,6 +167,19 @@ def city_venue_summary(d):
  need(c["events"]==len(d["eventRows"]) and c["venues"]==len(d["venueRows"])==sum(a.values())==sum(v.values()) and c["exact_event_venue_links"]+c["unresolved_event_venue_links"]==c["events"],"inconsistent city venue counts")
  need(q.get("canonicalContribution")==0 and q.get("automaticMerges")==0 and q.get("state")=="quarantine_metadata_consistent" and q.get("checksPassed")==q.get("checksTotal"),"DICE quarantine not reconciled")
  return {"counts":c,"addressStates":a,"coordinateStates":v,"cityGroups":len(d["cityRows"]),"diceQuarantine":q,"verifiedCityCoverage":None,"verifiedVenueCoverage":None,"confirmedEntranceCoordinates":None}
+def ticket_readiness_summary(d,expected):
+ need(d.get("mode")=="independent_ticket_readiness" and d.get("sourceContentReverified") is False and all(k in d and d[k] is None for k in ("currentStockCoverage","commercialRightsCoverage","salesCoverage")),"unexpected ticket coverage assertion")
+ rows=d["rows"];c=d["counts"]
+ need(isinstance(rows,list) and isinstance(c,dict) and len(rows)==len(expected)==c.get("events"),"ticket event scope count mismatch")
+ need({(x["scope"],x["eventId"]) for x in rows}==expected,"ticket exact event identity mismatch")
+ need(all(isinstance(x,dict) and all(k in x and x[k] is None for k in ("actualCurrentInventory","salesCount","checkoutTotal","commercialRightsVerified")) for x in rows),"unsupported ticket inventory, checkout, rights or sales assertion")
+ ads=[a for x in rows for a in x["advertisedTariffs"]]
+ need(all(a.get("currentOfferVerified") is False for a in ads) and all(x["availabilityObservation"] is None or x["availabilityObservation"].get("currentInventoryVerified") is False for x in rows),"unsupported current offer assertion")
+ for key,field,items in (("numericPriceStates","numericPriceState",rows),("availabilityStates","availabilityState",rows),("ticketLinkStates","ticketLinkState",rows),("advertisedTariffStates","state",ads)):
+  need(d[key]==dict(collections.Counter(x[field] for x in items)),"ticket evidence count mismatch: "+key)
+ actual={"events":len(rows),"eventsWithDatedSourceBoundAdvertisedTariffs":sum(any(a["state"]=="dated_source_bound_advertised_tariff" for a in x["advertisedTariffs"]) for x in rows),"historicalPriceObservations":sum(len(x["historicalPriceObservations"]) for x in rows),"priceConflictHeld":sum(x["priceConflictHeld"] for x in rows),"guestListTextUnstructured":sum(x["guestListTextUnstructured"] for x in rows),"invalidRecords":sum(sum(x["invalidRecords"].values()) for x in rows),"actualInventoryVerified":0,"checkoutVerified":0,"salesVerified":0}
+ need(c==actual and all(type(n) is int and n>=0 for n in c.values()),"ticket aggregate mismatch")
+ return {k:d[k] for k in ("counts","numericPriceStates","availabilityStates","ticketLinkStates","advertisedTariffStates","currentStockCoverage","commercialRightsCoverage","salesCoverage","sourceContentReverified")}
 def promoter_queue_summary(d):
  need(d.get("mode")=="independent_promoter_role_queue" and d.get("globalCoverage") is None and d.get("verifiedPromoterRoles") is None,"unexpected promoter queue scope")
  fields=("events","knownProfileNames","namedRoleClaims","unknownRoleEvents","primaryListDisagreements","matchedRoleProfiles","unmatchedRoleProfiles","legacyEventEvidence","invalidRoleEvidenceRecords","evidenceReadyRoleClaims","pendingTasks")
@@ -209,6 +222,7 @@ def finance_summary(p,end):
 def engine_matrix(m,r,ops,finance):
  gaps=m["gaps"];reasons=m["reason_counts"];graph=m["graph"]
  passed=lambda n:r.get(n,{}).get("exit_code")==0
+ ticket_pass=passed("ticket_readiness") and passed("ticket_tests") and r.get("ticket_readiness",{}).get("metrics",{}).get("counts",{}).get("eventsWithDatedSourceBoundAdvertisedTariffs",0)>0
  def row(i,state,metrics,checks,remain):
   return {"id":f"P3-{i:02}","name":ENGINE_NAMES[i-1],"state":state,"metrics":metrics,"local_checks":{n:r.get(n) for n in checks},"continuous_external_execution_certified":False,"next_validation":remain}
  # A passing local check proves only its bounded operation, never ongoing external ingestion.
@@ -222,7 +236,7 @@ def engine_matrix(m,r,ops,finance):
  row(7,"independent_venue_readiness_executed" if passed("city_venue") and passed("city_venue_tests") else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"venues":m["venues"],"coordinate_gaps":reasons.get("coordinates_unknown",0),"address_gaps":reasons.get("address_unknown",0),"independent_city_venue_readiness":r.get("city_venue",{}).get("metrics") if passed("city_venue") and passed("city_venue_tests") else None},["city_venue","city_venue_tests","gaps"],"Recorded source-bound coordinate pairs are not freshly verified entrances; coordinate/address truth remains bounded."),
  row(8,"independent_promoter_queue_executed" if passed("promoter_queue") and passed("promoter_tests") else "inventory_only",{"event_promoter_unknown":reasons.get("promoter_unknown",0),"combined_promoter_label_gap_records":gaps.get("Promoter & Label Intelligence",0),"graph_promoter_keys":graph.get("promotersWithEvents"),"independent_promoter_queue":r.get("promoter_queue",{}).get("metrics") if passed("promoter_queue") and passed("promoter_tests") else None},["promoter_queue","promoter_tests","gaps"],"Independent role-review queue executed locally; no newly verified organizer, source content or global coverage asserted."),
  row(9,"independent_label_queue_executed" if passed("label_queue") else "music_validator_executed" if passed("music_validate") else "inventory_only",{"label_profiles":m["music"].get("labels"),"label_artist_links":graph.get("labelArtistLinks"),"published_label_queue":m.get("label"),"independent_label_queue":r.get("label_queue",{}).get("metrics") if passed("label_queue") else None},["label_queue","label_tests","music_validate","music_queue"],"Independent direct-role evidence queue executed locally; source content, label identities, global coverage and continuous operation remain open."),
- row(10,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"price_unknown":reasons.get("price_unknown",0),"events":m["events"]},["gaps"],"No live availability or price query in this check."),
+ row(10,"independent_ticket_readiness_executed" if ticket_pass else "gap_inventory_executed" if passed("gaps") else "inventory_only",{"price_unknown":reasons.get("price_unknown",0),"events":m["events"],"independent_ticket_readiness":r.get("ticket_readiness",{}).get("metrics") if ticket_pass else None},["ticket_readiness","ticket_tests","gaps"],"Stored advertised tariff and named-channel status only; current offer, stock, sales, commercial rights and global coverage not verified."),
  row(11,"editorial_calculation_executed" if passed("hype") else "inventory_only",m["hype"],["hype","hype_tests"],"Editorial scores are not measured demand."),
  row(12,"schedule_executed" if passed("impact") else "inventory_only",m["impact"],["impact","impact_tests"],"Scheduled review is not confirmed celebration or measured impact."),
  row(13,"gap_inventory_executed" if passed("gaps") else "inventory_only",{"history_unverified":reasons.get("history_unverified",0)},["gaps","history_tests"],"Real recap/history source verification remains separate."),
@@ -236,7 +250,7 @@ def verify_source_tree(source,base_git,expected_sha):
  # Only the three explicitly reviewed candidate scripts and their documentation
  # may differ; no arbitrary extra importable file accepted.
  need(source.resolve()!=base_git.resolve() and not (source/".git").exists(),"require isolated source archive")
- allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py","scripts/city_venue_readiness.py","scripts/test-city-venue-readiness.py"}
+ allowed={"scripts/ops_readiness.py","scripts/test_ops_readiness.py","scripts/test-command-center-policy.sql","docs/operations-evidence-audit.md","scripts/promoter_research_queue.py","scripts/test-promoter-research-queue.py","scripts/city_venue_readiness.py","scripts/test-city-venue-readiness.py","scripts/ticket_readiness.py","scripts/test-ticket-readiness.py","docs/ticket-evidence-readiness.md"}
  env={"PATH":"/usr/bin:/bin","LANG":"C","HOME":str(source),"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_OPTIONAL_LOCKS":"0"}
  def git(*args):
   p=subprocess.run(["git","-C",str(base_git),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20,check=False)
@@ -282,6 +296,8 @@ def run_checks(source,artifact,out,expected_sha):
  ("artist_tests",[node,S/"test-p2-artist-queue.cjs"],source,None),
  ("city_venue",[py,"-B",S/"city_venue_readiness.py","--madrid",m,"--world",w,"--dice-dir",cat/"dice","--raw-source-root",source,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"city-venue.json"],source,"city-venue.json"),
  ("city_venue_tests",[py,"-B",S/"test-city-venue-readiness.py"],source,None),
+ ("ticket_readiness",[py,"-B",S/"ticket_readiness.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"ticket-readiness.json"],source,"ticket-readiness.json"),
+ ("ticket_tests",[py,"-B",S/"test-ticket-readiness.py"],source,None),
  ("promoter_queue",[py,"-B",S/"promoter_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"promoter-queue.json"],source,"promoter-queue.json"),
  ("promoter_tests",[py,"-B",S/"test-promoter-research-queue.py"],source,None),
  ("label_queue",[py,"-B",S/"label_research_queue.py","--madrid",m,"--world",w,"--as-of",dt.datetime.now(UTC).date().isoformat(),"--output",out/"label-queue.json"],source,"label-queue.json"),
@@ -326,6 +342,9 @@ def run_checks(source,artifact,out,expected_sha):
     elif name=="label_queue":one["metrics"]=label_queue_summary(d)
     elif name=="promoter_queue":one["metrics"]=promoter_queue_summary(d)
     elif name=="city_venue":one["metrics"]=city_venue_summary(d)
+    elif name=="ticket_readiness":
+     expected={(scope,e["id"]) for scope,p in (("madrid_market",m),("world",w)) for e in strict_load(safe_bytes(p))["events"]}
+     one["metrics"]=ticket_readiness_summary(d,expected)
    # Exact bounded local diagnostics: commands receive only the public catalog/source,
    # not the private ledger or financial receipt. Never include these in Pages output.
    for kind,data in (("stdout",p.stdout),("stderr",p.stderr)):

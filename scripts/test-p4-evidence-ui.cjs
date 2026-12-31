@@ -26,7 +26,7 @@ for(const source of bad){
 for(const source of ["https://ra.co/events/1","https://example.test:8443/path","https://www.feverup.com/m/123"]){
  check(()=>assert.ok(ctx.ticketPriceSource(source)));
  check(()=>assert.equal(score([{...obs,source}]).measuredCoverage,25));
- check(()=>assert.equal(ctx.pastLabel(histories(source)),"Celebración documentada"));
+ check(()=>assert.equal(ctx.pastLabel(histories(source)),"Celebración documentada · publicación sin fecha"));
  check(()=>assert.equal(ctx.aaaEditorialImpact({...ended,impact:{observations:[{metric:"ticket_status",value:"sold_out_reported",source}]}},null,"2026-12-28").score,95));
 }
 for(const patch of [{date:"2026-12-2"},{date:"2026-11-31"},{date:"2026-12-24"},{stage:"post-evento"},{denominator:0},{value:101},{scope:"tier"},{value:"25"}])
@@ -35,6 +35,14 @@ for(const checkedAt of ["2026-12-25","2026-12-29","2026-11-31",null]){
  check(()=>assert.equal(ctx.documentedHistory({...ended,history:{...history,checkedAt}}),false));
  check(()=>assert.match(ctx.pastLabel({...ended,history:{...history,checkedAt}}),/sin contrastar/));
 }
+for(const [publishedAt,expected] of [["2026-12-24",false],["2026-12-25",false],["2026-12-27",false],["2026-11-31",false],["",false],[null,true],["2026-12-26",true]]){
+ const candidate={...ended,history:{...history,publishedAt}};
+ check(()=>assert.equal(ctx.documentedHistory(candidate),expected));
+ check(()=>assert.match(ctx.pastLabel(candidate),expected?/Celebración documentada/:/sin contrastar/));
+}
+check(()=>assert.match(ctx.pastLabel({...ended,history}),/publicación sin fecha/));
+check(()=>assert.equal(ctx.documentedHistory({...ended,status:"cancelado",history}),false));
+check(()=>assert.equal(ctx.pastLabel({...ended,status:"cancelado",history}),"cancelado"));
 check(()=>assert.equal(score({}).measuredCoverage,0));
 check(()=>assert.equal(score([],{signal:"reported"}).measuredCoverage,0));
 check(()=>assert.equal(score([{...obs,date:"2026-12-21",value:15},obs]).components.trend.measured,true));

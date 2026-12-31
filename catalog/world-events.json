@@ -67919,7 +67919,8 @@
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
       "additionalSources": [
-        "https://www.melkweg.nl/en/info/?as_partial=1"
+        "https://www.melkweg.nl/en/info/?as_partial=1",
+        "https://api.pdok.nl/kadaster/location-api/v1/search?adres%5Bversion%5D=1&f=json&limit=3&q=Lijnbaansgracht+234a+Amsterdam"
       ],
       "address": "Lijnbaansgracht 234a, Amsterdam, Netherlands",
       "addressEvidence": {
@@ -67929,12 +67930,31 @@
       },
       "category": "recinto",
       "city": "Amsterdam",
-      "coordinates": null,
+      "coordinates": {
+        "attribution": "Kadaster (PDOK) · PDOK Location API",
+        "checkedAt": "2026-12-31T05:21:11Z",
+        "derivation": "Punto GeoJSON CRS84 de dirección postal; coordenadas extraídas y asociadas por AAA a un recinto por coincidencia exacta de dirección publicada, no verifica entrada ni actividad.",
+        "lat": 52.36483655590341,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "lon": 4.881273259115067,
+        "matchedAddress": "Lijnbaansgracht 234A, 1017PH Amsterdam, Amsterdam (Noord-Holland)",
+        "openapiSHA256": "20a9496a40fba60601cb88262046fe29d873b8c668a60dbeb0a20c052e853c60",
+        "precision": "punto de dirección postal oficial · no verifica la entrada",
+        "robotsCheckedAt": "2026-12-31T05:19:03Z",
+        "robotsSHA256": "852726886a24887ade58aec8312c9c622b4bd980c0729ebd008fc03b7679d84a",
+        "robotsURL": "https://api.pdok.nl/robots.txt",
+        "source": "https://api.pdok.nl/kadaster/location-api/v1/search?adres%5Bversion%5D=1&f=json&limit=3&q=Lijnbaansgracht+234a+Amsterdam",
+        "sourceDataset": "https://api.pdok.nl/kadaster/location-api/v1?f=html&lang=en",
+        "sourceID": "fb37b0c5-f6b0-5829-ba19-41aae3b2e077",
+        "sourceRawSHA256": "d76233addece2f362a0c5119d7918b3e14fde4d3fe02b28fc35ae3673c6cfa4a",
+        "venueAddressSource": "https://www.melkweg.nl/en/info/?as_partial=1"
+      },
       "country": "NL",
       "id": "nl-amsterdam-melkweg",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 52.36483655590341,
+      "locationAccuracy": "punto de dirección postal oficial · no verifica la entrada",
+      "lon": 4.881273259115067,
       "music": {
         "basis": "Etiquetas de anuncios asociados al recinto",
         "confidence": "medium",
@@ -67985,7 +68005,8 @@
     {
       "activeStatus": "Anuncio fechado localizado; actividad independiente pendiente",
       "additionalSources": [
-        "https://www.toekomstmuziek.com/"
+        "https://www.toekomstmuziek.com/",
+        "https://api.pdok.nl/kadaster/location-api/v1/search?adres%5Bversion%5D=1&f=json&limit=3&q=Danzigerbocht+29+1013+AM+Amsterdam"
       ],
       "address": "Danzigerbocht 29, 1013 AM Amsterdam, Netherlands",
       "addressEvidence": {
@@ -67995,12 +68016,31 @@
       },
       "category": "recinto",
       "city": "Amsterdam",
-      "coordinates": null,
+      "coordinates": {
+        "attribution": "Kadaster (PDOK) · PDOK Location API",
+        "checkedAt": "2026-12-31T05:21:06Z",
+        "derivation": "Punto GeoJSON CRS84 de dirección postal; coordenadas extraídas y asociadas por AAA a un recinto por coincidencia exacta de dirección publicada, no verifica entrada ni actividad.",
+        "lat": 52.39662829704721,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "lon": 4.87551831508871,
+        "matchedAddress": "Danzigerbocht 29, 1013AM Amsterdam, Amsterdam (Noord-Holland)",
+        "openapiSHA256": "20a9496a40fba60601cb88262046fe29d873b8c668a60dbeb0a20c052e853c60",
+        "precision": "punto de dirección postal oficial · no verifica la entrada",
+        "robotsCheckedAt": "2026-12-31T05:19:03Z",
+        "robotsSHA256": "852726886a24887ade58aec8312c9c622b4bd980c0729ebd008fc03b7679d84a",
+        "robotsURL": "https://api.pdok.nl/robots.txt",
+        "source": "https://api.pdok.nl/kadaster/location-api/v1/search?adres%5Bversion%5D=1&f=json&limit=3&q=Danzigerbocht+29+1013+AM+Amsterdam",
+        "sourceDataset": "https://api.pdok.nl/kadaster/location-api/v1?f=html&lang=en",
+        "sourceID": "a290fc9f-c1c4-5a0b-a27b-6e132ce330b2",
+        "sourceRawSHA256": "7b62716ec71aef8b119bf6a9b9f69cc1d1a563a777221664a6974a04e7b5757d",
+        "venueAddressSource": "https://www.toekomstmuziek.com/"
+      },
       "country": "NL",
       "id": "nl-amsterdam-toekomstmuziek",
-      "lat": null,
-      "locationAccuracy": "Coordenadas pendientes",
-      "lon": null,
+      "lat": 52.39662829704721,
+      "locationAccuracy": "punto de dirección postal oficial · no verifica la entrada",
+      "lon": 4.87551831508871,
       "music": {
         "basis": "Etiquetas de anuncios asociados al recinto",
         "confidence": "medium",

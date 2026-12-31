@@ -69,6 +69,7 @@ jobs:
           node scripts/test-p4-form-gates.cjs
           node scripts/test-p4-scoped-directory.cjs
           node scripts/test-p4-venue-timezone-sources.cjs
+          node scripts/test-p4-pdok-attribution.cjs
           node scripts/test-p4-coverage-operations.cjs
           node scripts/test-p4-artist-promoter-label.cjs
           node scripts/test-p4-ticket-link-scope.cjs

@@ -98,6 +98,7 @@ jobs:
           python3 -B scripts/test-worldwide-readiness.py
           python3 -B scripts/test-historical-readiness.py
           python3 -B scripts/test-artist-credit-readiness.py
+          python3 -B scripts/test-impact-readiness.py
           python3 -B scripts/test-historical-duplicate-review.py
           python3 -B scripts/test-embedded-agenda.py
           python3 -B scripts/update_embedded_agenda.py --check
@@ -146,12 +147,12 @@ jobs:
           print('DICE catalog and international event references validated')
           PY
             mkdir -p _site/catalog/dice
-            cp catalog/index.json catalog/world-events.json catalog/recovery-ledger.json catalog/recovery-cycle.json catalog/recovery-cycle-004.json catalog/recovery-cycle-005.json catalog/artist-identity-crosswalk.json catalog/artist-research-index.json catalog/artist-research-leads.json catalog/artist-research-progress.json catalog/source-candidates.json catalog/music-intelligence.json catalog/master-recovery-report.json catalog/recovery-cycle-003.json catalog/recovery-cycle-003-ledger.json _site/catalog/
+            cp catalog/index.json catalog/world-events.json catalog/recovery-ledger.json catalog/recovery-cycle.json catalog/recovery-cycle-004.json catalog/recovery-cycle-005.json catalog/artist-identity-crosswalk.json catalog/artist-research-leads.json catalog/artist-research-progress.json catalog/source-candidates.json catalog/music-intelligence.json catalog/master-recovery-report.json catalog/recovery-cycle-003.json catalog/recovery-cycle-003-ledger.json _site/catalog/
             cp catalog/dice/*.json _site/catalog/dice/
             python3 -B scripts/quarantine_dice_venues.py --source-root . --stage-root _site
             python3 -B scripts/quarantine_dice_venues.py --source-root . --stage-root _site --check
             python3 scripts/build_artist_links.py --output _site/catalog/artist-links.json
-            node scripts/artist_identity.js agenda.json catalog/world-events.json catalog/artist-identity-crosswalk.json catalog/artist-research-progress.json _site/catalog/artist-links.json
+            node scripts/artist_identity.js agenda.json catalog/world-events.json catalog/artist-identity-crosswalk.json catalog/artist-research-progress.json _site/catalog/artist-links.json _site/catalog/artist-research-index.json
             node scripts/recover_hype.js _site/catalog/world-events.json
             # HYPE is generated on staged catalogs; keep the staged offline fallback and exact CSP in parity.
             python3 -B scripts/update_embedded_agenda.py --root _site

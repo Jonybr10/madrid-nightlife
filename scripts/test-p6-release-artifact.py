@@ -87,6 +87,14 @@ def audit(root, expected_sha=None):
     test('graph_alias_index_count_exact',alias_index_entries==g['stats']['aliasIndexEntries'])
     test('graph_profile_event_ids_exist',all(set(x.get('eventIds',[]))<=evset for x in g['artists']))
     test('graph_declared_counts',g['stats']['events']==len(e) and g['stats']['profiles']==len(artists) and g['stats']['relationships']==len(rows))
+    # The public research index is generated from the same exact graph inputs, not copied from a stale snapshot.
+    ri=load(root/'catalog/artist-research-index.json')
+    ri_rows=ri['rows']; ri_members=[a for r in ri_rows for a in r['profileIds']]
+    groups_by_canonical={x['canonicalId']:set(x['profileIds']) for x in alias_expected}
+    test('research_index_all_profile_ids_exact',ri['profileIds']==len(artists) and set(ri['byArtist'])==artists and len(ri_members)==len(artists) and set(ri_members)==artists)
+    test('research_index_canonical_groups_exact',ri['identityGroups']==len(ri_rows)==len(artists)-sum(len(x['profileIds'])-1 for x in alias_expected) and len({r['id'] for r in ri_rows})==len(ri_rows) and all(set(r['profileIds'])==groups_by_canonical.get(r['id'],{r['id']}) for r in ri_rows))
+    test('research_index_event_edges_exact',ri['byArtist']==g['byArtist'] and all(r['eventIds']==ri['byArtist'][r['id']] and all(ri['byArtist'][a]==r['eventIds'] for a in r['profileIds']) for r in ri_rows))
+    test('research_index_alias_count_exact',ri['extraAliasIndexEntries']==alias_index_entries)
     test('intelligence_queue_counts_exact',collections.Counter(x['process'] for x in gaps['gaps'])==gaps['counts'])
     test('local_artifact_robots_deny_indexing',(root/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n')
     test('no_public_sitemap_intentionally',not (root/'sitemap.xml').exists())

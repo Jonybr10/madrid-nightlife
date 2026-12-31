@@ -168,6 +168,29 @@ class OpsReadinessTests(unittest.TestCase):
   with self.assertRaises(o.InvalidEvidence):o.artist_credit_summary(x,ids,inputs,ids,day)
   x=copy.deepcopy(d);x["events"][0]["score"]=50
   with self.assertRaises(o.InvalidEvidence):o.artist_credit_summary(x,ids,inputs,ids,day)
+ def test_impact_independent_requires_runtime_tests_and_exact_parity(self):
+  e={"exactPublishedScheduleParity":True,"attendanceVerified":None};r={"impact_readiness":{"exit_code":0,"metrics":e},"impact_readiness_tests":{"exit_code":0}}
+  q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[11];self.assertEqual(q["state"],"independent_impact_schedule_readiness_executed");self.assertIs(q["metrics"]["independent_impact_readiness"],e);self.assertFalse(q["continuous_external_execution_certified"])
+  r["impact_readiness_tests"]["exit_code"]=1;q=o.engine_matrix(o.fixture_metrics(),r,{"latest_pair_verified":False},None)[11];self.assertEqual(q["state"],"inventory_only")
+ def test_impact_bare_numeric_not_measured_and_exact_partition(self):
+  from impact_readiness import build
+  import copy
+  now="2026-12-31T02:00:00Z";e={"id":"e","date":"2026-12-01","impact":{"score":80},"status":"listed"};self.assertEqual(o.measured_impact_count([e],now),0);ids={("madrid","e")};inputs={"agenda.json":"a"*64,"catalog/world-events.json":"b"*64,"catalog/impact-schedule.json":"c"*64};schedule={"schemaVersion":1,"generatedAt":now,"queue":[],"unknown":[{"scope":"madrid","eventId":"e","reason":"missing explicit local end date/time or IANA timezone"}],"excluded":[]};d=build({"madrid":{"events":[e]},"world":{"events":[]}},schedule);d["inputSha256"]=inputs;self.assertTrue(o.impact_readiness_summary(d,ids,inputs,schedule,0)["exactPublishedScheduleParity"])
+  with self.assertRaises(o.InvalidEvidence):o.impact_readiness_summary(d,ids,inputs,schedule,1)
+  with self.assertRaises(o.InvalidEvidence):o.impact_readiness_summary(d,ids,{},schedule,0)
+  with self.assertRaises(o.InvalidEvidence):o.impact_readiness_summary(d,{("world","wrong")},inputs,schedule,0)
+  x=copy.deepcopy(d);x["events"][0]["measuredScore"]=50
+  with self.assertRaises(o.InvalidEvidence):o.impact_readiness_summary(x,ids,inputs,schedule,0)
+  x=copy.deepcopy(d);x["summary"]["attendanceVerified"]=True
+  with self.assertRaises(o.InvalidEvidence):o.impact_readiness_summary(x,ids,inputs,schedule,0)
+ def test_artist_index_parity_structural_and_alias_edges(self):
+  import copy
+  i={"schemaVersion":1,"profileIds":2,"identityGroups":1,"extraAliasIndexEntries":1,"byArtist":{"a":["e"],"b":["e"]},"rows":[{"id":"a","name":"Artist","profileIds":["a","b"],"eventIds":["e"],"source":None}],"updatedAt":"old"};g={"byArtist":i["byArtist"]};j=copy.deepcopy(i);j["updatedAt"]="new";q=o.artist_index_parity(g,g,j,i);self.assertEqual(q["edges"],2);self.assertTrue(q["exactGraphParity"]);self.assertFalse(q["dateDependentReviewStatusParityCertified"])
+  j=copy.deepcopy(i);j["rows"][0]["profileIds"]=["a"]
+  with self.assertRaises(o.InvalidEvidence):o.artist_index_parity(g,g,j,i)
+  j=copy.deepcopy(i);j["byArtist"]["b"]=[]
+  with self.assertRaises(o.InvalidEvidence):o.artist_index_parity(g,g,j,i)
+  with self.assertRaises(o.InvalidEvidence):o.artist_index_parity(g,{"byArtist":{}},i,i)
  def test_fresh_finance_unknown_not_zero(self):
   r=o.engine_matrix(o.fixture_metrics(),{},{"latest_pair_verified":False},None)
   self.assertIsNone(r[0]["metrics"]["providers_reviewed"])

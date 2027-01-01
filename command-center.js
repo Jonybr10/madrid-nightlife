@@ -186,6 +186,7 @@
   }
   function approvedRedirect(loc){return loc?.origin==="https://jonybr10.github.io"&&loc.pathname==="/madrid-nightlife/command-center.html" ? callback : null;}
   async function start(win,doc,create = async cfg => {
+    if(typeof win.WebSocket!=="function"||typeof win.WebSocket.prototype?.send!=="function"||typeof win.WebSocket.prototype?.close!=="function")throw Error("Transporte privado no disponible");
     const createClient = win.supabase?.createClient;
     if(typeof createClient!=="function")throw Error("SDK privado no disponible");
     const transport=win.AAAPrivateTransport.create(cfg.url);

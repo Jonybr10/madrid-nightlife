@@ -16,7 +16,7 @@ function scenario(overrides={}){
   async rpc(name,payload){calls.push(["rpc",name,payload]);return {data:{}}},
   from(name){return {async insert(payload){calls.push(["insert",name,payload]);return {data:{}}}}}
  };
- const context=vm.createContext({window:{AAA_IDENTITY_CONFIG:{...config,...overrides},AAAPrivateTransport:{create(){calls.push(["transport"]);return {request(){throw Error("transport network prohibited")},isBlocked:()=>false}}},supabase:{createClient(){calls.push(["client"]);return fake}}},
+ const context=vm.createContext({window:{WebSocket:class SyntheticBrowserSocket{send(){}close(){}},AAA_IDENTITY_CONFIG:{...config,...overrides},AAAPrivateTransport:{create(){calls.push(["transport"]);return {request(){throw Error("transport network prohibited")},isBlocked:()=>false}}},supabase:{createClient(){calls.push(["client"]);return fake}}},
   document:{getElementById:element,createElement:()=>({textContent:"",type:""})},
   URL,location:{href:"https://jonybr10.github.io/madrid-nightlife/account.html",replace:()=>calls.push(["replace"])},fetch(){calls.push(["unexpected-fetch"]);throw Error("network prohibited")},confirm(){return false},Intl});
  vm.runInContext(source,context);return{context,elements,calls,element,fake};

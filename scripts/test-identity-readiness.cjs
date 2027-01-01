@@ -15,7 +15,7 @@ function scenario(config,owner=ownerConfig){
    async signInWithOAuth(payload){calls.push(["synthetic-oauth",payload]);return {data:{}}}
   }
  };
- const context=vm.createContext({window:{AAA_IDENTITY_CONFIG:config,AAA_COMMAND_CENTER_CONFIG:owner,AAAPrivateTransport:{create(){calls.push("synthetic-transport");return {request(){throw Error("transport network prohibited")},isBlocked:()=>false}}},supabase:{createClient(){calls.push("synthetic-client");return fake}}},
+ const context=vm.createContext({window:{WebSocket:class SyntheticBrowserSocket{send(){}close(){}},AAA_IDENTITY_CONFIG:config,AAA_COMMAND_CENTER_CONFIG:owner,AAAPrivateTransport:{create(){calls.push("synthetic-transport");return {request(){throw Error("transport network prohibited")},isBlocked:()=>false}}},supabase:{createClient(){calls.push("synthetic-client");return fake}}},
   document:{getElementById:element,createElement:()=>({textContent:"",type:""})},
   URL,location:{href:"https://jonybr10.github.io/madrid-nightlife/account.html"},fetch(){calls.push("unexpected-fetch");throw Error("network prohibited")},confirm(){throw Error("confirmation not expected")},Intl});
  vm.runInContext(source,context);return{context,elements,calls,element};
